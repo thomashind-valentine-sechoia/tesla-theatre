@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Tesla Theatre</title>
+<meta name="claude:search" content="A streaming launcher for a car's touchscreen browser, drawn as a dark cinema with three glowing screens. Tap NOW, Prime Video or Apple TV to open the service, or pick from a row of smaller ones. You can add your own sites and choose whether links go straight there or through YouTube for full screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a0710">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238e1230'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0710;--seat:#8e1230;--seat2:#5f0b21;--ink:#fff1ec;--dim:#d9b3b3;--panel:#34101d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.house{min-height:100%;display:flex;flex-direction:column;padding:clamp(16px,2.6vw,44px) clamp(16px,3vw,56px) 0}
+header{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:clamp(26px,2.6vw,42px);line-height:1.05;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:56px;padding:0 24px;border:0;border-radius:28px;background:var(--panel);display:inline-flex;align-items:center;cursor:pointer}
+.btn.main{background:var(--ink);color:#1a0710}
+.screens{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px);margin:clamp(18px,2.6vw,40px) 0;min-height:240px}
+.screen{position:relative;border-radius:14px;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;padding:20px;transition:transform .15s}
+.screens{isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;background:var(--c);box-shadow:0 0 70px -8px var(--c)}
+.screen:active,.small a:active{transform:scale(.97)}
+.screen b{font-size:clamp(34px,4.6vw,84px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;position:relative;z-index:1}
+.small div{position:relative;display:grid}
+.small a{min-height:84px;border-radius:14px;background:var(--panel);display:grid;place-items:center;text-align:center;padding:10px 14px;font-size:21px;overflow-wrap:anywhere}
+#own .opt{justify-content:space-between;margin-bottom:10px}
+.note{margin:18px 0 0;color:var(--dim);font-size:16px}
+.seats{display:block;width:calc(100% + 2*clamp(16px,3vw,56px));margin:14px calc(-1*clamp(16px,3vw,56px)) 0;height:clamp(60px,10vh,120px);flex:none}
+dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:28px;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}
+dialog::backdrop{background:#0b0207cc}
+h2{margin:0 0 14px;font-size:26px;font-weight:600}
+fieldset{border:0;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.opt{display:flex;gap:16px;align-items:center;min-height:68px;padding:10px 18px;border-radius:14px;background:var(--bg);cursor:pointer}
+.opt input{width:26px;height:26px;accent-color:#ff5d7d;flex:none}
+.opt small{display:block;color:var(--dim);font-size:15px;font-weight:400}
+form{display:grid;gap:12px}
+label.f{display:grid;gap:6px}
+input[type=text]{min-height:56px;border-radius:14px;border:2px solid #7c4252;background:var(--bg);padding:0 16px;width:100%}
+.err{color:#ffb3c0;margin:0;min-height:1.4em;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:700px){.screens{grid-template-columns:1fr;flex:none}.screen{min-height:130px}.small{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="house">
+  <header>
+    <h1>Tesla Theatre</h1>
+    <div class="tools">
+      <a class="btn main" id="full" hidden>Go full screen</a>
+      <button class="btn" id="open" type="button">Settings</button>
+    </div>
+  </header>
+  <main class="screens" id="screens"></main>
+  <nav class="small" id="small" aria-label="More services"></nav>
+  <p class="note">Video plays only while the car is in Park.</p>
+  <svg class="seats" aria-hidden="true" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1600 110"><defs>
+    <pattern id="a" width="100" height="110" patternUnits="userSpaceOnUse"><path d="M10 110V34Q10 8 36 8H64Q90 8 90 34V110Z" fill="#5f0b21"/></pattern>
+    <pattern id="b" x="50" width="100" height="110" patternUnits="userSpaceOnUse"><path d="M6 110V72Q6 44 34 44H66Q94 44 94 72V110Z" fill="#8e1230"/></pattern></defs>
+    <rect width="1600" height="110" fill="url(#a)"/><rect width="1600" height="110" fill="url(#b)"/></svg>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">How services open</h2>
+  <fieldset id="routes">
+    <label class="opt"><input type="radio" name="route" value="auto" id="r-auto"><span>Best for each service<small>Direct where Tesla is reported to go full screen by itself, such as Prime Video and Apple TV. Through YouTube for the rest.</small></span></label>
+    <label class="opt"><input type="radio" name="route" value="youtube" id="r-youtube"><span>Always through YouTube<small>Tap “Go to site” when YouTube asks.</small></span></label>
+    <label class="opt"><input type="radio" name="route" value="direct" id="r-direct"><span>Always direct<small>Use this if YouTube links stop working.</small></span></label>
+  </fieldset>
+  <h2>Add a service</h2>
+  <div id="own"></div>
+  <form id="add" novalidate>
+    <label class="f" for="name">Name<input type="text" id="name" maxlength="24" autocomplete="off"></label>
+    <label class="f" for="url">Web address<input type="text" id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><button class="btn main" type="submit">Add</button><button class="btn" type="button" id="close">Done</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+// To change the built-in services, edit these two lists.
+// direct: true means Tesla's browser is reported to go full screen on that site by itself.
+const MAIN = [
+  { name: 'NOW',         url: 'https://www.nowtv.com/', color: '#00d2c6', text: '#04211f' },
+  { name: 'Prime Video', url: 'https://www.amazonprime.com/',     color: '#1f7bff', text: '#ffffff', direct: true },
+  { name: 'Apple TV',    url: 'https://tv.apple.com/gb',          color: '#f6f3ee', text: '#141414', direct: true },
+];
+const MORE = [
+  { name: 'YouTube',     url: 'https://www.youtube.com/', direct: true },
+  { name: 'Netflix',     url: 'https://www.netflix.com/browse' },
+  { name: 'Disney+',     url: 'https://www.disneyplus.com/', direct: true },
+  { name: 'BBC iPlayer', url: 'https://www.bbc.co.uk/iplayer' },
+  { name: 'ITVX',        url: 'https://www.itv.com/' },
+  { name: 'Channel 4',   url: 'https://www.channel4.com/' },
+];
+
+const $ = id => document.getElementById(id);
+const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+const framed = window.top !== window.self;
+
+let route = load('tt.route', 'auto');
+let own = load('tt.own', []);
+if (!['auto', 'youtube', 'direct'].includes(route)) route = 'auto';
+if (!Array.isArray(own)) own = [];
+
+const viaYouTube = url => 'https://www.youtube.com/redirect?q=' + encodeURIComponent(url);
+const isYouTube = url => /(^|\.)youtube\.com$/.test(new URL(url).hostname);
+const target = s =>
+  isYouTube(s.url) || route === 'direct' || (route === 'auto' && s.direct) ? s.url : viaYouTube(s.url);
+
+const link = s => {
+  const a = document.createElement('a');
+  a.href = target(s);
+  a.rel = 'noreferrer';
+  if (framed) a.target = '_blank';
+  return a;
+};
+
+const draw = () => {
+  $('screens').replaceChildren(...MAIN.map(s => {
+    const a = link(s), b = document.createElement('b');
+    a.className = 'screen';
+    a.style.setProperty('--c', s.color);
+    a.style.setProperty('--t', s.text);
+    b.textContent = s.name;
+    a.append(b);
+    return a;
+  }));
+  $('small').replaceChildren(...[...MORE, ...own].map(s => {
+    const box = document.createElement('div'), a = link(s);
+    a.textContent = s.name;
+    box.append(a);
+    return box;
+  }));
+  $('own').replaceChildren(...own.map((s, i) => {
+    const row = document.createElement('div'), label = document.createElement('span'), x = document.createElement('button');
+    row.className = 'opt';
+    label.textContent = s.name;
+    x.type = 'button';
+    x.className = 'btn';
+    x.textContent = 'Remove';
+    x.setAttribute('aria-label', 'Remove ' + s.name);
+    x.onclick = () => { own.splice(i, 1); save('tt.own', own); draw(); };
+    row.append(label, x);
+    return row;
+  }));
+};
+
+const parseUrl = text => {
+  const t = text.trim();
+  if (!t) return null;
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(t) && !/^[^/]+:\d/.test(t) ? t : 'https://' + t);
+    return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null;
+  } catch { return null; }
+};
+own = own.filter(s => s && typeof s.name === 'string' && typeof s.url === 'string' && parseUrl(s.url));
+
+$('routes').onchange = e => { route = e.target.value; save('tt.route', route); draw(); };
+$('open').onclick = () => {
+  $('r-' + route).checked = true;
+  $('dlg').showModal();
+};
+$('close').onclick = () => $('dlg').close();
+$('add').onsubmit = e => {
+  e.preventDefault();
+  const name = $('name').value.trim(), url = parseUrl($('url').value);
+  if (!name || !url) { $('err').textContent = name ? 'That web address doesn’t look right.' : 'Give the service a name.'; return; }
+  own.push({ name, url });
+  save('tt.own', own);
+  e.target.reset();
+  $('err').textContent = '';
+  draw();
+  $('dlg').close();
+};
+
+// Reopens this page through YouTube, which is what gives the full-screen window.
+if (!framed && /^https?:$/.test(location.protocol)) {
+  $('full').href = viaYouTube(location.origin + location.pathname);
+  $('full').hidden = false;
+}
+
+window.claude?.hot?.snapshot?.(() => ({ name: $('name').value, url: $('url').value, open: $('dlg').open }));
+const start = d => { draw(); if (d?.open) { $('open').click(); $('name').value = d.name || ''; $('url').value = d.url || ''; } };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();
+}
+</script>
+</body>
+</html>
