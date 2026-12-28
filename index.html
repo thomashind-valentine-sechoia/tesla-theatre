@@ -10,33 +10,34 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191c'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e3e5e8;--tile:#ffffff;--ink:#17191c;--dim:#50555c;--blue:#2f5fe0;--pad:clamp(16px,3vw,56px)}
+:root{color-scheme:light;--bg:#e3e5e8;--tile:#ffffff;--ink:#17191c;--dim:#50555c;--blue:#2f5fe0;--pad:clamp(16px,3vw,56px);--gap:clamp(18px,2.4vw,36px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.3 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:500 19px/1.3 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 svg,.tile img{flex:none}
 svg{fill:currentColor}
-.house{min-height:100%;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);padding:clamp(16px,3vw,48px) var(--pad) clamp(14px,2vw,28px)}
+.house{min-height:100%;display:flex;flex-direction:column;gap:var(--gap);padding:clamp(16px,3vw,48px) var(--pad) clamp(14px,2vw,28px)}
 header,.head,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1 span,h2,h3,.line{font-family:var(--display,inherit)}
 h1,h2{margin:0;font-size:clamp(28px,2.9vw,48px);line-height:1.1;font-weight:500;letter-spacing:-.02em}
 h3{margin:0 0 14px;font-size:clamp(21px,1.9vw,30px);line-height:1.2;font-weight:500}
 h1{display:flex;align-items:baseline;gap:.5em}
 h1 svg{height:.7em;width:auto}
 .tools{display:flex;flex-wrap:wrap;gap:12px}
-.btn{min-height:56px;padding:0 26px;border:0;border-radius:14px;background:var(--tile);display:inline-flex;align-items:center;cursor:pointer}
-.btn.main{background:var(--blue);color:#fff}
+.btn{min-height:56px;padding:0 26px;border:0;border-radius:var(--rb,14px);background:var(--tile);display:inline-flex;align-items:center;cursor:pointer}
+.btn.main{background:var(--main,var(--blue));color:var(--on-main,#fff)}
 .screens{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-height:240px}
-.screen{border-radius:20px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:clamp(26px,2.9vw,48px);line-height:1.1;overflow-wrap:anywhere;padding:24px;transition:transform .15s}
+.screen{border-radius:var(--r,20px);clip-path:var(--clip,none);box-shadow:var(--ring,none);background:#17191c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:clamp(26px,2.9vw,48px);line-height:1.1;overflow-wrap:anywhere;padding:24px;transition:transform .15s}
 .screen svg,.screen img{width:var(--w);height:auto}
 .screen:active,.tile:active{transform:scale(.97)}
 .small,.grid{display:grid;gap:clamp(10px,1.3vw,18px)}
 .small{grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
 .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-.tile{min-height:clamp(88px,8.4vw,132px);border-radius:16px;background:var(--tile);display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:10px 14px;font-size:clamp(19px,1.6vw,25px);line-height:1.15;overflow-wrap:anywhere;transition:transform .15s}
+.tile{min-height:clamp(88px,8.4vw,132px);border-radius:var(--rs,16px);clip-path:var(--clip-s,none);box-shadow:var(--ring,none);background:var(--tile);display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:10px 14px;font-size:clamp(19px,1.6vw,25px);line-height:1.15;overflow-wrap:anywhere;transition:transform .15s}
 .note{margin:0;color:var(--dim);font-size:16px}
 #all{padding:clamp(20px,3vw,48px) var(--pad) 40px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:0 var(--pad) 32px;color:var(--dim);font-size:16px}
@@ -54,20 +55,48 @@ fieldset{border:0;padding:0;margin:0 0 26px;display:grid;gap:10px}
 form{display:grid;gap:12px}
 label.f{display:grid;gap:6px}
 input[type=text]{min-height:56px;border-radius:14px;border:2px solid #868c94;background:var(--tile);padding:0 16px;width:100%}
-.err{color:#b3132b;margin:0;min-height:1.4em;font-size:16px}
-@media(max-width:700px){.screens{grid-template-columns:1fr;flex:none}.screen{min-height:140px}.screen svg,.screen img{width:auto;height:60px;max-width:100%}.small,.grid{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.err{color:var(--err,#b3132b);margin:0;min-height:1.4em;font-size:16px}
+/* Themes */
+header{position:relative;z-index:2}
+.line{margin:8px 0 0;font-size:clamp(18px,1.6vw,27px);line-height:1.2}
+#backdrop,#fall{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#backdrop{z-index:-3}
+#fall{z-index:-1}
+#fall img{position:absolute;top:0;animation:drift linear infinite;will-change:transform}
+@keyframes drift{from{transform:translate(0,-280px) rotate(0)}to{transform:translate(var(--dx),105vh) rotate(var(--spin))}}
+#sky{position:absolute;z-index:-2;top:0;left:0;width:100%;height:240px;object-fit:cover;object-position:50% 0;pointer-events:none}
+#art{position:relative;z-index:1;display:block;width:100%;aspect-ratio:1200/190;object-fit:cover;margin:calc(-1*var(--gap)) 0 calc(-1*var(--gap) - 1.667%);pointer-events:none}
+.btn,.theme{box-shadow:var(--ring,none)}
+[data-plate] :is(.name,.note,h2,h3,footer p){background:var(--plate);border-radius:12px;padding:8px 14px;width:fit-content}
+[data-plate] dialog :is(h2,h3){background:none;padding:0}
+#tdlg{width:min(1080px,calc(100vw - 32px))}
+#tdlg .head{position:sticky;top:-28px;z-index:1;background:var(--bg);margin:-28px -28px 0;padding:22px 28px 14px}
+#tdlg .head h2{margin:0}
+#tdlg h3{margin:20px 0 12px}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.theme{border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--tile);cursor:pointer;text-align:left}
+.theme[aria-pressed=true]{outline:4px solid var(--main,var(--blue));outline-offset:3px}
+.theme i{display:block;overflow:hidden;padding-top:10px}
+.theme img{display:block;width:100%;aspect-ratio:388/190;object-fit:cover}
+.theme span{display:block;padding:11px 14px 13px;font-size:18px;line-height:1.2}
+@media(max-width:700px){#sky{display:none}#art{aspect-ratio:388/190;margin-bottom:calc(-1*var(--gap) - 5.15%)}.themes{grid-template-columns:1fr 1fr}.screens{grid-template-columns:1fr;flex:none}.screen{min-height:140px}.screen svg,.screen img{width:auto;height:60px;max-width:100%}.small,.grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#fall{display:none}}
 </style>
 </head>
 <body>
+<div id="backdrop"></div>
+<img id="sky" alt="" hidden>
+<div id="fall" aria-hidden="true"></div>
 <div class="house" id="top">
   <header>
-    <h1 aria-label="Tesla Theatre"><svg aria-hidden="true" viewBox="30 40 660 86"><path d="M30 40H138Q133 55 118 57H93V126H76V57H50Q35 55 30 40ZM179 40H278Q273 55 258 57H199Q184 55 179 40ZM179 74H278Q273 89 258 91H199Q184 89 179 74ZM179 109H278Q273 124 258 126H199Q184 124 179 109ZM326 40H420Q415 55 400 57H343V74H420V126H321Q328 112 343 109H403V91H326ZM467 40H484V109H558Q553 124 538 126H467ZM592 40H690Q685 55 670 57H612Q597 55 592 40ZM594 74H688V126H671V91H611V126H594Z"/></svg><span>Theatre</span></h1>
+    <div class="name"><h1 aria-label="Tesla Theatre"><svg aria-hidden="true" viewBox="30 40 660 86"><path d="M30 40H138Q133 55 118 57H93V126H76V57H50Q35 55 30 40ZM179 40H278Q273 55 258 57H199Q184 55 179 40ZM179 74H278Q273 89 258 91H199Q184 89 179 74ZM179 109H278Q273 124 258 126H199Q184 124 179 109ZM326 40H420Q415 55 400 57H343V74H420V126H321Q328 112 343 109H403V91H326ZM467 40H484V109H558Q553 124 538 126H467ZM592 40H690Q685 55 670 57H612Q597 55 592 40ZM594 74H688V126H671V91H611V126H594Z"/></svg><span>Theatre</span></h1><p class="line" id="line" hidden></p></div>
     <div class="tools">
       <a class="btn main" id="full" hidden>Go full screen</a>
+      <button class="btn" id="themes" type="button">Themes</button>
       <button class="btn" id="open" type="button">Settings</button>
     </div>
   </header>
+  <img id="art" alt="" hidden>
   <main class="screens" id="screens"></main>
   <nav class="small" id="small" aria-label="More services"></nav>
   <p class="note">Video plays only while the car is in Park.</p>
@@ -98,6 +127,12 @@ input[type=text]{min-height:56px;border-radius:14px;border:2px solid #868c94;bac
   </form>
 </dialog>
 
+<dialog id="tdlg" aria-labelledby="tt">
+  <div class="head"><h2 id="tt">Themes</h2><button class="btn" type="button" id="tclose">Close</button></div>
+  <div id="tlist"></div>
+</dialog>
+
+<script src="themes.js"></script>
 <script>
 {
 // To change the built-in services, edit these lists.
@@ -374,17 +409,93 @@ $('add').onsubmit = e => {
   $('dlg').close();
 };
 
+// Themes. The drawings live in themes.js, and an empty id is the plain look.
+const picture = (svg, box) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${svg}</svg>`);
+const ART = '0 -30 1200 190';
+let theme = load('tt.theme', '');
+const asked = new URLSearchParams(location.search).get('theme');   // carried over by "Go full screen"
+if (asked !== null) { theme = asked; save('tt.theme', theme); history.replaceState(null, '', location.pathname + location.hash); }
+
+const dress = () => {
+  const t = THEMES.find(x => x.id === theme), root = document.documentElement;
+  theme = t ? t.id : '';
+  root.removeAttribute('style');
+  root.toggleAttribute('data-plate', !!t?.plate);
+  const vars = t ? {
+    '--bg': t.base, '--ink': t.ink, '--dim': t.dim, '--tile': t.tile, '--main': t.main[0], '--on-main': t.main[1], '--blue': t.main[0],
+    '--display': `"${t.font.split(':')[0]}",Figtree,sans-serif`, '--plate': t.plate, 'color-scheme': t.dark ? 'dark' : 'light',
+    ...(t.dark && { '--ring': '0 0 0 2px #ffffff2b', '--err': '#ffb3ba' }), ...t.css,
+  } : {};
+  for (const [k, v] of Object.entries(vars)) if (v) root.style.setProperty(k, v);
+  $('backdrop').style.background = t ? t.bg : '';
+  document.querySelector('meta[name=theme-color]').content = t ? t.base : '#e3e5e8';
+  $('line').textContent = t ? t.line : '';
+  $('line').hidden = $('art').hidden = !t;
+  $('sky').hidden = !t?.sky;
+  if (t) $('art').src = picture(t.art, ART);
+  if (t?.sky) $('sky').src = picture(t.sky, '0 0 1600 240');
+  if (t && !document.querySelector(`link[data-font="${t.id}"]`)) {
+    const [family, weight] = t.font.split(':'), css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.dataset.font = t.id;
+    css.href = `https://fonts.googleapis.com/css2?family=${family.replaceAll(' ', '+')}${weight ? ':wght@' + weight : ''}&display=swap`;
+    document.head.append(css);
+  }
+  const f = t?.fall;
+  $('fall').replaceChildren(...Array.from({ length: f ? f.n : 0 }, (_, i) => {
+    const img = document.createElement('img'), time = 13 + (i * 7) % 11;
+    img.alt = '';
+    img.src = picture(f.shape, f.box || '-16 -16 32 32');
+    img.width = Math.round(f.size * (.75 + (i * 5 % 6) / 10));
+    img.style.left = ((i * 61.8 + 4) % 100).toFixed(1) + '%';
+    img.style.animationDuration = time + 's';
+    img.style.animationDelay = -(i * 5.3 % time).toFixed(1) + 's';
+    if (f.up) img.style.animationDirection = 'reverse';
+    img.style.setProperty('--dx', f.still ? '0' : (i % 2 ? 60 : -60) + 'px');
+    img.style.setProperty('--spin', f.still ? '0deg' : f.up ? '20deg' : (i % 2 ? 300 : -240) + 'deg');
+    return img;
+  }));
+  if (!framed && /^https?:$/.test(location.protocol)) $('full').href = viaYouTube(location.origin + location.pathname + '?theme=' + theme);
+};
+
+$('themes').onclick = () => {
+  const card = t => {
+    const b = document.createElement('button'), art = document.createElement('i'), img = document.createElement('img'), name = document.createElement('span');
+    b.type = 'button';
+    b.className = 'theme';
+    b.setAttribute('aria-pressed', theme === t.id);
+    art.style.background = t.bg;
+    img.alt = '';
+    img.src = picture(t.art, ART);
+    art.append(img);
+    name.textContent = t.name;
+    b.append(art, name);
+    b.onclick = () => { theme = t.id; save('tt.theme', theme); dress(); $('tdlg').close(); scrollTo(0, 0); };
+    return b;
+  };
+  const plain = { id: '', group: 'Plain', name: 'Classic', bg: '#e3e5e8', art: '<rect x="430" y="40" width="104" height="100" rx="10" fill="#17191c"/><rect x="548" y="40" width="104" height="100" rx="10" fill="#0f70ea"/><rect x="666" y="40" width="104" height="100" rx="10" fill="#17191c"/>' };
+  const all = [plain, ...THEMES];
+  $('tlist').replaceChildren(...[...new Set(all.map(t => t.group))].flatMap(g => {
+    const h = document.createElement('h3'), grid = document.createElement('div');
+    h.textContent = g;
+    grid.className = 'themes';
+    grid.append(...all.filter(t => t.group === g).map(card));
+    return [h, grid];
+  }));
+  $('tdlg').showModal();
+};
+$('tclose').onclick = () => $('tdlg').close();
+
 // Coming back from a service can restore the page as it was left, so bring the cards up to date.
 addEventListener('pageshow', e => { if (e.persisted) { recent = loadRecent(); draw(); } });
 
 // Reopens this page through YouTube, which is what gives the full-screen window.
 if (!framed && /^https?:$/.test(location.protocol)) {
-  $('full').href = viaYouTube(location.origin + location.pathname);
   $('full').hidden = false;
 }
 
 window.claude?.hot?.snapshot?.(() => ({ name: $('name').value, url: $('url').value, open: $('dlg').open }));
-const start = d => { draw(); if (d?.open) { $('open').click(); $('name').value = d.name || ''; $('url').value = d.url || ''; } };
+const start = d => { dress(); draw(); if (d?.open) { $('open').click(); $('name').value = d.name || ''; $('url').value = d.url || ''; } };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();
 }
 </script>
