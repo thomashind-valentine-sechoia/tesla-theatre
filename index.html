@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tesla Theatre</title>
-<meta name="claude:search" content="A streaming launcher for a car's touchscreen browser, light grey with cards in each service's own colours and logo. Tap HBO Max, Prime Video or Apple TV to open the service, or scroll down for more than 40 UK services in groups. You can add your own sites and choose whether links go straight there or through YouTube for full screen.">
+<meta name="claude:search" content="A streaming launcher for a car's touchscreen browser, light grey with cards in each service's own colours and logo. Tap HBO Max, Prime Video or Apple TV to open the service, or scroll down for more UK services in groups. You can add your own sites and choose whether links go straight there or through YouTube for full screen.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e3e5e8">
 <meta name="referrer" content="no-referrer">
@@ -126,9 +126,6 @@ const GROUPS = [
     { name: 'discovery+',  url: 'https://www.discoveryplus.com/gb' },
     { name: 'hayu',        url: 'https://www.hayu.com/' },
     { name: 'MUBI',        url: 'https://mubi.com/en/gb' },
-    { name: 'BFI Player',  url: 'https://player.bfi.org.uk/' },
-    { name: 'Curzon',      url: 'https://homecinema.curzon.com/' },
-    { name: 'Arrow Video', url: 'https://www.arrowvideochannel.com/' },
     { name: 'Shudder',     url: 'https://www.shudder.com/' },
     { name: 'Crunchyroll', url: 'https://www.crunchyroll.com/' },
   ] },
@@ -142,11 +139,7 @@ const GROUPS = [
     { name: 'TrillerTV',      url: 'https://www.trillertv.com/' },
     { name: 'Red Bull TV',    url: 'https://www.redbull.com/gb-en/tv' },
   ] },
-  { title: 'Documentaries, theatre and comedy', items: [
-    { name: 'National Theatre', url: 'https://www.ntathome.com/' },
-    { name: 'Marquee TV',       url: 'https://www.marquee.tv/' },
-    { name: 'NextUp Comedy',    url: 'https://nextupcomedy.com/' },
-    { name: 'History Hit',      url: 'https://access.historyhit.com/home' },
+  { title: 'Documentaries and talks', items: [
     { name: 'Curiosity Stream', url: 'https://curiositystream.com/' },
     { name: 'Nebula',           url: 'https://nebula.tv/' },
     { name: 'TED',              url: 'https://www.ted.com/talks' },
@@ -179,9 +172,6 @@ const CARDS = {
   "discovery+": ['#0a1f8f', '#ffffff'],
   "hayu": ['#d92f4c', '#ffffff'],
   "MUBI": ['#ffffff', '#000000'],
-  "BFI Player": ['#000000', '#ffffff'],
-  "Curzon": ['#000000', '#ffffff'],
-  "Arrow Video": ['#000000', '#ffffff'],
   "Shudder": ['#000000', '#ffffff'],
   "Crunchyroll": ['#000000', '#ffffff'],
   "DAZN": ['#0c161c', '#ffffff'],
@@ -192,10 +182,6 @@ const CARDS = {
   "UEFA.tv": ['#0a1450', '#ffffff'],
   "TrillerTV": ['#000000', '#ffffff'],
   "Red Bull TV": ['#0a1a44', '#ffffff'],
-  "National Theatre": ['#000000', '#ffffff'],
-  "Marquee TV": ['#000000', '#ffffff'],
-  "NextUp Comedy": ['#17191c', '#ffffff'],
-  "History Hit": ['#17191c', '#ffffff'],
   "Curiosity Stream": ['#0f1a2b', '#ffffff'],
   "Nebula": ['#14142b', '#ffffff'],
   "TED": ['#ffffff', '#eb0028'],
