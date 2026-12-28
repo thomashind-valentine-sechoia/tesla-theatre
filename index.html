@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tesla Theatre</title>
-<meta name="claude:search" content="A streaming launcher for a car's touchscreen browser, drawn as a dark cinema with three glowing screens. Tap NOW, Prime Video or Apple TV to open the service, or pick from a row of smaller ones. You can add your own sites and choose whether links go straight there or through YouTube for full screen.">
+<meta name="claude:search" content="A streaming launcher for a car's touchscreen browser, drawn as a dark cinema with three glowing screens. Tap HBO Max, Prime Video or Apple TV to open the service, or scroll down for more than 40 UK services in groups. You can add your own sites and choose whether links go straight there or through YouTube for full screen.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1a0710">
 <meta name="referrer" content="no-referrer">
@@ -28,12 +28,18 @@ h1{margin:0;font-size:clamp(26px,2.6vw,42px);line-height:1.05;font-weight:600}
 .screen{position:relative;border-radius:14px;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;padding:20px;transition:transform .15s}
 .screens{isolation:isolate}
 .screen::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;background:var(--c);box-shadow:0 0 70px -8px var(--c)}
-.screen:active,.small a:active{transform:scale(.97)}
+.screen:active,.small a:active,.grid a:active{transform:scale(.97)}
 .screen b{font-size:clamp(34px,4.6vw,84px);font-weight:700;line-height:1;letter-spacing:-.02em}
 .small{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:14px;position:relative;z-index:1}
-.small div{position:relative;display:grid}
-.small a{min-height:84px;border-radius:14px;background:var(--panel);display:grid;place-items:center;text-align:center;padding:10px 14px;font-size:21px;overflow-wrap:anywhere}
+.small a,.grid a{min-height:84px;border-radius:14px;background:var(--panel);display:grid;place-items:center;text-align:center;padding:10px 14px;font-size:21px;overflow-wrap:anywhere}
 #own .opt{justify-content:space-between;margin-bottom:10px}
+.small .all{background:var(--ink);color:#1a0710}
+#all{background:var(--seat);padding:clamp(20px,3vw,48px) clamp(16px,3vw,56px) 48px;display:grid;gap:28px}
+#all h2{margin:0;font-size:clamp(26px,2.6vw,42px);line-height:1.05}
+#groups{display:grid;gap:28px}
+h3{margin:0 0 12px;font-size:22px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .note{margin:18px 0 0;color:var(--dim);font-size:16px}
 .seats{display:block;width:calc(100% + 2*clamp(16px,3vw,56px));margin:14px calc(-1*clamp(16px,3vw,56px)) 0;height:clamp(60px,10vh,120px);flex:none}
 dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:28px;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}
@@ -48,12 +54,12 @@ label.f{display:grid;gap:6px}
 input[type=text]{min-height:56px;border-radius:14px;border:2px solid #7c4252;background:var(--bg);padding:0 16px;width:100%}
 .err{color:#ffb3c0;margin:0;min-height:1.4em;font-size:16px}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-@media(max-width:700px){.screens{grid-template-columns:1fr;flex:none}.screen{min-height:130px}.small{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.screens{grid-template-columns:1fr;flex:none}.screen{min-height:130px}.small,.grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="house">
+<div class="house" id="top">
   <header>
     <h1>Tesla Theatre</h1>
     <div class="tools">
@@ -69,6 +75,10 @@ input[type=text]{min-height:56px;border-radius:14px;border:2px solid #7c4252;bac
     <pattern id="b" x="50" width="100" height="110" patternUnits="userSpaceOnUse"><path d="M6 110V72Q6 44 34 44H66Q94 44 94 72V110Z" fill="#8e1230"/></pattern></defs>
     <rect width="1600" height="110" fill="url(#a)"/><rect width="1600" height="110" fill="url(#b)"/></svg>
 </div>
+<section id="all" aria-labelledby="allh">
+  <div class="head"><h2 id="allh">All services</h2><a class="btn main" href="#top">Back to top</a></div>
+  <div id="groups"></div>
+</section>
 
 <dialog id="dlg" aria-labelledby="dt">
   <h2 id="dt">How services open</h2>
@@ -89,21 +99,65 @@ input[type=text]{min-height:56px;border-radius:14px;border:2px solid #7c4252;bac
 
 <script>
 {
-// To change the built-in services, edit these two lists.
+// To change the built-in services, edit these lists.
 // direct: true means Tesla's browser is reported to go full screen on that site by itself.
 const MAIN = [
-  { name: 'NOW',         url: 'https://www.nowtv.com/', color: '#00d2c6', text: '#04211f' },
-  { name: 'Prime Video', url: 'https://www.amazonprime.com/',     color: '#1f7bff', text: '#ffffff', direct: true },
-  { name: 'Apple TV',    url: 'https://tv.apple.com/gb',          color: '#f6f3ee', text: '#141414', direct: true },
+  { name: 'HBO Max',     url: 'https://www.hbomax.com/',      color: '#6a35ff', text: '#ffffff', direct: true },
+  { name: 'Prime Video', url: 'https://www.amazonprime.com/', color: '#1f7bff', text: '#ffffff', direct: true },
+  { name: 'Apple TV',    url: 'https://tv.apple.com/gb',      color: '#f6f3ee', text: '#141414', direct: true },
 ];
 const MORE = [
-  { name: 'HBO Max',     url: 'https://www.hbomax.com/', direct: true },
-  { name: 'YouTube',     url: 'https://www.youtube.com/', direct: true },
   { name: 'Netflix',     url: 'https://www.netflix.com/browse' },
   { name: 'Disney+',     url: 'https://www.disneyplus.com/', direct: true },
+  { name: 'YouTube',     url: 'https://www.youtube.com/', direct: true },
   { name: 'BBC iPlayer', url: 'https://www.bbc.co.uk/iplayer' },
   { name: 'ITVX',        url: 'https://www.itv.com/' },
   { name: 'Channel 4',   url: 'https://www.channel4.com/' },
+];
+const GROUPS = [
+  { title: 'Free TV', items: [
+    { name: '5',           url: 'https://www.channel5.com/' },
+    { name: 'U',           url: 'https://u.co.uk/' },
+    { name: 'STV Player',  url: 'https://player.stv.tv/' },
+    { name: 'S4C Clic',    url: 'https://www.s4c.cymru/clic/' },
+    { name: 'TPTV Encore', url: 'https://www.tptvencore.co.uk/' },
+    { name: 'Pluto TV',    url: 'https://pluto.tv/gb' },
+    { name: 'Tubi',        url: 'https://tubitv.com/' },
+    { name: 'Plex',        url: 'https://watch.plex.tv/', direct: true },
+    { name: 'Rakuten TV',  url: 'https://www.rakuten.tv/uk' },
+    { name: 'Twitch',      url: 'https://www.twitch.tv/' },
+    { name: 'Sky News',    url: 'https://news.sky.com/watch-live' },
+  ] },
+  { title: 'Films and series', items: [
+    { name: 'Paramount+',  url: 'https://www.paramountplus.com/gb/', direct: true },
+    { name: 'discovery+',  url: 'https://www.discoveryplus.com/gb' },
+    { name: 'hayu',        url: 'https://www.hayu.com/' },
+    { name: 'MUBI',        url: 'https://mubi.com/en/gb' },
+    { name: 'BFI Player',  url: 'https://player.bfi.org.uk/' },
+    { name: 'Curzon',      url: 'https://homecinema.curzon.com/' },
+    { name: 'Arrow Video', url: 'https://www.arrowvideochannel.com/' },
+    { name: 'Shudder',     url: 'https://www.shudder.com/' },
+    { name: 'Crunchyroll', url: 'https://www.crunchyroll.com/' },
+  ] },
+  { title: 'Sport', items: [
+    { name: 'DAZN',           url: 'https://www.dazn.com/en-GB' },
+    { name: 'Premier Sports', url: 'https://www.premiersports.com/' },
+    { name: 'Racing TV',      url: 'https://www.racingtv.com/' },
+    { name: 'Tennis TV',      url: 'https://www.tennistv.com/' },
+    { name: 'RugbyPass TV',   url: 'https://rugbypass.tv/' },
+    { name: 'UEFA.tv',        url: 'https://www.uefa.tv/' },
+    { name: 'TrillerTV',      url: 'https://www.trillertv.com/' },
+    { name: 'Red Bull TV',    url: 'https://www.redbull.com/gb-en/tv' },
+  ] },
+  { title: 'Documentaries, theatre and comedy', items: [
+    { name: 'National Theatre', url: 'https://www.ntathome.com/' },
+    { name: 'Marquee TV',       url: 'https://www.marquee.tv/' },
+    { name: 'NextUp Comedy',    url: 'https://nextupcomedy.com/' },
+    { name: 'History Hit',      url: 'https://access.historyhit.com/home' },
+    { name: 'Curiosity Stream', url: 'https://curiositystream.com/' },
+    { name: 'Nebula',           url: 'https://nebula.tv/' },
+    { name: 'TED',              url: 'https://www.ted.com/talks' },
+  ] },
 ];
 
 const $ = id => document.getElementById(id);
@@ -129,6 +183,12 @@ const link = s => {
   return a;
 };
 
+const tile = s => {
+  const a = link(s);
+  a.textContent = s.name;
+  return a;
+};
+
 const draw = () => {
   $('screens').replaceChildren(...MAIN.map(s => {
     const a = link(s), b = document.createElement('b');
@@ -139,11 +199,18 @@ const draw = () => {
     a.append(b);
     return a;
   }));
-  $('small').replaceChildren(...[...MORE, ...own].map(s => {
-    const box = document.createElement('div'), a = link(s);
-    a.textContent = s.name;
-    box.append(a);
-    return box;
+  const all = document.createElement('a');
+  all.href = '#all';
+  all.className = 'all';
+  all.textContent = 'All services';
+  $('small').replaceChildren(...[...MORE, ...own].map(tile), all);
+  $('groups').replaceChildren(...GROUPS.map(g => {
+    const section = document.createElement('section'), h = document.createElement('h3'), grid = document.createElement('div');
+    h.textContent = g.title;
+    grid.className = 'grid';
+    grid.append(...g.items.map(tile));
+    section.append(h, grid);
+    return section;
   }));
   $('own').replaceChildren(...own.map((s, i) => {
     const row = document.createElement('div'), label = document.createElement('span'), x = document.createElement('button');
