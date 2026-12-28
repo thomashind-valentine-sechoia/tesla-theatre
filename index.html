@@ -38,7 +38,9 @@ h1 svg{height:.7em;width:auto}
 .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .tile{min-height:clamp(88px,8.4vw,132px);border-radius:16px;background:var(--tile);display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:10px 14px;font-size:clamp(19px,1.6vw,25px);line-height:1.15;overflow-wrap:anywhere;transition:transform .15s}
 .note{margin:0;color:var(--dim);font-size:16px}
-#all{padding:clamp(20px,3vw,48px) var(--pad) 56px}
+#all{padding:clamp(20px,3vw,48px) var(--pad) 40px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:0 var(--pad) 32px;color:var(--dim);font-size:16px}
+footer p{margin:0}
 #groups{display:grid;gap:34px;margin-top:26px}
 dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);padding:28px;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}
 dialog::backdrop{background:#17191c99}
@@ -74,6 +76,10 @@ input[type=text]{min-height:56px;border-radius:14px;border:2px solid #868c94;bac
   <div class="head"><h2 id="allh">All services</h2><a class="btn main" href="#top">Back to top</a></div>
   <div id="groups"></div>
 </section>
+<footer>
+  <p>© 2026 Sechoia Ltd</p>
+  <p>Service names and logos belong to their owners.</p>
+</footer>
 
 <dialog id="dlg" aria-labelledby="dt">
   <h2 id="dt">How services open</h2>
