@@ -59,7 +59,3 @@ starfruit|2|Which fruit is this?|Star fruit|Quince|Mango|Lemon
 romanesco|3|Which vegetable is this?|Romanesco|Artichoke|Kohlrabi|Fennel
 pomegranate|1|Which fruit is this?|Pomegranate|Fig|Blood orange|Plum
 artichoke|2|Which vegetable is this?|An artichoke|A Brussels sprout|A cabbage|A leek
-lychee|2|Which fruit is this?|Lychee|Strawberry|Raspberry|Rambutan
-paella|1|Which dish is this?|Paella|Risotto|Biryani|Jambalaya
-croissant|1|What is this?|A croissant|A brioche|A pretzel|A bagel
-sushi|1|Which country’s food is this?|Japan|Korea|Thailand|China

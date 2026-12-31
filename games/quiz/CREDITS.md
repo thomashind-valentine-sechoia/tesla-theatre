@@ -74,7 +74,9 @@ All from Wikimedia Commons, made smaller. Those marked CC BY-SA stay under that 
 
 From Wikimedia Commons, shortened and evened out in volume. Those marked CC BY-SA stay under that licence here.
 
-
+- `blackbird`: [Turdus merula 2.ogg](https://commons.wikimedia.org/wiki/File%3ATurdus_merula_2.ogg), by Oona Räisänen ( Mysid ), Public domain
+- `lion`: [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File%3ALion_raring-sound1TamilNadu178.ogg), by த*உழவன், Public domain
+- `wolf`: [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File%3AWolf_howls.ogg), by unknown, Public domain
 
 From Freesound, all given to the public domain (CC0):
 
@@ -104,3 +106,5 @@ From Freesound, all given to the public domain (CC0):
 - `steam`: [steam-train-whistle.wav](https://freesound.org/s/188240/)
 - `typewriter`: [Typewriter](https://freesound.org/s/164807/)
 - `whale`: [LowWhalesong.wav](https://freesound.org/s/171945/)
+
+The piano tunes are all out of copyright and were played for this game by `tools/tunes.py`: auldlangsyne, bluedanube, cancan, carmen, drunkensailor, entertainer, fifth, furelise, godsave, greensleeves, jinglebells, marseillaise, mountainking, nacht, odetojoy, saints, starspangled, swanlake, weddingmarch, william.

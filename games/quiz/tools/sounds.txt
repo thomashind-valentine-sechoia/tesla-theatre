@@ -28,21 +28,23 @@ frog|1|Which creatures are these?|Frogs|Ducks|Crickets|Toucans
 wolf|1|Which animal is this?|A wolf|A fox|An owl|A seal
 lion|1|Which animal is this?|A lion|A bear|A gorilla|A tiger
 blackbird|3|Which garden bird is singing?|A blackbird|A robin|A cuckoo|A house sparrow
-morse|2|What is this code called?|Morse code|Braille|Semaphore|Binary
-apollo|1|Where was this man standing when he said this?|On the Moon|On Mount Everest|At the South Pole|On the ocean floor
-modem|2|What did people use this noisy gadget for?|Getting on the internet|Sending a telegram|Playing records|Opening a garage
-fifth|1|Which composer wrote this symphony?|Beethoven|Mozart|Bach|Tchaikovsky
-furelise|2|What is this piano piece called?|Für Elise|Moonlight Sonata|Clair de lune|The Entertainer
+fifth|1|Which composer wrote this famous opening?|Beethoven|Mozart|Bach|Tchaikovsky
+furelise|1|What is this piece called?|Für Elise|Moonlight Sonata|Clair de lune|Minute Waltz
+odetojoy|2|What is this tune called?|Ode to Joy|Jerusalem|Land of Hope and Glory|Nessun dorma
 nacht|2|Which composer wrote this?|Mozart|Beethoven|Handel|Chopin
-moon|2|What is this piano piece called?|Moonlight Sonata|Für Elise|Clair de lune|Minute Waltz
-toccata|2|Which composer is this organ piece credited to?|Bach|Handel|Mozart|Verdi
 marseillaise|1|Which country’s national anthem is this?|France|Italy|Germany|Belgium
-starspangled|1|Which country’s national anthem is this?|The USA|Canada|Australia|France
-valkyrie|3|Which composer wrote this?|Wagner|Verdi|Brahms|Puccini
-mountainking|2|What is this piece called?|In the Hall of the Mountain King|Night on a Bare Mountain|The Sorcerer’s Apprentice|Ride of the Valkyries
-bluedanube|2|What kind of dance is this?|A waltz|A tango|A polka|A foxtrot
+starspangled|1|Which country’s national anthem is this?|The USA|Canada|Australia|Ireland
+godsave|1|Which country’s national anthem is this?|The United Kingdom|Norway|The Netherlands|Denmark
+mountainking|2|Which piece by Grieg is this?|In the Hall of the Mountain King|Morning Mood|Wedding Day at Troldhaugen|Anitra’s Dance
+william|2|Which archer’s overture is this?|William Tell|Robin Hood|Cupid|Hiawatha
+bluedanube|2|Which river is this waltz named after?|The Danube|The Rhine|The Seine|The Volga
+carmen|3|Which opera is this tune from?|Carmen|The Magic Flute|Aida|Tosca
 swanlake|2|Which ballet is this from?|Swan Lake|The Nutcracker|Giselle|Coppélia
-sugarplum|2|Which ballet is this from?|The Nutcracker|Swan Lake|Sleeping Beauty|Romeo and Juliet
-carmen|3|Which opera does this open?|Carmen|The Magic Flute|Aida|Tosca
-spring|2|Which season is this music named after?|Spring|Summer|Autumn|Winter
-william|3|Which overture is this?|William Tell|The Barber of Seville|The 1812|Orpheus in the Underworld
+entertainer|2|What is this ragtime tune called?|The Entertainer|Maple Leaf Rag|Twelfth Street Rag|Tiger Rag
+cancan|1|Which high-kicking dance is this music for?|The can-can|The tango|The waltz|The foxtrot
+auldlangsyne|1|When do people usually sing this?|New Year’s Eve|Halloween|Easter Sunday|Bonfire Night
+jinglebells|1|Which song is this?|Jingle Bells|Deck the Halls|Frosty the Snowman|Winter Wonderland
+greensleeves|2|What is this old English tune called?|Greensleeves|Scarborough Fair|Danny Boy|Early One Morning
+weddingmarch|1|Where are you most likely to hear this?|At a wedding|At a rugby match|At a funeral|At a circus
+saints|1|“When the …” who “go marching in”?|Saints|Soldiers|Sailors|Angels
+drunkensailor|1|Which sea shanty is this?|Drunken Sailor|Wellerman|Blow the Man Down|Sloop John B
