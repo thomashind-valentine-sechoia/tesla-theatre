@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Join the game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#dfe3e9">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../ampersand/icon.svg">
+<link rel="stylesheet" href="../ampersand/rack.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--table);color:var(--ink);font:500 18px/1.35 Figtree,system-ui,sans-serif}
+#door{position:fixed;inset:0;overflow:auto;display:grid;align-content:center;justify-content:center;grid-template-columns:min(100%,400px);padding:24px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));gap:18px}
+#door h1{margin:0;font:400 38px/1.08 "Young Serif",serif;text-wrap:balance}
+#door p{margin:0;color:var(--dim)}
+#door .amp{width:76px;height:76px;border-radius:12px;background:var(--porcelain);box-shadow:inset 0 -7px 0 #cfcabb,0 8px 18px #141a2e33;display:grid;place-items:center;font:400 46px/1 "Young Serif",serif;color:var(--blue)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600}
+input{font:600 24px/1 Figtree,sans-serif;height:62px;border:2px solid #7d879f;border-radius:13px;background:#fff;color:var(--ink);padding:0 16px;width:100%}
+#code{text-transform:uppercase;letter-spacing:.12em}
+input:focus{outline:3px solid var(--blue);outline-offset:1px}
+#door button{font:600 20px/1 Figtree,sans-serif;min-height:62px;border:0;border-radius:13px;background:var(--blue);color:#fff;cursor:pointer;width:100%}
+#door button.plain{background:#fff;color:var(--ink)}
+#seats{display:grid;gap:10px}
+.turn{width:64px;height:64px;stroke:var(--blue);fill:none;stroke-width:3}
+#game{position:fixed;left:0;top:0;width:100dvw;height:100dvh;background:var(--table)}
+#pad{position:absolute;inset:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.sideways #game{width:100dvh;height:100dvw;transform-origin:0 0;transform:translateX(100dvw) rotate(90deg)}
+.sideways #pad{inset:8px max(10px,env(safe-area-inset-bottom)) 8px max(10px,env(safe-area-inset-top))}
+#lost{position:absolute;z-index:99;left:50%;top:8px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;white-space:nowrap}
+</style>
+</head>
+<body>
+<main id="door"></main>
+<div id="game" hidden><div id="pad"></div><div id="lost" role="status" hidden>Reconnecting to the car</div></div>
+<script type="module">
+if (location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname)) location.protocol = 'https:';
+import { connect, random, ALPHABET } from '../ampersand/link.js';
+import { playerView } from '../ampersand/rack.js';
+import { yourTurn, joined, fanfare } from '../ampersand/sound.js';
+
+const $ = s => document.querySelector(s), door = $('#door'), game = $('#game');
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const clean = c => [...c.toUpperCase()].filter(l => ALPHABET.includes(l)).join('').slice(0, 8);
+let code = clean(location.hash.slice(1)), pid, name = read('amp-name') || '', link, view, heard = 0, screen_ = '', pending = null, joining = false, seq = 0, wakeLock;
+
+const sideways = () => !game.hidden && innerHeight > innerWidth;
+const fit = () => document.body.classList.toggle('sideways', sideways());
+addEventListener('resize', fit);
+
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const amp = () => el('div', { className: 'amp', textContent: '&', ariaHidden: 'true' });
+const show = (id, ...kids) => { if (screen_ === id) return; screen_ = id; game.hidden = true; door.hidden = false; door.replaceChildren(...kids); fit(); };
+
+function askCode(err = '') {
+  screen_ = '';
+  const input = el('input', { id: 'code', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, maxLength: 9, placeholder: 'ACDE-FGHJ' });
+  const form = el('form', {}, el('label', {}, 'Code on the car screen', input), el('button', { textContent: 'Next' }));
+  form.onsubmit = e => { e.preventDefault(); const c = clean(input.value); if (c.length !== 8) return askCode('That code is 8 letters and numbers. Check it against the car screen.'); code = c; history.replaceState(null, '', location.search + '#' + c); askName(); };
+  show('code', amp(), el('h1', { textContent: 'Join the game' }), ...(err ? [el('p', { textContent: err })] : []), form);
+}
+function askName(err = '') {
+  screen_ = '';
+  pid = read('amp-pid-' + code);
+  if (!pid) write('amp-pid-' + code, pid = random(20));
+  const input = el('input', { id: 'name', autocomplete: 'given-name', maxLength: 14, value: name, required: true });
+  const form = el('form', {}, el('label', {}, 'Your name', input), el('button', { textContent: 'Join' }));
+  form.onsubmit = e => {
+    e.preventDefault(); name = input.value.trim(); if (!name) return;
+    write('amp-name', name); input.blur(); joining = true;
+    if (/Android/.test(navigator.userAgent)) document.documentElement.requestFullscreen?.().catch(() => {});
+    waiting(); start();
+  };
+  show('name', amp(), el('h1', { textContent: 'What should we call you?' }), ...(err ? [el('p', { textContent: err })] : []), form);
+}
+const waiting = () => show('wait', amp(), el('h1', { textContent: 'Looking for the car' }), el('p', { textContent: 'This usually takes a few seconds. Keep the game open on the car screen.' }));
+const hi = (extra = {}) => link?.send('car', { a: 'hi', pid, name, ...extra });
+
+async function start() {
+  link?.close();
+  link = await connect(code, pid, hear, up => up && hi());
+}
+setInterval(() => {
+  if (!joining) return;
+  if (document.visibilityState === 'visible') hi();
+  $('#lost').hidden = Date.now() - heard < 16000;
+}, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { hi(); stayAwake(); } });
+const stayAwake = async () => { if (!game.hidden && !(wakeLock && !wakeLock.released)) try { wakeLock = await navigator.wakeLock.request('screen'); } catch {} };
+
+function hear(m) {
+  if (m.t === 'no') {
+    if (m.why === 'removed') { joining = false; return askName('You were taken off the list. Join again if that was a mistake.'); }
+    if (m.why === 'full') return show('full', amp(), el('h1', { textContent: 'This game is full' }), el('p', { textContent: 'Four people are already playing. You’ll get in if someone drops out before the start.' }));
+    const seats = el('div', { id: 'seats' }, ...m.seats.map(s => el('button', { className: 'plain', textContent: `I’m ${s.name}`, onclick: () => hi({ claim: s.i }) })));
+    screen_ = '';
+    return show('late', amp(), el('h1', { textContent: 'The game has started' }), el('p', { textContent: m.seats.length ? 'Were you playing on another phone? Pick your name to carry on.' : 'You can join the next one. Leave this page open.' }), seats);
+  }
+  if (m.t !== 's' || m.seq <= seq) return;       // relays can deliver out of order
+  seq = m.seq; heard = Date.now(); $('#lost').hidden = true;
+  if (m.phase === 'lobby') {
+    if (screen_ !== 'in') joined();
+    pending = null;
+    return show('in', amp(), el('h1', { textContent: `You’re in, ${m.you.name}` }), el('p', { textContent: 'Your name is on the car screen. When someone taps Start there, turn your phone sideways.' }),
+      Object.assign(el('span'), { innerHTML: '<svg class="turn" viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="6" width="22" height="38" rx="4"/><rect x="24" y="38" width="36" height="20" rx="4" fill="#dfe3e9"/><path d="M38 12c9 1 14 7 15 16m-5-5 5 6 5-6"/></svg>' }));
+  }
+  if (game.hidden) {
+    screen_ = 'game'; door.hidden = true; game.hidden = false; fit(); stayAwake();
+    window.screen.orientation?.lock?.('landscape').catch(() => {});
+    view ??= playerView($('#pad'), { turned: sideways, key: '-' + code, send });
+  }
+  let reply;
+  if (pending && m.ack?.id === pending.id) { reply = m.ack; clearInterval(pending.timer); pending = null; }
+  const wasOver = view.over; view.over = m.phase === 'over';
+  if (view.update(m, reply)) { yourTurn(); navigator.vibrate?.([60, 60, 60]); }
+  if (view.over && wasOver === false) fanfare();
+}
+function send(a) {                               // keep asking until the car answers; it ignores repeats
+  if (pending) clearInterval(pending.timer);
+  const mine = pending = { id: random(8), tries: 0 };
+  const go = () => {
+    if (mine.tries++ > 9) { clearInterval(mine.timer); if (pending === mine) pending = null; return view.stalled(); }
+    link.send('car', { ...a, pid, id: mine.id });
+  };
+  mine.timer = setInterval(go, 1800); go();
+}
+code.length === 8 ? askName() : askCode();
+</script>
+</body>
+</html>
