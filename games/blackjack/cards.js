@@ -23,7 +23,7 @@ export function drawChip(k, v, s) {
   disc(1, body);
   for (let i = 0; i < 6; i++) { const a = i * turn / 6; k.beginPath(); k.arc(0, 0, 1, a - .2, a + .2); k.arc(0, 0, .73, a + .2, a - .2, true); k.fillStyle = spot; k.fill(); k.beginPath(); k.arc(Math.cos(a + turn / 12) * .865, Math.sin(a + turn / 12) * .865, .042, 0, turn); k.fill(); }
   ring(.7, .035, '#00000040'); ring(.665, .03, '#ffffff38'); disc(.6, '#f8f1e1'); ring(.545, .018, ink);
-  k.fillStyle = ink; const t = chipText(v); k.font = `800 ${t.length > 2 ? .5 : .66}px Figtree, system-ui, sans-serif`; k.textAlign = 'center'; k.textBaseline = 'alphabetic';
+  k.fillStyle = ink; const t = chipText(v); k.scale(.01, .01); k.font = `800 ${t.length > 2 ? 50 : 66}px Figtree, system-ui, sans-serif`; k.textAlign = 'center'; k.textBaseline = 'alphabetic';
   const m = k.measureText(t); k.fillText(t, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); k.restore();
 }
 export function chipCanvas(v, px = 160) { const c = document.createElement('canvas'); c.width = c.height = px; drawChip(c.getContext('2d'), v, px); return c; }

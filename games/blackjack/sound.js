@@ -1,0 +1,16 @@
+// Every sound is made on the spot, so there is nothing to download.
+let ctx, bus, on = true, noise; try { on = localStorage.getItem('blackjack-sound') !== 'off'; } catch {}
+export const soundOn = () => on; export const setSound = v => { on = v; try { localStorage.setItem('blackjack-sound', v ? 'on' : 'off'); } catch {} };
+export const unlock = () => { try { if (!ctx) { ctx = new AudioContext(); bus = ctx.createDynamicsCompressor(); bus.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); } catch {} };
+addEventListener('pointerdown', unlock, { passive: true });
+const ready = () => on && ctx?.state === 'running', any = (a, b) => a + Math.random() * (b - a);
+const tone = (f, at, len, vol, type = 'sine') => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(bus); o.start(t); o.stop(t + len); };
+const hiss = (f, q, len, vol, at = 0, to = f) => { if (!noise) { noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime + at; s.buffer = noise; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + len * .2); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(b).connect(g).connect(bus); s.start(t, Math.random() * .5); s.stop(t + len); };
+const say = f => (...a) => { if (ready()) f(...a); };
+const clink = (at, v = 1) => { const p = any(.94, 1.08); tone(3150 * p, at, .05, .07 * v); tone(4720 * p, at, .035, .05 * v); tone(1480 * p, at, .06, .05 * v, 'triangle'); hiss(5200, 4, .02, .16 * v, at); };
+export const card = say(() => hiss(any(2200, 2700), .8, .17, .34, 0, 5200)), land = say(() => { hiss(900, 1, .05, .4); tone(150, 0, .06, .16); }), flip = say(() => { hiss(3000, 1.2, .1, .3, 0, 1500); hiss(1100, 1, .05, .4, .2); });
+export const chip = say(() => clink(0)), chips = say(() => { for (let i = 0; i < 5; i++) clink(i * any(.03, .05), .8); }), sweep = say(() => { hiss(1400, .7, .38, .3, 0, 3200); hiss(2600, .7, .25, .2, .2, 1200); });
+export const shuffle = say(() => { for (let r = 0; r < 3; r++) for (let i = 0; i < 20; i++) hiss(2400 + i * 70, 3, .025, .16, r * .55 + i * .018); });
+const bell = (f, at, v = .16) => { tone(f, at, 1.1, v); tone(f * 2.01, at, .5, v * .3); tone(f * 3.9, at, .16, v * .14); };
+export const win = say(() => [523, 659, 784].forEach((f, i) => bell(f, i * .08))), natural = say(() => [523, 659, 784, 1047, 1319].forEach((f, i) => bell(f, i * .075, .18))), lose = say(() => { tone(247, 0, .3, .13, 'triangle'); tone(196, .15, .45, .13, 'triangle'); }), push = say(() => { bell(440, 0, .1); bell(440, .14, .1); });
+export const turn = say(() => { bell(659, 0, .13); bell(880, .1, .13); }), joined = say(() => { bell(587, 0); bell(880, .1); }), tap = say(() => clink(0, .7)), fanfare = say(() => [392, 523, 659, 784, 1047, 1319, 1568].forEach((f, i) => bell(f, i * .1, .17)));

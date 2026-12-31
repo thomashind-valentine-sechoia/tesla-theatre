@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Join Blackjack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#3a0b18">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../look.css">
+<style>
+html,body{overscroll-behavior:none;position:fixed;inset:0;background:#3a0b18}
+body{background:radial-gradient(120% 80% at 50% 34%,#86203a,#5c1022 55%,#2f0711)}
+#door,#game{position:absolute;inset:0;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#door{overflow:auto;display:grid;align-content:center;justify-content:center;grid-template-columns:min(100%,400px);gap:18px}
+#door h1{font-size:42px}#door p{color:#f0d9cb}
+#door .pair{display:flex;height:128px;margin:0 0 6px 10px}.pair>*{width:82px;box-shadow:0 8px 18px #0007;rotate:-9deg}.pair>*+*{margin-left:-34px;rotate:7deg}
+form{display:grid;gap:14px}label{display:grid;gap:7px;font-weight:600}
+input{font:700 24px/1 Figtree,sans-serif;height:62px;border:2px solid #ffffff4d;border-radius:12px;background:#0003;color:var(--ink);padding:0 16px;width:100%;user-select:text;-webkit-user-select:text}
+#code{text-transform:uppercase;letter-spacing:.12em}
+#seats{display:grid;gap:10px}
+#game{display:grid;gap:12px;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
+#who{grid-row:1}#dealer{grid-row:2}#mid{grid-row:3}#acts{grid-row:4}
+#who{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#who b{font:400 26px/1.1 "Young Serif",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#who span{font-weight:800;font-size:28px;font-variant-numeric:tabular-nums;white-space:nowrap}#who small{font-size:16px;font-weight:600;color:#f0d9cb}
+#dealer{display:flex;align-items:center;gap:12px;background:#0000003d;border-radius:14px;padding:10px 14px;min-height:96px}
+#dealer .cards{--w:52px}#dealer p{font-weight:600}#dealer b{font-size:26px;display:block}
+.cards{display:flex;justify-content:center}.cards>*{width:var(--w);flex:none;box-shadow:0 5px 12px #0007}.cards>*+*{margin-left:calc(var(--w)*var(--lap,-.56))}
+.cards .new{animation:deal .34s cubic-bezier(.2,.9,.3,1)}@keyframes deal{from{transform:translate(40px,-160px) rotate(24deg);opacity:0}}
+#mid{display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;position:relative;grid-template-columns:minmax(0,1fr)}
+#mid h2{font-size:clamp(32px,9.6vw,46px)}#mid p{color:#f0d9cb;max-width:22em;text-wrap:balance}
+.hands{display:flex;justify-content:center;gap:14px;width:100%}
+.hand{display:grid;justify-items:center;gap:10px;opacity:.6}.hand.on,.hands.solo .hand{opacity:1}
+.hand .n{background:#120a0de0;border-radius:99px;padding:5px 18px;font:800 26px/1.2 Figtree,sans-serif;font-variant-numeric:tabular-nums}.hand.on .n{background:var(--brass);color:#24130a}.hand small{font-size:17px;font-weight:600}
+.up{color:var(--good)!important}.down{color:var(--bad)!important}
+#spot{width:min(48vw,28vh,230px);aspect-ratio:1;border-radius:50%;border:3px solid #f0c777;outline:2px solid #f0c777;outline-offset:-14px;display:grid;place-items:center;position:relative;background:#0000002e;box-shadow:none;padding:0;color:#f0d9cb;font-size:18px}
+#spot canvas{position:absolute;width:52%;left:24%;filter:drop-shadow(0 4px 0 #0007);animation:drop .2s ease-in}@keyframes drop{from{translate:0 60px;opacity:0}}
+#total{font:800 40px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}
+#acts{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+#acts>*{grid-column:span 3}#acts .big{min-height:84px;font-size:27px}#acts .full{grid-column:1/-1;min-height:72px;font-size:24px}#acts .third{grid-column:span 2;padding:0 6px}
+#acts .chips{grid-column:1/-1;display:flex;justify-content:space-between;padding:4px 2px 12px;--c:min(76px,19.5vw)}.chips .chip:disabled{opacity:.3}
+@media(max-height:700px){#mid{gap:8px}.hand{gap:5px}#mid h2{font-size:30px}#acts .big{min-height:70px}}
+#lost{position:absolute;z-index:9;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:#120a0d;color:#fff;padding:10px 18px;border-radius:12px;font-size:16px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:560px){
+ #game{gap:8px 18px;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) minmax(300px,42%)}
+ #who{grid-area:1/1}#dealer{grid-area:1/2/3/3;min-height:0;padding:6px 12px}#dealer .cards{--w:40px}#mid{grid-area:2/1/4/2;gap:6px}#acts{grid-area:3/2;align-content:end;gap:8px}
+ #acts>*,#acts .full{min-height:52px}#acts .big{min-height:62px}#acts .chips{--c:58px;padding-bottom:6px}#mid h2{font-size:30px}#spot{width:min(36vh,150px)}.hand{gap:5px}
+}
+</style>
+</head>
+<body>
+<main id="door"></main>
+<div id="game" hidden><div id="who"></div><div id="dealer"></div><div id="mid" role="status"></div><div id="acts"></div></div>
+<div id="lost" role="status" hidden>Reconnecting to the car</div>
+<script type="module" src="phone.js"></script>
+</body>
+</html>
