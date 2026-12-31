@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Four in a row</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:"Young Serif";src:url(../verba/fonts/youngserif.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(../verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--ink:#f3ead6;--dim:#b3ac9c;--brass:#d8ab5c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0c0f;color:var(--ink);font:500 19px/1.35 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(75% 85% at 36% 46%,transparent 50%,#050608a6 100%)}
+button,a.b{font:600 19px/1.1 Figtree,sans-serif;color:inherit;border:0;cursor:pointer;touch-action:manipulation;text-decoration:none;display:grid;place-items:center;text-align:center}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+#panel{z-index:4;position:fixed;inset:0 0 0 auto;width:clamp(300px,30vw,460px);padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;gap:clamp(12px,2.2vh,26px);background:linear-gradient(90deg,#0e1014d9,#0e1014f5 30%);box-shadow:inset 1px 0 0 #d8ab5c40;overflow:auto;scrollbar-width:none}
+#panel>*{flex:none}#panel>.grow{flex:1 0 0}
+h1,h2{margin:0;font:400 clamp(34px,3.5vw,54px)/1.04 "Young Serif",serif;letter-spacing:-.01em;text-wrap:balance}
+h3{margin:0;font:400 26px/1.15 "Young Serif",serif}
+p{margin:0;color:var(--dim)}
+section{display:grid;gap:12px}
+.b{min-height:60px;padding:0 16px;border-radius:10px;background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff1a}
+.b:active,.b.on{background:#ffffff2e}.b.on{box-shadow:inset 0 0 0 2px var(--brass)}
+.b.go{background:linear-gradient(#e6c07a,#c8954a);color:#1c130a;min-height:70px;font-size:22px;box-shadow:inset 0 1px 0 #fff3d6b3,0 6px 18px #0008}
+.b.go:active{background:#c8954a}
+.row,.pick{display:flex;gap:10px}.row>*,.pick>*{flex:1 1 auto;padding:0 10px}.pick>*{flex:1 1 0}
+.people{display:grid}
+.people>div{display:flex;align-items:center;gap:16px;min-height:76px;padding:10px 4px;font-size:24px;border-bottom:1px solid #ffffff1c;color:#cfc8b8}
+.people i{flex:none;width:46px;height:46px;border-radius:50%;opacity:.55;transition:opacity .2s}
+.people span{flex:1}
+.people b{font:600 32px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.people .on{color:#fff}.people .on i{opacity:1}.people .on b{color:var(--brass);font-size:40px}
+.d0{background:radial-gradient(circle,#e9a83f 0 17%,#a8680f 19% 23%,#d08a22 25% 62%,#8f560b 64% 67%,#f0b550 69%)}
+.d1{background:radial-gradient(circle,#fffaf0 0,#e6dabd 60%,#b8ab8b 63% 67%,#f7eed9 70%)}
+.pop{position:fixed;inset:0;z-index:60;background:#08090bcc;display:grid;place-items:center;padding:16px}
+.pop>div{background:#1b1e23;box-shadow:0 0 0 1px #d8ab5c40,0 24px 60px #000c;border-radius:16px;padding:24px;width:min(100%,640px);display:grid;gap:14px;max-height:100%;overflow:auto}
+.head{display:flex;justify-content:space-between;align-items:center}.x{width:60px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flat{position:fixed;display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr)}
+.flat i,.flat b{margin:7%;border-radius:50%}
+.flat i{box-shadow:0 0 0 1.2vmin #5a321d}.flat i:not([class^=d]){background:#111318}.flat .aim{outline:4px solid #ffdc97;outline-offset:-8px}.flat .dim:not(.won){opacity:.4}.flat .won{outline:5px solid #ffd37a}
+@media(max-aspect-ratio:1/1){#panel{inset:auto 0 0;width:auto;height:46vh}}
+@media(max-height:620px){#panel{gap:10px;padding:16px 20px}h1,h2{font-size:32px}h3{font-size:21px}section{gap:8px}.b{min-height:52px}.b.go{min-height:56px}.people>div{min-height:62px}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="The game board, seven columns by six rows"></canvas>
+<div id="vignette"></div>
+<aside id="panel"></aside>
+<script type="module" src="main.js"></script>
+</body>
+</html>

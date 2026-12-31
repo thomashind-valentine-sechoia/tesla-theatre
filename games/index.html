@@ -29,7 +29,7 @@ main{flex:1;display:grid;grid-template:1fr 1fr/minmax(0,2fr) minmax(0,1fr);gap:1
 .game h2{font-size:clamp(26px,2.5vw,42px);line-height:1.05;font-weight:500;letter-spacing:-.02em}
 .game p{margin-top:6px;font-size:clamp(17px,1.5vw,25px);text-wrap:balance}
 #amp{grid-row:span 2}
-#amp:active{transform:scale(.985)}
+a.game:active{transform:scale(.985)}
 .game img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .game div{position:relative;background:linear-gradient(transparent,#08090be6 55%);padding-top:80px!important}
 #amp h2{font:400 clamp(38px,4.6vw,78px)/1 "Young Serif",serif;letter-spacing:0}
@@ -43,7 +43,7 @@ main{flex:1;display:grid;grid-template:1fr 1fr/minmax(0,2fr) minmax(0,1fr);gap:1
   <main>
     <a class="game" id="amp" href="verba/"><img src="verba/board.webp" alt=""><div><h2>Verba</h2><p>Build words with up to four phones</p></div></a>
     <a class="game" id="dra" href="draughts/"><img src="draughts/card.webp" alt=""><div><h2>Draughts</h2><p>Two players, or play the car</p></div></a>
-    <section class="game" id="row"><img src="verba/art/four.webp" alt=""><div><h2>Four in a row</h2><p>After that</p></div></section>
+    <a class="game" id="row" href="four/"><img src="four/board.webp" alt=""><div><h2>Four in a row</h2><p>Two players, or play the car</p></div></a>
   </main>
 </div>
 <script>
