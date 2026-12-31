@@ -1,86 +1,50 @@
 import * as T from './vendor/three.js';
-import { BONUS, CENTRE, N, points } from './engine.js';
+import { materials, studio, frame as woodFrame, softShadow, tileKit } from './materials.js';
+import { N } from './engine.js';
 import { clack } from './sound.js';
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&abcdefghijklmnopqrstuvwxyz';      // small letters are wild tiles
-const INK = '#141a2e', BLUE = '#1d3db3', FILL = { '': '#2a49c0', '2L': '#a5d3ff', '3L': '#2fc4a7', '2W': '#ffc93c', '3W': '#ff6f52' };
-const TOP = .02, TILE_H = .3, px = p => p % N - 7, pz = p => Math.floor(p / N) - 7;
+const CHIPS = ['#d3a24a', '#b1432f', '#1d7a70', '#6d95b8', '#efe6d0'];
+const TOP = -.01, px = p => p % N - 7, pz = p => Math.floor(p / N) - 7;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const ease = t => 1 - (1 - t) ** 3, inOut = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export async function makeStage(canvas, clear) {  // clear(): how much of each edge the panels cover, in pixels
-  await Promise.all([document.fonts.load('100px "Young Serif"'), document.fonts.load('700 100px Figtree')]);
-  const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.shadowMap.autoUpdate = false;
-  gl.toneMapping = T.NeutralToneMapping;
+  gl.toneMapping = T.ACESFilmicToneMapping;
   let ratio = Math.min(devicePixelRatio, 2);
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 1, 120);
-  const pm = new T.PMREMGenerator(gl); scene.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose();
-  const sun = new T.DirectionalLight('#fff', 2), sky = new T.HemisphereLight('#fff', '#c9d2e4', .5);
-  sun.position.set(-9, 17, -8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = .03;
-  Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 4, far: 40 });
-  scene.add(sun, sky);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 1, 160), m = await materials();
+  scene.environment = studio(gl); scene.background = new T.Color('#0b0c0f');
+  const key = new T.SpotLight('#ffe9cc', 1, 0, .5, .85, 0), rimLight = new T.DirectionalLight('#b9d0ff', .35);
+  key.position.set(-15, 24, -9); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4; key.shadow.normalBias = .03;
+  Object.assign(key.shadow.camera, { near: 12, far: 50 }); rimLight.position.set(16, 9, 6);
+  scene.add(key, key.target, rimLight);
 
-  // ---- Board ----
-  const table = new T.Mesh(new T.PlaneGeometry(90, 90), new T.ShadowMaterial({ opacity: .3 }));
-  table.rotation.x = -Math.PI / 2; table.position.y = -.75; table.receiveShadow = true;
-  const body = new T.Mesh(new T.RoundedBoxGeometry(16.7, .75, 16.7, 5, .26), new T.MeshPhysicalMaterial({ color: BLUE, roughness: .32, clearcoat: .7, clearcoatRoughness: .2 }));
-  body.position.y = -.375; body.receiveShadow = body.castShadow = true;
-  const S = 2040, C = S / 15, art = Object.assign(document.createElement('canvas'), { width: S, height: S }), g = art.getContext('2d');
-  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  BONUS.forEach((b, p) => {
-    const x = p % N * C, y = Math.floor(p / N) * C;
-    g.fillStyle = FILL[b]; g.fillRect(x, y, C, C);
-    if (!b) return;
-    g.fillStyle = INK;
-    if (p === CENTRE) { g.font = '400 112px "Young Serif"'; g.fillText('&', x + C / 2, y + C * .8); }
-    else { g.font = '700 72px Figtree'; g.fillText(b, x + C / 2, y + C * .69); }
-  });
-  const tex = c => Object.assign(new T.CanvasTexture(c), { colorSpace: T.SRGBColorSpace, anisotropy: 8 });
-  const face = new T.Mesh(new T.PlaneGeometry(15, 15), new T.MeshStandardMaterial({ map: tex(art), roughness: .55 }));
-  face.rotation.x = -Math.PI / 2; face.position.y = TOP - .01; face.receiveShadow = true;
-  const ribs = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: '#1f3ba6', roughness: .4 }), 32), m4 = new T.Matrix4();
-  for (let i = 0; i < 16; i++) {
-    ribs.setMatrixAt(i, m4.makeScale(15.06, .12, .06).setPosition(0, .04, i - 7.5));
-    ribs.setMatrixAt(16 + i, m4.makeScale(.06, .12, 15.06).setPosition(i - 7.5, .04, 0));
+  // ---- Board: a walnut frame with brass inlay around an ink-blue playing field, on a stone table ----
+  const table = new T.Mesh(new T.PlaneGeometry(110, 110), m.stone); table.rotation.x = -Math.PI / 2; table.position.y = -.9; table.receiveShadow = true;
+  const face = new T.Mesh(new T.PlaneGeometry(15, 15), m.field); face.rotation.x = -Math.PI / 2; face.position.y = -.02; face.receiveShadow = true;
+  const under = softShadow(22.4, 22.4, .19, .85); under.position.y = -.89;
+  const RAIL = 9.7, tray = new T.Group();        // where a player's tiles wait
+  {
+    const base = new T.Mesh(new T.RoundedBoxGeometry(10, .5, 1.7, 4, .1), m.walnut), bed = new T.Mesh(new T.BoxGeometry(9.3, .04, 1.16), m.leather);
+    const uv = base.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 10, uv.getY(i) * 1.7 + 4);
+    bed.position.y = .245; base.castShadow = base.receiveShadow = bed.receiveShadow = true; tray.add(base, bed);
+    for (const z of [-.6, .6]) { const l = new T.Mesh(new T.BoxGeometry(9.36, .06, .045), m.brass); l.position.set(0, .245, z); tray.add(l); }
+    for (const x of [-4.67, 4.67]) { const l = new T.Mesh(new T.BoxGeometry(.045, .06, 1.24), m.brass); l.position.set(x, .245, 0); tray.add(l); }
+    const sh = softShadow(12.4, 3.6, .17, .8); sh.position.y = -.24; tray.add(sh); tray.position.set(0, -.65, RAIL);
   }
-  ribs.castShadow = ribs.receiveShadow = true;
-  const RAIL = 9.75;                               // the tray where a player's tiles wait
-  const tray = new T.Mesh(new T.RoundedBoxGeometry(9.4, .4, 1.5, 4, .18), new T.MeshPhysicalMaterial({ color: '#16307f', roughness: .5, clearcoat: .3 }));
-  tray.position.set(0, -.52, RAIL); tray.castShadow = tray.receiveShadow = true;
-  const target = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .75 }));
-  target.rotation.x = -Math.PI / 2; target.position.y = TOP + .01; target.visible = false;
-  scene.add(table, body, face, ribs, tray, target);
-
-  // ---- Tiles: one body shape, and one letter decal per glyph cut from a shared sheet ----
-  const A = 256, sheet = Object.assign(document.createElement('canvas'), { width: A * 8, height: A * 8 }), k = sheet.getContext('2d');
-  k.textAlign = 'center';
-  [...GLYPHS].forEach((ch, i) => {
-    const x = i % 8 * A, y = (i >> 3) * A, wild = ch >= 'a' || ch === '&';
-    k.fillStyle = wild ? BLUE : INK; k.font = '400 184px "Young Serif"';
-    const up = ch.toUpperCase(), w = k.measureText(up).width, fit = Math.min(1, 178 / w);
-    k.save(); k.translate(x + A / 2 - (wild ? 0 : 8), y + 190); k.scale(fit, 1); k.fillText(up, 0, 0); k.restore();
-    if (!wild) { k.font = '700 54px Figtree'; k.fillText(points(ch), x + 220, y + 226); }
-  });
-  const ink = new T.MeshStandardMaterial({ map: tex(sheet), transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 });
-  const china = new T.MeshPhysicalMaterial({ color: '#fbf9f2', roughness: .28, clearcoat: .8, clearcoatRoughness: .12 });
-  const slab = new T.RoundedBoxGeometry(.92, TILE_H, .92, 4, .08), decals = {};
-  const decal = ch => decals[ch] ??= (() => {
-    const geo = new T.PlaneGeometry(.86, .86), i = GLYPHS.indexOf(ch), u = i % 8 / 8, v = 1 - (i >> 3) / 8, d = 1 / 8;
-    geo.attributes.uv.set([u, v, u + d, v, u, v - d, u + d, v - d]); geo.rotateX(-Math.PI / 2); return geo;
-  })();
-  const makeTile = ch => {
-    const t = new T.Group(), b = new T.Mesh(slab, china), l = new T.Mesh(decal(ch), ink);
-    b.castShadow = b.receiveShadow = true; b.position.y = TILE_H / 2; l.position.y = TILE_H + .003; l.receiveShadow = true;
-    t.add(b, l); return t;
-  };
+  const target = new T.Mesh(new T.PlaneGeometry(.95, .95), new T.MeshBasicMaterial({ color: '#ffe2a6', transparent: true, opacity: .6 }));
+  target.rotation.x = -Math.PI / 2; target.position.y = TOP; target.visible = false;
+  scene.add(table, under, woodFrame(m, 15, .9, .95), face, tray, target);
+  const kit = tileKit(m, GLYPHS), decal = kit.decal, makeTile = ch => { const t = kit.make(ch); t.rotation.y = (Math.random() - .5) * .022; return t; };
   let tiles = new Map();
   const put = (p, ch) => { const t = makeTile(ch); t.position.set(px(p), TOP, pz(p)); scene.add(t); tiles.set(p, t); return t; };
   const wipe = () => { held.forEach(t => scene.remove(t.mesh)); held.clear(); tiles.forEach(t => scene.remove(t)); tiles = new Map(); };
 
   // ---- Camera: aim at a point and stand back far enough to keep the wanted area clear of the panels ----
-  const REST = { x: 0, z: .95, half: 8.5, deep: 9.7, tilt: .24, turn: 0 }, view = { ...REST };
+  const REST = { x: 0, z: 1.25, half: 8.45, deep: 9.5, tilt: .27, turn: 0 }, view = { ...REST };
   const corner = new T.Vector3();
   const aim = () => {
     const W = innerWidth, H = innerHeight, c = clear(), w = Math.max(80, W - c.left - c.right), h = Math.max(80, H - c.top - c.bottom);
@@ -102,19 +66,19 @@ export async function makeStage(canvas, clear) {  // clear(): how much of each e
 
   // ---- Drawing happens only while something moves, to spare the car's processor ----
   const moves = new Set(); let dirty = true, drift = false, slow = 0, prev = 0;
-  const move = (ms, fn, delay = 0) => calm ? (fn(1), dirty = true, Promise.resolve()) : new Promise(done => moves.add({ at: performance.now() + delay, ms, fn, done }));
+  const move = (ms, fn, delay = 0) => calm ? (fn(1), dirty = fresh = true, Promise.resolve()) : new Promise(done => moves.add({ at: performance.now() + delay, ms, fn, done }));
   const frame = now => {
     requestAnimationFrame(frame);
     for (const m of moves) {
       if (now < m.at) continue;
-      const t = Math.min(1, (now - m.at) / m.ms); m.fn(t); dirty = true;
+      const t = Math.min(1, (now - m.at) / m.ms); m.fn(t); dirty = fresh = true;
       if (t === 1) { moves.delete(m); m.done(); }
     }
     if (drift && !calm) { view.turn = Math.sin(now / 9000) * .22; dirty = true; }
     if (!dirty || document.hidden) { prev = 0; return; }
     if (prev && now - prev > 45) { if (++slow > 25 && ratio > .8) { ratio *= .75; slow = 0; gl.setPixelRatio(ratio); } } else slow = Math.max(0, slow - 1);
     prev = now;
-    aim(); gl.shadowMap.needsUpdate = moves.size > 0 || fresh; fresh = false; dirty = moves.size > 0;
+    aim(); gl.shadowMap.needsUpdate = fresh; fresh = false; dirty = moves.size > 0;
     gl.render(scene, cam);
   };
   let fresh = true;
@@ -146,8 +110,8 @@ export async function makeStage(canvas, clear) {  // clear(): how much of each e
   const pixel = (x, y, z) => { const v = new T.Vector3(x, y, z).project(cam); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; };
   const burst = (n, x = 0, z = 0) => {             // a shower of little enamel chips
     if (calm) return;
-    const chips = new T.InstancedMesh(new T.BoxGeometry(.3, .08, .3), new T.MeshStandardMaterial({ roughness: .35 }), n), o = new T.Object3D(), c = new T.Color();
-    const bits = Array.from({ length: n }, (_, i) => { chips.setColorAt(i, c.set(Object.values(FILL)[i % 5])); const a = Math.random() * 6.3, s = 1 + Math.random() * 7; return { vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: 9 + Math.random() * 7, r: Math.random() * 9 }; });
+    const chips = new T.InstancedMesh(new T.BoxGeometry(.26, .05, .26), new T.MeshStandardMaterial({ roughness: .3, metalness: .5 }), n), o = new T.Object3D(), c = new T.Color();
+    const bits = Array.from({ length: n }, (_, i) => { chips.setColorAt(i, c.set(CHIPS[i % 5])); const a = Math.random() * 6.3, s = 1 + Math.random() * 7; return { vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: 9 + Math.random() * 7, r: Math.random() * 9 }; });
     chips.castShadow = true; chips.frustumCulled = false; scene.add(chips);
     move(2600, k => {
       const t = k * 2.6;
@@ -194,7 +158,7 @@ export async function makeStage(canvas, clear) {  // clear(): how much of each e
         if (t && t.ch !== ch) { t.mesh.children[1].geometry = decal(ch); t.ch = ch; }
         if (!t) { held.set(x.id, t = { mesh: makeTile(ch), ch }); scene.add(t.mesh); }
         t.pos = x.pos;
-        const to = x.pos === null ? [(inTray.indexOf(x) - (inTray.length - 1) / 2) * 1.22, -.32, RAIL] : [px(x.pos), TOP, pz(x.pos)];
+        const to = x.pos === null ? [(inTray.indexOf(x) - (inTray.length - 1) / 2) * 1.22, -.38, RAIL] : [px(x.pos), TOP, pz(x.pos)];
         if (isNew) { t.mesh.position.set(...to); dropIn(t.mesh, i * 90, 6); }
         else { const m = t.mesh, a = m.position.clone(), b = new T.Vector3(...to); if (a.distanceTo(b) > .01) move(170, k => { if (hold !== m) m.position.lerpVectors(a, b, ease(k)); }); }
       });
@@ -215,10 +179,7 @@ export async function makeStage(canvas, clear) {  // clear(): how much of each e
       refresh(); return pos;
     },
     win() { burst(220); setTimeout(() => burst(160, 3, 2), 500); [...tiles.values()].forEach(t => move(600, k => { t.position.y = TOP + Math.sin(k * Math.PI) * .9; }, (t.position.x + t.position.z + 14) * 45)); },
-    light(evening) {
-      sun.intensity = evening ? 1.1 : 1.75; sun.color.set(evening ? '#ffd9a8' : '#ffffff'); sky.intensity = evening ? .12 : .5;
-      scene.environmentIntensity = evening ? .28 : .42; table.material.opacity = evening ? .55 : .26; refresh();
-    },
+    light(dim) { key.intensity = dim ? 2 : 3.7; key.color.set(dim ? '#ffd9ab' : '#ffeed8'); rimLight.intensity = dim ? .12 : .35; scene.environmentIntensity = dim ? .3 : .6; refresh(); },
     refresh,
   };
 }

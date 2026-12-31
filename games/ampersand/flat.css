@@ -1,11 +1,11 @@
 /* The flat board, for a car whose browser can't draw in 3D. */
-.bd{position:absolute;display:grid;grid-template:repeat(15,1fr)/repeat(15,1fr);gap:1px;padding:4px;background:var(--deep);border-radius:12px;container-type:inline-size}
-.bd i{position:relative;display:grid;place-items:center;border-radius:12%;background:var(--cell);font:700 2.5cqw/1 Figtree,sans-serif;color:var(--ink)}
-.bd .b2L{background:var(--b2l)}.bd .b3L{background:var(--b3l)}.bd .b2W{background:var(--b2w)}.bd .b3W{background:var(--b3w)}
+.bd{position:absolute;display:grid;grid-template:repeat(15,1fr)/repeat(15,1fr);gap:1px;padding:4px;background:#0b1220;border-radius:12px;container-type:inline-size}
+.bd i{position:relative;display:grid;place-items:center;border-radius:12%;background:#1c2b47;font:700 2.5cqw/1 Figtree,sans-serif;color:#141a2e}
+.bd .b2L{background:#6d95b8}.bd .b3L{background:#1d7a70}.bd .b2W{background:#d3a24a}.bd .b3W{background:#b1432f}
 .bd .mid{font:400 5cqw/1 "Young Serif",serif}
-.bd .t{background:var(--porcelain);font:400 4.6cqw/1 "Young Serif",serif;box-shadow:inset 0 -.35cqw 0 #cfcabb}
+.bd .t{background:#f3ead6;font:400 4.6cqw/1 "Young Serif",serif;box-shadow:inset 0 -.35cqw 0 #cfcabb}
 .bd .t small{position:absolute;right:9%;bottom:9%;font:700 1.5cqw/1 Figtree,sans-serif}
-.bd .wild{color:var(--blue)}
+.bd .wild{color:#8c1f14}
 .bd .new{background:#fff3c4;box-shadow:inset 0 -.35cqw 0 #dfc56a;cursor:grab}
-.bd .last{box-shadow:inset 0 -.35cqw 0 #cfcabb,0 0 0 .35cqw var(--b2w)}
+.bd .last{box-shadow:inset 0 -.35cqw 0 #cfcabb,0 0 0 .35cqw #d3a24a}
 .bd .aim{outline:3px solid #fff;outline-offset:-1px;z-index:2}

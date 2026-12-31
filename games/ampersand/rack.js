@@ -1,7 +1,7 @@
 import { TILES, RACK, points, loadWords } from './engine.js';
 import { clack, rustle, tick } from './sound.js';
 
-const BAG = `<svg viewBox="0 0 86 100" aria-hidden="true"><path d="M27 24C8 40 2 62 5 80c2 13 14 17 38 17s36-4 38-17c3-18-3-40-22-56z" fill="#2447c4"/><path d="M59 24c19 16 25 38 22 56-2 13-14 17-38 17 24-8 30-38 16-73z" fill="#1a3596"/><path d="M27 24C20 16 17 9 21 4c6 5 9 1 13 1s6 4 9 0 6 0 10 0 7 4 12-1c5 5 1 12-6 20z" fill="#3a5cd8"/><path d="M25 25h36" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/><path d="M57 26c7 5 8 10 6 17m-6-17c2 6 1 11-3 15" stroke="#ffc93c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const BAG = `<img src="${new URL('art/bag.webp', import.meta.url)}" alt="" draggable="false">`;
 export const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 export const button = (text, cls, fn, disabled = false) => { const b = h('button', cls, text); b.type = 'button'; b.onclick = fn; b.disabled = disabled; return b; };
 
@@ -87,7 +87,8 @@ export function playerView(root, { send, turned = () => false, key = '' }) {
   const tileEl = id => {
     const l = TILES[id], e = h('div', 'tile' + (l === '&' ? ' wild' : ''), l);
     if (l !== '&') e.append(h('small', '', points(l)));
-    e.dataset.id = id; return e;
+    const n = l === '&' ? 26 : l.charCodeAt(0) - 65;       // which picture on the sheet
+    e.style.setProperty('--i', n % 9); e.style.setProperty('--r', Math.floor(n / 9)); e.dataset.id = id; return e;
   };
 
   function draw() {
@@ -102,7 +103,6 @@ export function playerView(root, { send, turned = () => false, key = '' }) {
     bag.setAttribute('aria-label', wait ? `Draw a tile, ${wait} to draw` : `${s.bag} tiles left in the bag`);
 
     const w = stand.clientWidth / RACK;
-    stand.style.setProperty('--fs', w * .56 + 'px');
     for (const [id, el] of els) if (!slots.includes(id) && el !== drag?.el) { el.remove(); els.delete(id); }
     slots.forEach((id, i) => {
       if (id === null) return;
@@ -110,7 +110,7 @@ export function playerView(root, { send, turned = () => false, key = '' }) {
       if (!el) els.set(id, el = tileEl(id));
       if (!el.parentNode) stand.append(el);
       el.classList.toggle('pick', picked.has(id)); el.classList.toggle('gone', out.includes(id));
-      if (el !== drag?.el) el.style.transform = `translate(${i * w + 2.5}px,${picked.has(id) ? -w * .16 : 0}px)`;
+      if (el !== drag?.el) el.style.transform = `translate(${i * w}px,${picked.has(id) ? -w * .16 : 0}px)`;
     });
 
     if (s.phase === 'over') {

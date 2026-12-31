@@ -54,7 +54,7 @@ function hear(m) {
       if (people().length >= 4) return link.send(m.pid, { t: 'no', why: 'full' });
       st.people.push({ pid: m.pid, name }); sfx.joined();
     } else if (!g()) people()[i].name = name;
-    seen.set(m.pid, Date.now()); save(); check(true); return tell(m.pid);
+    seen.set(m.pid, Date.now()); save(); check(); return tell(m.pid);
   }
   if (i < 0 || !g()) return;
   seen.set(m.pid, Date.now());
@@ -82,7 +82,7 @@ async function after(m) {
   draw(); tellAll(); turnToSeat();
 }
 const staged = () => g().staged.map(t => ({ ...t, w: TILES[t.id] === '&' }));
-const check = force => { const now = people().map(p => p.name + on(p)).join() + linked; if (force || now !== wasOn) { wasOn = now; draw(); } };
+const check = () => { const now = people().map(p => p.name + on(p)).join() + linked; if (now !== wasOn) { wasOn = now; draw(); } };
 setInterval(() => { check(); tellAll(); }, 6000);
 
 // ---- Placing tiles on the board ----
@@ -123,18 +123,23 @@ function showFly(text, cls, cells) {
 // ---- The side panel ----
 const fitQr = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); const d = h('div'); d.id = 'qr'; d.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); d.firstChild.setAttribute('aria-label', 'QR code to join'); return d; };
 const joinBits = () => { const u = joinUrl(), p = h('p', '', `Or go to ${u.host + u.pathname.replace(/\/$/, '')} and type `); p.append(h('span', 'code', pretty(st.code))); return [fitQr(u.href + '#' + st.code), p]; };
+const badge = p => { const i = h('i', '', [...p.name][0].toUpperCase()); i.setAttribute('aria-hidden', 'true'); return i; };
 const listed = new Set();
+let pressing = false, late = false;               // never swap a button away while a finger is on it
+panel.addEventListener('pointerdown', () => { pressing = true; });
+for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => setTimeout(() => { pressing = false; if (late) { late = false; draw(); } }));
 function draw() {
+  if (pressing) { late = true; return; }
   const out = [];
   if (phase() === 'lobby') {
     const list = h('div', 'people');
     st.people.forEach((p, i) => {
       const d = h('div', listed.has(p.pid) ? '' : 'pop-in'); listed.add(p.pid);
-      d.append(h('span', '', p.name)); if (!on(p)) d.append(h('small', '', 'offline'));
+      d.append(badge(p), h('span', '', p.name)); if (!on(p)) d.append(h('small', '', 'offline'));
       const x = button('✕', '', () => { st.people.splice(i, 1); listed.delete(p.pid); if (!p.local) { blocked.add(p.pid); link.send(p.pid, { t: 'no', why: 'removed' }); } save(); draw(); });
       x.setAttribute('aria-label', `Remove ${p.name}`); d.append(x); list.append(d);
     });
-    out.push(h('h1', '', 'Ampersand'), h('p', '', st.people.length ? '' : 'Scan with your phone’s camera to join. Up to four can play. If you’re driving, leave it to your passengers.'), ...joinBits(), list);
+    out.push(h('h1', '', 'Ampersand'), h('p', '', st.people.length ? '' : 'Scan with your phone’s camera to join. Up to four can play, but not the driver.'), ...joinBits(), list);
     if (!linked) out.push(h('p', '', 'Connecting to the phone link.'));
     if (st.people.length < 4) out.push(button('Add a player without a phone', 'b', addLocal));
     const foot = h('div', 'foot'); foot.append(button(st.people.length > 1 ? `Start with ${st.people.length} players` : 'Start', 'b go', start, !st.people.length));
@@ -146,7 +151,7 @@ function draw() {
     const won = G.players.filter(p => p.score === top), list = h('div', 'people');
     G.players.forEach((p, i) => {
       const d = h('div', !over && i === G.turn ? 'on' : over && p.score === top ? 'on' : '');
-      d.append(h('span', '', p.name)); if (!on(p)) d.append(h('small', '', 'offline')); d.append(h('b', '', p.score)); list.append(d);
+      d.append(badge(p), h('span', '', p.name)); if (!on(p)) d.append(h('small', '', 'offline')); d.append(h('b', '', p.score)); list.append(d);
     });
     out.push(h('h2', '', over ? won.length > 1 ? 'It’s a draw' : `${won[0].name} wins` : `${who.name}’s turn`), list);
     if (over) out.push(h('p', '', 'Points for tiles left on a stand have been taken off.'), h('div', 'grow'), button('Play again', 'b go', () => begin(G.players, (G.starter + 1) % G.players.length)), button('Change players', 'b', lobby), button('Arcade', 'b', leave));
@@ -181,7 +186,7 @@ const leave = () => { location.href = '../'; };
 const menu = () => pop(document.body, 'Menu', (card, end) => {
   const list = h('div', 'list'), b = (t, fn) => list.append(button(t, 'b', () => { end(); fn(); })), who = g().players[g().turn].name;
   b(sfx.soundOn() ? 'Sound off' : 'Sound on', () => sfx.setSound(!sfx.soundOn()));
-  b(document.body.classList.contains('evening') ? 'Day lighting' : 'Evening lighting', () => light(!document.body.classList.contains('evening')));
+  b(document.body.classList.contains('evening') ? 'Brighter lighting' : 'Dimmer lighting', () => light(!document.body.classList.contains('evening')));
   b('How to play', help);
   b('Reconnect a phone', () => pop(document.body, 'Scan to get back in', c => c.append(...joinBits())));
   b(`Skip ${who}`, () => { if (busy) return; const i = g().turn; if (act(g(), i, { a: 'pass' }, words).ok) { g().log.at(-1).kind = 'skip'; after(g().log.at(-1)); } });
