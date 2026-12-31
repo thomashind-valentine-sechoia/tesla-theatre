@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Chess</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../verba/rack.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0c0f;color:var(--ink);font:500 19px/1.35 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;opacity:0;transition:opacity .6s}
+canvas.ready{opacity:1}
+#vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(75% 85% at 36% 46%,transparent 50%,#050608b3 100%)}
+button,a.b{font:600 19px/1.1 Figtree,sans-serif;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+#panel>*{flex:none}#panel>.grow{flex:1 0 0}
+#panel{position:fixed;z-index:4;inset:0 0 0 auto;width:clamp(300px,30vw,460px);padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;gap:clamp(12px,1.9vh,24px);background:linear-gradient(90deg,#0e1014d9,#0e1014f5 30%);box-shadow:inset 1px 0 0 #d8ab5c40;overflow:auto;scrollbar-width:none}
+h1,h2{margin:0;font:400 clamp(34px,3.5vw,54px)/1.04 "Young Serif",serif;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;color:var(--ink);font-size:21px}
+.b{min-height:60px;padding:0 20px;border-radius:10px;background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff1a}
+a.b{display:grid;place-items:center;text-decoration:none;text-align:center}
+.b:active{background:#ffffff26}
+.b.go{background:linear-gradient(#e6c07a,#c8954a);color:#1c130a;min-height:70px;font-size:22px;box-shadow:inset 0 1px 0 #fff3d6b3,0 6px 18px #0008}
+.b.go:active{background:#c8954a}
+.row{display:flex;gap:10px}.row>*{flex:1 1 auto;padding:0 10px}
+.pick{display:flex;gap:4px;padding:4px;border-radius:13px;background:#ffffff0f}
+.pick button{flex:1 1 auto;min-height:58px;padding:0 6px;border-radius:9px;background:none;color:#cfc8b8}
+.pick [aria-pressed=true]{background:#f3ead6;color:#1c130a}
+.people{display:grid}
+.people>div{display:flex;align-items:center;gap:14px;min-height:76px;padding:8px 4px;font-size:22px;border-bottom:1px solid #ffffff1c;color:#cfc8b8}
+.people i{flex:none;width:46px;height:58px;display:grid;opacity:.6}
+.people svg,.flat svg,.up svg{width:100%;height:100%;display:block;overflow:visible}
+.people span{flex:1;display:grid}
+.people small{font-size:16px;color:var(--dim)}
+.people b{font:600 30px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.people .on{color:#fff}.people .on i{opacity:1}.people .on b{color:var(--brass)}
+#fly{position:fixed;z-index:3;pointer-events:none;white-space:nowrap;font:400 clamp(70px,8vw,118px)/1 "Young Serif",serif;color:#f6d692;text-shadow:0 2px 0 #7a5420,0 10px 34px #000,0 0 60px #000c;transform:translate(-50%,-100%);opacity:0}
+#fly.big{animation:up 1.5s forwards cubic-bezier(.2,.9,.3,1)}
+@keyframes up{0%{transform:translate(-50%,-55%) scale(.8);opacity:0}18%{transform:translate(-50%,-85%);opacity:1}75%{transform:translate(-50%,-92%);opacity:1}100%{transform:translate(-50%,-110%);opacity:0}}
+.pop{position:fixed}
+.pop .list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flat{position:fixed;z-index:1;pointer-events:none;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));border-radius:10px;overflow:hidden;box-shadow:0 0 0 10px #4a2c1b,0 0 0 11px #d2a357;container-type:inline-size}
+.flat i{display:grid;grid-template:100%/100%;place-items:center;background:#dcb886;position:relative}.flat .d{background:#6b3d24}.flat .last{background:#c79a55}
+.flat .to::after{content:"";width:36%;height:36%;border-radius:50%;background:#ffd68a;box-shadow:0 0 14px #ffc45c}
+.flat .take::after{width:88%;height:88%;position:absolute;background:none;box-shadow:inset 0 0 0 .7cqw #ff6a3c}
+.flat .on{background:#c9973f}.flat .check{background:radial-gradient(#ff4a24,#c23a1a 70%)}
+.flat b{width:84%;height:88%;grid-area:1/1;z-index:1;filter:drop-shadow(0 .4cqw .4cqw #0008)}.flat i::after{grid-area:1/1}
+.plain #vignette{display:none}
+.said{flex:1 1 0!important;min-height:0;overflow:auto;scrollbar-width:none;align-content:start;display:grid;grid-template-columns:2.4em 1fr 1fr;gap:2px 8px;font-size:20px;font-variant-numeric:tabular-nums}
+.said span{padding:5px 8px;border-radius:7px}.said .n{color:var(--dim);padding-left:4px}.said .now{background:#d8ab5c33;color:#fff}
+.up{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.up button{display:grid;gap:8px;justify-items:center;padding:14px 6px;height:auto}.up svg{height:110px}
+@media(max-aspect-ratio:1/1){#panel{inset:auto 0 0;width:auto;height:min(44vh,430px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="The chess board"></canvas>
+<div id="vignette"></div>
+<aside id="panel"></aside>
+<div id="fly" hidden></div>
+<script type="module" src="host.js"></script>
+</body>
+</html>
