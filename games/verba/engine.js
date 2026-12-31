@@ -1,4 +1,4 @@
-// Ampersand: the rules. No page or network code in here, so the car, the phones and the tests all share it.
+// Verba: the rules. No page or network code in here, so the car, the phones and the tests all share it.
 export const N = 15, CENTRE = 112, RACK = 7, FULL_RACK = 40;
 
 // letter: [how many, points]. "&" is the wild tile.

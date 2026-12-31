@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#17191d">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="../ampersand/icon.svg">
-<link rel="stylesheet" href="../ampersand/rack.css">
+<link rel="icon" href="../verba/icon.svg">
+<link rel="stylesheet" href="../verba/rack.css">
 <style>
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;color:var(--ink);font:500 18px/1.35 Figtree,system-ui,sans-serif}
 #door{position:fixed;inset:0;overflow:auto;display:grid;align-content:center;justify-content:center;grid-template-columns:min(100%,400px);padding:24px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));gap:18px}
 #door h1{margin:0;font:400 38px/1.08 "Young Serif",serif;text-wrap:balance}
 #door p{margin:0;color:var(--dim)}
-#door .amp{width:104px;height:112px;margin-left:-7px;background:url(../ampersand/art/tiles.webp) 100% 100%/900% 300%;filter:drop-shadow(0 10px 10px #000a);font-size:0}
+#door .amp{width:104px;height:112px;margin-left:-7px;background:url(../verba/art/tiles.webp) 37.5% 100%/900% 300%;filter:drop-shadow(0 10px 10px #000a);font-size:0}
 form{display:grid;gap:14px}
 label{display:grid;gap:6px;font-weight:600}
 input{font:600 24px/1 Figtree,sans-serif;height:62px;border:1px solid #d8ab5c80;border-radius:10px;background:#0007;color:var(--ink);padding:0 16px;width:100%}
@@ -36,9 +36,9 @@ input:focus{outline:2px solid var(--brass);outline-offset:1px}
 <div id="game" class="surface" hidden><div id="pad"></div><div id="lost" role="status" hidden>Reconnecting to the car</div></div>
 <script type="module">
 if (location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname)) location.protocol = 'https:';
-import { connect, random, ALPHABET } from '../ampersand/link.js';
-import { playerView } from '../ampersand/rack.js';
-import { yourTurn, joined, fanfare } from '../ampersand/sound.js';
+import { connect, random, ALPHABET } from '../verba/link.js';
+import { playerView } from '../verba/rack.js';
+import { yourTurn, joined, fanfare } from '../verba/sound.js';
 
 const $ = s => document.querySelector(s), door = $('#door'), game = $('#game');
 const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -51,7 +51,7 @@ const fit = () => document.body.classList.toggle('sideways', sideways());
 addEventListener('resize', fit);
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const amp = () => el('div', { className: 'amp', textContent: '&', ariaHidden: 'true' });
+const amp = () => el('div', { className: 'amp', textContent: 'V', ariaHidden: 'true' });
 const show = (id, ...kids) => { if (screen_ === id) return; screen_ = id; game.hidden = true; door.hidden = false; door.replaceChildren(...kids); fit(); };
 
 function askCode(err = '') {

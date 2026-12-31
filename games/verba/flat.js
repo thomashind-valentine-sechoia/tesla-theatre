@@ -23,7 +23,7 @@ export function makeStage(canvas, clear) {
   };
   addEventListener('resize', draw);
   return {
-    lobby() { board = [...EMPTY].map((c, p) => p >= 108 && p < 117 ? 'AMPERSAND'[p - 108] : c).join(''); list = []; draw(); },
+    lobby() { board = [...EMPTY].map((c, p) => p >= 110 && p < 115 ? 'VERBA'[p - 110] : c).join(''); list = []; draw(); },
     async show(x) { board = x; list = []; last = []; draw(); this.board = x; },
     screen(c) { return { x: b.x + (c.reduce((a, p) => a + p % N, 0) / c.length + .5) * size, y: b.y + Math.min(...c.map(p => Math.floor(p / N))) * size }; },
     async play(move, scored) { const n = [...board]; move.tiles.forEach(t => { n[t.pos] = t.w ? t.l.toLowerCase() : t.l; }); board = n.join(''); last = move.tiles.map(t => t.pos); list = []; draw(); clack(); scored(); await new Promise(r => setTimeout(r, 1500)); },

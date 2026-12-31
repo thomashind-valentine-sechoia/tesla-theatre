@@ -49,8 +49,10 @@
 .pop .hint{color:var(--dim)}
 .yes{font:400 clamp(40px,14vmin,84px)/1 "Young Serif",serif}
 .yes.good{color:var(--good)}.yes.bad{color:var(--bad)}
-.az{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
-.az button{min-height:clamp(36px,10vmin,58px);border-radius:7px;background:linear-gradient(#f6eedb,#e0d5ba);color:#1b1a1c;box-shadow:0 2px 0 #4a2415;font:400 21px/1 "Young Serif",serif}
-.az .wide{font:600 15px/1 Figtree,sans-serif}
+.qwerty{display:grid;gap:clamp(5px,1.6vmin,9px)}
+.qwerty div{display:flex;justify-content:center;gap:clamp(4px,1.2vmin,8px)}
+.qwerty button{flex:0 1 calc(10% - 6px);padding:0;min-height:clamp(36px,10vmin,58px);border-radius:7px;background:linear-gradient(#f6eedb,#e0d5ba);color:#1b1a1c;box-shadow:0 2px 0 #4a2415;font:400 21px/1 "Young Serif",serif}
+.qwerty .wide{flex-basis:calc(16% - 6px);background:#ffffff1f;color:var(--ink);box-shadow:none;font:600 20px/1 Figtree,sans-serif}
+.pop .x{width:clamp(44px,12vmin,60px);padding:0;font-size:20px}
 @media(prefers-reduced-motion:reduce){.bag.ready{animation:none}.tile,.bd{transition:none}}
 .surface{background:radial-gradient(90% 120% at 50% 20%,#00000000,#000000a6),#23272d url(art/stone.jpg) center/900px}

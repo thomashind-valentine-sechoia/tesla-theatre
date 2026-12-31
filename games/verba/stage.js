@@ -123,8 +123,8 @@ export async function makeStage(canvas, clear) {  // clear(): how much of each e
   return {
     lobby() {                                    // the title, spelled out on the board
       wipe(); tray.visible = false; Object.assign(view, { x: 0, z: 0, half: 7, deep: 6.6, tilt: .8 }); drift = true;
-      const at = (r, c, ch) => put(r * N + c, ch), all = [...'AMPERSAND'].map((c, i) => at(7, 3 + i, c));
-      [...'ARK'].forEach((c, i) => all.push(at(8 + i, 5, c))); [...'RIVE'].forEach((c, i) => all.push(at(8 + i, 11, c)));
+      const at = (r, c, ch) => put(r * N + c, ch), all = [...'VERBA'].map((c, i) => at(7, 5 + i, c));
+      for (const [r, c, ch] of [[4, 5, 'D'], [5, 5, 'R'], [6, 5, 'I'], [8, 5, 'E'], [6, 9, 'P'], [8, 9, 'R'], [9, 9, 'K']]) all.push(at(r, c, ch));     // drive and park
       all.forEach((t, i) => dropIn(t, 300 + i * 85, 9)); refresh();
     },
     async show(board, quick) {

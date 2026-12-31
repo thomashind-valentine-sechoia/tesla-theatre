@@ -135,11 +135,11 @@ function draw() {
     const list = h('div', 'people');
     st.people.forEach((p, i) => {
       const d = h('div', listed.has(p.pid) ? '' : 'pop-in'); listed.add(p.pid);
-      d.append(badge(p), h('span', '', p.name)); if (!on(p)) d.append(h('small', '', 'offline'));
+      d.append(h('span', '', p.name)); if (!on(p)) d.append(h('small', '', 'offline'));
       const x = button('✕', '', () => { st.people.splice(i, 1); listed.delete(p.pid); if (!p.local) { blocked.add(p.pid); link.send(p.pid, { t: 'no', why: 'removed' }); } save(); draw(); });
       x.setAttribute('aria-label', `Remove ${p.name}`); d.append(x); list.append(d);
     });
-    out.push(h('h1', '', 'Ampersand'), h('p', '', st.people.length ? '' : 'Scan with your phone’s camera to join. Up to four can play, but not the driver.'), ...joinBits(), list);
+    out.push(h('h1', '', 'Verba'), h('p', '', st.people.length ? '' : 'Scan with your phone’s camera to join. Up to four can play, but not the driver.'), ...joinBits(), list);
     if (!linked) out.push(h('p', '', 'Connecting to the phone link.'));
     if (st.people.length < 4) out.push(button('Add a player without a phone', 'b', addLocal));
     const foot = h('div', 'foot'); foot.append(button(st.people.length > 1 ? `Start with ${st.people.length} players` : 'Start', 'b go', start, !st.people.length));

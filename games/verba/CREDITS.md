@@ -1,4 +1,4 @@
-# Ampersand: what it uses
+# Verba: what it uses
 
 - **Word list** (`words.txt`): the public domain ENABLE list, plus British spellings from SCOWL. SCOWL's licence is in `words-licence.txt`.
 - **Meanings** (`meanings/`): Princeton WordNet, shortened. Its licence is in `meanings/licence.txt`. A few short words have hand-written meanings.

@@ -8,11 +8,16 @@ export const button = (text, cls, fn, disabled = false) => { const b = h('button
 export const pop = (host, title, fill) => new Promise(done => {
   const back = h('div', 'pop'), card = h('div'), head = h('div', 'head');
   const end = v => { back.remove(); done(v); };
-  head.append(h('h3', '', title), button('Close', 'btn', () => end(null)));
+  head.append(h('h3', '', title), Object.assign(button('✕', 'btn x', () => end(null)), { ariaLabel: 'Close' }));
   card.append(head); fill(card, end); back.append(card); host.append(back);
 });
-const az = (fn, extra = []) => { const g = h('div', 'az'); g.append(...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => button(l, '', () => fn(l))), ...extra); return g; };
-export const letters = host => pop(host, 'Which letter is your & tile?', (card, end) => card.append(az(end)));
+const keyboard = (fn, wipe) => {
+  const g = h('div', 'qwerty');
+  for (const line of ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']) { const row = h('div'); row.append(...[...line].map(l => button(l, '', () => fn(l)))); g.append(row); }
+  if (wipe) g.lastChild.append(Object.assign(button('⌫', 'wide', wipe), { ariaLabel: 'Delete' }));
+  return g;
+};
+export const letters = host => pop(host, 'Which letter is your & tile?', (card, end) => card.append(keyboard(end)));
 const KIND = { n: 'noun', v: 'verb', a: 'adjective', r: 'adverb', u: 'exclamation', p: 'preposition', c: 'joining word', o: 'pronoun' };
 const sheets = {};
 export async function meaning(w) {               // [text, kind] or null when there is no meaning on file
@@ -28,7 +33,7 @@ export const checker = (host, words) => pop(host, 'Check a word', card => {     
   let w = ''; const area = h('div', 'area'); card.append(area);
   const type = () => {
     const out = h('div', 'word', w || 'Type a word'); out.classList.toggle('hint', !w);
-    area.replaceChildren(out, az(l => { if (w.length < 15) w += l; type(); }, [button('Delete', 'wide', () => { w = w.slice(0, -1); type(); })]), button('Check', 'btn go', verdict, w.length < 2));
+    area.replaceChildren(out, keyboard(l => { if (w.length < 15) w += l; type(); }, () => { w = w.slice(0, -1); type(); }), button('Check', 'btn go', verdict, w.length < 2));
   };
   const verdict = async () => {
     const all = words(), ok = all?.has(w.toLowerCase());
@@ -74,15 +79,6 @@ export function playerView(root, { send, turned = () => false, key = '' }) {
     }
     slots[at] = id;
   };
-  const best = () => {                           // longest word spelled by neighbours on the stand
-    if (!words) return '';
-    const run = slots.map(id => id === null ? ' ' : TILES[id]).join('');
-    for (let n = RACK; n > 1; n--) for (let i = 0; i + n <= RACK; i++) {
-      const w = run.slice(i, i + n);
-      if (/^[A-Z]+$/.test(w) && words.has(w.toLowerCase())) return w;
-    }
-    return '';
-  };
   const say = (big, small = '', cls = '') => { $('.say h2').textContent = big; const p = $('.say p'); p.textContent = small; p.className = cls; };
   const tileEl = id => {
     const l = TILES[id], e = h('div', 'tile' + (l === '&' ? ' wild' : ''), l);
@@ -119,10 +115,7 @@ export function playerView(root, { send, turned = () => false, key = '' }) {
     } else if (note) say(note.big, note.small, note.cls);
     else if (out.length) s.try ? say(s.try.words || 'Not there yet', s.try.err ?? `${s.try.total} points if you finish now`, s.try.ok ? 'good' : 'bad') : say('Now place them', 'Drag your tiles into position on the car screen.');
     else if (wait) say(wait === RACK ? 'Tap the bag' : `Draw ${wait} more`, wait === RACK ? 'Each tap draws one tile.' : 'Keep tapping the bag.');
-    else {
-      const b = best();
-      say(mine() ? 'Your turn' : `${who}’s turn`, b ? `${b} is a word` : mine() ? 'Tap the tiles you want, then Play.' : 'Slide your tiles around to try out words.', b ? 'good' : '');
-    }
+    else say(mine() ? 'Your turn' : `${who}’s turn`, mine() ? 'Tap the tiles you want, then Play.' : 'Slide your tiles around to try out words.');
 
     const list = [], n = picked.size;
     if (s.phase === 'play') {
