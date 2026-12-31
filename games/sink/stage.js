@@ -163,7 +163,7 @@ export async function makeStage(canvas) {
     const wide = n === 2 ? 24.4 : 31.4, tall = n === 2 ? 20 : 23.6, d = Math.max(wide / (2 * Math.tan(.297) * A), tall / (2 * Math.tan(.297)) * .9) + (n === 2 ? 3 : 4.5), cz = n === 2 ? -1 : .1;
     e1.set(0, d * .87, cz + d * .5); l1.set(0, 0, cz + .2);
     const to = G?.phase === 'fire' ? G.shot.to : G?.phase === 'aim' && G.aim ? G.aim.to : -1; if (to < 0) return;
-    const b = spots().b[to]; let k = G.phase === 'fire' ? .74 : .13; if (G.phase === 'fire' && G.shot.landed && G.shot.out && G.t < 4) { const h = home(to); k = .85; v1.set(h[0] * .9, .6, h[1]); v2.set(h[0] * .8, 7, h[1] + 11); } else { v1.set(b[0], 0, b[1] + .3); v2.set(b[0] * .9, 12.5, b[1] + 11.5); }
+    const b = spots().b[to]; let k = G.phase === 'fire' ? .74 : .035; if (G.phase === 'fire' && G.shot.landed && G.shot.out && G.t < 4) { const h = home(to); k = .85; v1.set(h[0] * .9, .6, h[1]); v2.set(h[0] * .8, 7, h[1] + 11); } else { v1.set(b[0], 0, b[1] + .3); v2.set(b[0] * .9, 12.5, b[1] + 11.5); }
     if (calm) k *= .3; e1.lerp(v2, k); l1.lerp(v1, k);
   }
   function draw(G, dt) {
