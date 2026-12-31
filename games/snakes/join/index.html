@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Join Snakes and Ladders</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
+<meta name="theme-color" content="#fff7e8">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../look.css">
+<style>
+html,body{overscroll-behavior:none;position:fixed;inset:0;background:var(--paper);font-size:18px}
+#app{position:absolute;inset:0;overflow:auto;padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:grid;gap:16px;align-content:center;justify-content:center;grid-template-columns:min(100%,420px)}
+#app.play{grid-template:auto minmax(0,1fr) auto/min(100%,460px);align-content:stretch;overflow:hidden}
+h1{font-size:40px;line-height:1.03;text-wrap:balance}
+p{color:var(--dim);text-wrap:pretty}
+form{display:grid;gap:14px}
+label{display:grid;gap:7px;font-weight:600}
+input{font:700 24px/1 Figtree,sans-serif;height:62px;border:2px solid #1c2b3f59;border-radius:16px;background:#fff;color:var(--ink);padding:0 16px;width:100%;user-select:text;-webkit-user-select:text}
+#code{text-transform:uppercase;letter-spacing:.12em}
+#seats,.stack{display:grid;gap:10px}
+.go{min-height:66px;font-size:23px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick button{padding:8px;border-radius:22px;background:#fff;border:4px solid transparent;display:grid;justify-items:center;gap:2px;font-size:18px;min-height:0}
+.pick img{height:clamp(76px,14vh,130px);object-fit:contain}
+.pick [aria-pressed=true]{border-color:var(--c)}
+.pick small{font:600 14px/1.1 Figtree;color:var(--dim)}
+.pick button:disabled{opacity:.5}
+.me{display:flex;align-items:center;gap:12px}
+.me img{width:66px;height:66px;object-fit:contain}
+.me b{font:400 26px/1 Bagel;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me strong{font:400 22px/1 Bagel;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px 10px}
+#mid{display:grid;align-content:center;justify-items:center;gap:clamp(12px,2.6vh,26px);text-align:center;min-height:0}
+body.mine{background:color-mix(in srgb,var(--c) 34%,var(--paper))}body.mine p{color:var(--ink)}
+body{transition:background .3s}
+.hero{width:min(52vw,30vh);aspect-ratio:1;object-fit:contain}
+#mid h1{font-size:clamp(34px,10vmin,52px)}
+#cube{width:var(--s);height:var(--s);--s:clamp(110px,min(38vw,24vh),190px);perspective:900px;margin:clamp(14px,4vh,44px);touch-action:none;background:none;padding:0;min-height:0;display:block;border-radius:30px}
+#cube.small{--s:84px;margin:10px}
+#cube:disabled{opacity:1}
+#cube>span{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;pointer-events:none}
+#cube i{position:absolute;inset:0;border-radius:14%;background:#fffdf7;box-shadow:inset 0 0 calc(var(--s)*.1) #c9a56a80,inset 0 0 0 2px #1c2b3f14;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:13%;backface-visibility:hidden}
+#cube i.fill{inset:4%;border-radius:9%;background:#efdcbb;box-shadow:none}
+#cube em{width:74%;height:74%;margin:auto;border-radius:50%;background:var(--ink);box-shadow:inset 0 2px 4px #0008}
+#cube .one em{background:#d9391b;transform:scale(1.35)}
+#path{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;width:100%;touch-action:none;padding-top:76px}
+#path span{height:58px;border-radius:12px;background:#dfe9ca;display:grid;place-items:center;font:400 21px/1 Bagel;color:#1d4a26}
+#path span:first-child{background:#1c2b3f1a;color:var(--ink)}
+#path span.end{background:var(--c);color:#1c1408;outline:3px solid var(--ink)}
+#path img{position:absolute;left:0;top:0;width:82px;height:82px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 5px #0004)}
+#path.free img{transition:transform .25s}
+#lost{position:fixed;z-index:9;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:#b32c12;color:#fff;padding:10px 18px;border-radius:12px;font-size:16px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:520px){
+ #app{align-content:start;grid-template-columns:min(100%,700px)}#app.play{grid-template:auto minmax(0,1fr) auto/min(100%,700px);gap:6px}
+ .pick{grid-template-columns:repeat(4,1fr)}h1{font-size:28px}.me img{width:44px;height:44px}#mid{gap:4px}#mid h1{font-size:26px}#cube{--s:92px;margin:14px}#path{padding-top:52px}#path img{width:58px;height:58px}#path span{height:42px}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="lost" role="status" hidden>Reconnecting to the car</div>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

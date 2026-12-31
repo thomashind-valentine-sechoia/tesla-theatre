@@ -1,0 +1,14 @@
+@font-face{font-family:Bagel;src:url(art/bagel.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(../verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--paper:#fff7e8;--card:#ffffff;--ink:#1c2b3f;--dim:#53637a;--go:#ff5a3c;--goInk:#fff;--line:#1c2b3f1f;--sea:#1b9fb4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;color:var(--ink);background:#8fd3e8;font:500 19px/1.35 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+h1,h2,p{margin:0}
+h1,h2,.big{font-family:Bagel,Figtree,sans-serif;font-weight:400;letter-spacing:-.01em}
+button,.b{font:700 20px/1.15 Figtree,sans-serif;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation;min-height:58px;padding:0 20px;border-radius:16px;background:#1c2b3f14;display:inline-grid;place-items:center;text-decoration:none;text-align:center}
+button:active,.b:active{background:#1c2b3f2b}
+.go{background:#d9391b;color:#fff}.go:active{background:#b32c12}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #1267d8;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
