@@ -17,24 +17,25 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.3 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:4px solid var(--blue);outline-offset:3px}
-.house{min-height:100%;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);padding:clamp(16px,3vw,48px) clamp(16px,3vw,56px)}
+.house{min-height:100%;display:flex;flex-direction:column;gap:clamp(14px,1.8vw,30px);padding:clamp(14px,2vw,36px) clamp(16px,3vw,56px)}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 header div{display:flex;gap:12px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(28px,2.9vw,48px);line-height:1.1;font-weight:500;letter-spacing:-.02em}
 .btn{min-height:56px;padding:0 26px;border-radius:14px;background:#fff;display:inline-flex;align-items:center}
 .btn.main{background:var(--blue);color:#fff}
-main{flex:1;display:grid;grid-template:1.25fr 1fr/minmax(0,1fr) minmax(0,1fr);gap:16px;min-height:420px}
+main{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(210px,18%),1fr));grid-auto-rows:minmax(clamp(180px,15vw,280px),clamp(180px,24vh,380px));gap:clamp(12px,1.1vw,20px);align-content:start}
 .game{background:#0d0e11;border-radius:24px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .15s;position:relative}
-.game div{padding:clamp(16px,2vw,34px) clamp(20px,2.4vw,40px)}
-.game h2{font-size:clamp(26px,2.5vw,42px);line-height:1.05;font-weight:500;letter-spacing:-.02em}
-.game p{margin-top:6px;font-size:clamp(17px,1.5vw,25px);text-wrap:balance}
+.game div{padding:clamp(14px,1.3vw,26px) clamp(16px,1.4vw,28px)}
+.game h2{font-size:clamp(25px,2.1vw,40px);line-height:1.05;font-weight:500;letter-spacing:-.02em}
+.game p{margin-top:5px;font-size:clamp(16px,1.2vw,22px);line-height:1.2;text-wrap:balance}
 a.game:active{transform:scale(.985)}
 .game img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.game div{position:relative;background:linear-gradient(transparent,#08090be6 55%);padding-top:80px!important}
-#squ h2{font:400 clamp(38px,4.6vw,78px)/1 Lilita,sans-serif;letter-spacing:0}
-#amp h2{font:400 clamp(38px,4.6vw,78px)/1 "Young Serif",serif;letter-spacing:0}
-@media(max-width:700px){main{grid-template:none/1fr}.game{min-height:260px}}
+.game div{position:relative;background:linear-gradient(transparent,#08090be6 60%);padding-top:60px!important}
+#squ h2{font:400 clamp(28px,2.5vw,48px)/1 Lilita,sans-serif;letter-spacing:0}
+#amp h2{font:400 clamp(28px,2.5vw,48px)/1 "Young Serif",serif;letter-spacing:0}
+@media(min-width:701px){main:not(:has(.game:nth-child(7))){grid-template-columns:1fr 1fr;grid-auto-rows:minmax(200px,1fr);align-content:stretch}}      /* up to six games: bigger cards */
+@media(max-width:480px){main{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -42,8 +43,9 @@ a.game:active{transform:scale(.985)}
 <div class="house">
   <header><h1>Arcade</h1><div><a class="btn main" id="full">Go full screen</a><a class="btn" href="../">Home</a></div></header>
   <main>
+    <!-- One card per game. New ones go at the end; the grid makes room. Keep the line under the name to about 45 characters. -->
     <a class="game" id="amp" href="verba/"><img src="verba/board.webp" alt=""><div><h2>Verba</h2><p>Build words with up to four phones</p></div></a>
-    <a class="game" id="squ" href="squirt/"><img src="squirt/card.webp" alt=""><div><h2>Word Squirt</h2><p>Win secret letters and guess the word, with two to four players</p></div></a>
+    <a class="game" id="squ" href="squirt/"><img src="squirt/card.webp" alt=""><div><h2>Word Squirt</h2><p>Win letters, guess the word. Two to four players</p></div></a>
     <a class="game" id="dra" href="draughts/"><img src="draughts/card.webp" alt=""><div><h2>Draughts</h2><p>Two players, or play the car</p></div></a>
     <a class="game" id="row" href="four/"><img src="four/board.webp" alt=""><div><h2>Four in a row</h2><p>Two players, or play the car</p></div></a>
   </main>

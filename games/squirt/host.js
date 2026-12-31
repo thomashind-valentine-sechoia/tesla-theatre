@@ -179,7 +179,7 @@ function panel() {
     out.push(button(n > 1 ? `Start with ${n} players` : n ? 'Waiting for one more player' : 'Waiting for players', 'go', start, n < 2 || !st.people.some(p => !p.bot) && !dev));
     const fs = h('a', 'b', 'Go full screen'); fs.href = 'https://www.youtube.com/redirect?q=' + encodeURIComponent(location.href); const r = h('div', 'row'); r.append(fs, button('How to play', '', help), button('Arcade', '', leave)); out.push(r);
   } else {
-    const w = G.over.i, row = h('div', 'slots'); row.id = 'overWord'; G.slots.forEach(s => row.append(h('div', '', s.l)));
+    const w = G.over.i, row = h('div', 'slots'); row.id = 'overWord'; row.style.setProperty('--n', G.slots.length); G.slots.forEach(s => row.append(h('div', '', s.l)));
     out.push(h('h2', '', w === null ? 'Nobody wins' : `${name(w)} wins!`), h('p', '', G.over.how === 'guess' ? `${name(w)} guessed the word:` : 'The last elephant standing. The word was:'), row, h('div', 'grow'), button('Play again', 'go', start), button('Change players or level', '', lobby), button('Arcade', '', leave));
   }
   side.replaceChildren(...out);
