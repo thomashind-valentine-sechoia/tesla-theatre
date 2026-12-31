@@ -1,0 +1,65 @@
+# file|level|question|right|wrong|wrong|wrong
+colosseum|1|Which city is this in?|Rome|Athens|Istanbul|Paris
+taj|1|What is this building called?|The Taj Mahal|The Blue Mosque|The Golden Temple|The Alhambra
+liberty|1|What is this statue called?|The Statue of Liberty|Christ the Redeemer|The Angel of the North|Nelson’s Column
+sydney|1|What is this building?|The Sydney Opera House|The Guggenheim Museum|The Lotus Temple|The Millennium Dome
+stonehenge|1|Which county is this in?|Wiltshire|Cornwall|Yorkshire|Kent
+petra|3|Which ancient city is this in?|Petra|Palmyra|Persepolis|Ephesus
+machu|2|Where is this?|Machu Picchu, Peru|Chichén Itzá, Mexico|Angkor, Cambodia|Tikal, Guatemala
+pisa|1|Which Italian city is this in?|Pisa|Rome|Venice|Milan
+sagrada|2|Which architect designed this church?|Antoni Gaudí|Le Corbusier|Christopher Wren|Frank Gehry
+bigben|1|What is the famous bell in this tower called?|Big Ben|Great Tom|Old Peter|Little John
+eiffel|1|What is this tower called?|The Eiffel Tower|Blackpool Tower|Tokyo Tower|The CN Tower
+goldengate|2|Which American city is this bridge in?|San Francisco|New York|Boston|Seattle
+rushmore|2|What is this landmark called?|Mount Rushmore|Stone Mountain|Mount Whitney|Devils Tower
+christ|1|Which city does this statue look over?|Rio de Janeiro|Lisbon|Buenos Aires|Barcelona
+giza|1|Which country is this?|Egypt|Mexico|Sudan|Jordan
+moai|2|Which island are these statues on?|Easter Island|Tahiti|Crete|Bali
+neuschwanstein|3|Which country is this castle in?|Germany|France|Austria|Scotland
+fuji|2|Which mountain is this?|Mount Fuji|Kilimanjaro|Mount Etna|Ben Nevis
+matterhorn|2|Which mountain is this?|The Matterhorn|Mont Blanc|The Eiger|K2
+uluru|1|Which country is this rock in?|Australia|South Africa|Namibia|The USA
+monalisa|1|What is this painting called?|Mona Lisa|The Birth of Venus|Girl with a Pearl Earring|Whistler’s Mother
+starry|1|Who painted this?|Vincent van Gogh|Claude Monet|Paul Cézanne|Pablo Picasso
+scream|1|What is this picture called?|The Scream|The Nightmare|The Bridge|The Storm
+pearl|2|Who painted this?|Johannes Vermeer|Rembrandt|Frans Hals|Jan van Eyck
+wave|2|Which country does this famous print come from?|Japan|China|Korea|Vietnam
+venus|2|Which goddess is standing in the shell?|Venus|Diana|Juno|Minerva
+kiss|3|Who painted this?|Gustav Klimt|Egon Schiele|Alphonse Mucha|Henri Matisse
+sunflowers|1|Who painted these flowers?|Vincent van Gogh|Claude Monet|Georgia O’Keeffe|Paul Gauguin
+gothic|2|What is this painting called?|American Gothic|The Farmers|Nighthawks|Harvest Home
+haywain|3|What is this painting called?|The Hay Wain|The Mill Pond|The Cornfield|Flatford Bridge
+temeraire|3|Who painted this?|J. M. W. Turner|John Constable|Thomas Gainsborough|George Stubbs
+einstein|1|Who is this scientist?|Albert Einstein|Niels Bohr|Thomas Edison|Alexander Fleming
+curie|2|Who is this scientist?|Marie Curie|Rosalind Franklin|Ada Lovelace|Dorothy Hodgkin
+lincoln|1|Which US president is this?|Abraham Lincoln|Ulysses S. Grant|Andrew Jackson|Theodore Roosevelt
+churchill|1|Who is this prime minister?|Winston Churchill|Neville Chamberlain|Clement Attlee|Harold Macmillan
+gandhi|1|Who is this leader?|Mahatma Gandhi|Jawaharlal Nehru|The Dalai Lama|Haile Selassie
+chaplin|2|Who is this film star?|Charlie Chaplin|Buster Keaton|Harold Lloyd|Stan Laurel
+earhart|2|Who is this pilot?|Amelia Earhart|Amy Johnson|Bessie Coleman|Beryl Markham
+nightingale|3|Who is this?|Florence Nightingale|Emily Brontë|Elizabeth Fry|Ada Lovelace
+victoria|1|Which queen is this?|Queen Victoria|Queen Anne|Queen Mary|Queen Charlotte
+darwin|2|Who is this scientist?|Charles Darwin|Louis Pasteur|Michael Faraday|Alfred Nobel
+henry|1|Which king is this?|Henry VIII|Charles I|Richard III|George III
+aldrin|2|Which astronaut is this, on Apollo 11?|Buzz Aldrin|Neil Armstrong|Michael Collins|Alan Shepard
+saturn|1|Which planet is this?|Saturn|Jupiter|Uranus|Neptune
+jupiter|1|Which planet is this?|Jupiter|Saturn|Mars|Venus
+mars|1|Which planet is this?|Mars|Mercury|Venus|Jupiter
+meerkat|1|What are these animals?|Meerkats|Mongooses|Prairie dogs|Lemurs
+redpanda|1|Which animal is this?|A red panda|A raccoon|A fox|A coati
+kingfisher|1|Which bird is this?|A kingfisher|A blue tit|A jay|A bee-eater
+puffin|1|Which bird is this?|A puffin|A penguin|A razorbill|A toucan
+axolotl|2|Which animal is this?|An axolotl|A newt|A mudskipper|A tadpole
+okapi|3|Which animal is this?|An okapi|A zebra|A bongo|A quagga
+toucan|1|Which bird is this?|A toucan|A hornbill|A macaw|A puffin
+pangolin|2|Which animal is this?|A pangolin|An armadillo|An anteater|A porcupine
+sloth|1|Which animal is this?|A sloth|A koala|A lemur|A gibbon
+dragonfruit|2|Which fruit is this?|Dragon fruit|Kiwi|Passion fruit|Custard apple
+starfruit|2|Which fruit is this?|Star fruit|Quince|Mango|Lemon
+romanesco|3|Which vegetable is this?|Romanesco|Artichoke|Kohlrabi|Fennel
+pomegranate|1|Which fruit is this?|Pomegranate|Fig|Blood orange|Plum
+artichoke|2|Which vegetable is this?|An artichoke|A Brussels sprout|A cabbage|A leek
+lychee|2|Which fruit is this?|Lychee|Strawberry|Raspberry|Rambutan
+paella|1|Which dish is this?|Paella|Risotto|Biryani|Jambalaya
+croissant|1|What is this?|A croissant|A brioche|A pretzel|A bagel
+sushi|1|Which country’s food is this?|Japan|Korea|Thailand|China

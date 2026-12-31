@@ -22,3 +22,11 @@ const near = read('nearest.txt').slice(1).map(l => { const [q, a, lo, hi, unit] 
 fs.writeFileSync(here('../nearest.js'), `// "Nearest wins" questions. Made by tools/build.mjs from tools/nearest.txt.\nexport const NEAREST = ${rows(near)};\n`);
 const spread = [0, 0, 0, 0]; bank.forEach(b => spread[b.answer]++);
 console.log(bank.length, 'questions,', news.length, 'current,', near.length, 'nearest; answers sit at', spread.join('/'));
+const shots = (list, dir, exts) => read(list).slice(1).flatMap(l => {
+  const [name, ...rest] = l.split('|'), file = exts.map(e => name + e).find(f => fs.existsSync(here(`../${dir}/${f}`)));
+  if (!file) { console.warn('No file yet for', dir + '/' + name); return []; }
+  const { id, topic, ...q } = item(dir + '-' + name, rest.join('|'), 4); return [{ id, file, ...q }];
+});
+const pics = shots('pictures.txt', 'pics', ['.webp']), clips = shots('sounds.txt', 'clips', ['.mp3']);
+fs.writeFileSync(here('../rounds.js'), `// The picture and sound rounds. Made by tools/build.mjs from tools/pictures.txt and tools/sounds.txt.\nexport const PICTURES = ${rows(pics)};\nexport const SOUNDS = ${rows(clips)};\n`);
+console.log(pics.length, 'pictures,', clips.length, 'sounds');

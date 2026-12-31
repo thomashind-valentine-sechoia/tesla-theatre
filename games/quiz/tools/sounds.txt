@@ -1,0 +1,48 @@
+# file|level|question|right|wrong|wrong|wrong
+typewriter|1|What machine is making this sound?|A typewriter|A sewing machine|A till|A loom
+steam|1|What makes this sound?|A steam train|A kettle|A foghorn|A factory hooter
+elephant|1|Which animal is this?|An elephant|A rhino|A walrus|A donkey
+cuckoo|1|Which bird is this?|A cuckoo|A wood pigeon|An owl|A blackbird
+kookaburra|2|Which bird is laughing here?|A kookaburra|A magpie|A parrot|A seagull
+rotary|2|What is this?|An old dial telephone|A sewing machine|A fishing reel|A bicycle freewheel
+kettle|1|What is this sound?|A whistling kettle|A referee’s whistle|A steam train|A smoke alarm
+bowling|1|Which game is this?|Ten-pin bowling|Snooker|Skittles on grass|Croquet
+pingpong|1|Which sport is this?|Table tennis|Tennis|Squash|Badminton
+cricket|1|Which creatures are making this noise?|Crickets|Frogs|Bees|Bats
+rattlesnake|2|Which animal is this?|A rattlesnake|A cicada|A porcupine|A lizard
+owl|1|Which bird is this?|An owl|A cuckoo|A wood pigeon|A crow
+bagpipes|1|Which instrument is this?|The bagpipes|The accordion|The oboe|The trumpet
+harp|1|Which instrument is this?|The harp|The piano|The guitar|The xylophone
+didgeridoo|2|Which instrument is this?|The didgeridoo|The tuba|The bassoon|The alphorn
+accordion|2|Which instrument is this?|The accordion|The bagpipes|The harmonica|The organ
+sitar|2|Which instrument is this?|The sitar|The banjo|The harp|The mandolin
+harmonica|1|Which instrument is this?|The harmonica|The accordion|The clarinet|The violin
+bigben|1|Which city would you hear these bells in?|London|Paris|Rome|New York
+donkey|1|Which animal is this?|A donkey|A horse|A goose|A camel
+whale|2|Which animal is singing here?|A whale|A wolf|An elephant|A seal
+rooster|1|Which animal is this?|A cockerel|A goose|A turkey|A peacock
+bees|1|Which creatures are these?|Bees|Crickets|Flies|Frogs
+helicopter|1|What is flying past?|A helicopter|A jumbo jet|A drone|A hot-air balloon
+sewing|2|What machine is this?|A sewing machine|A typewriter|A lawnmower|A printer
+frog|1|Which creatures are these?|Frogs|Ducks|Crickets|Toucans
+wolf|1|Which animal is this?|A wolf|A fox|An owl|A seal
+lion|1|Which animal is this?|A lion|A bear|A gorilla|A tiger
+blackbird|3|Which garden bird is singing?|A blackbird|A robin|A cuckoo|A house sparrow
+morse|2|What is this code called?|Morse code|Braille|Semaphore|Binary
+apollo|1|Where was this man standing when he said this?|On the Moon|On Mount Everest|At the South Pole|On the ocean floor
+modem|2|What did people use this noisy gadget for?|Getting on the internet|Sending a telegram|Playing records|Opening a garage
+fifth|1|Which composer wrote this symphony?|Beethoven|Mozart|Bach|Tchaikovsky
+furelise|2|What is this piano piece called?|Für Elise|Moonlight Sonata|Clair de lune|The Entertainer
+nacht|2|Which composer wrote this?|Mozart|Beethoven|Handel|Chopin
+moon|2|What is this piano piece called?|Moonlight Sonata|Für Elise|Clair de lune|Minute Waltz
+toccata|2|Which composer is this organ piece credited to?|Bach|Handel|Mozart|Verdi
+marseillaise|1|Which country’s national anthem is this?|France|Italy|Germany|Belgium
+starspangled|1|Which country’s national anthem is this?|The USA|Canada|Australia|France
+valkyrie|3|Which composer wrote this?|Wagner|Verdi|Brahms|Puccini
+mountainking|2|What is this piece called?|In the Hall of the Mountain King|Night on a Bare Mountain|The Sorcerer’s Apprentice|Ride of the Valkyries
+bluedanube|2|What kind of dance is this?|A waltz|A tango|A polka|A foxtrot
+swanlake|2|Which ballet is this from?|Swan Lake|The Nutcracker|Giselle|Coppélia
+sugarplum|2|Which ballet is this from?|The Nutcracker|Swan Lake|Sleeping Beauty|Romeo and Juliet
+carmen|3|Which opera does this open?|Carmen|The Magic Flute|Aida|Tosca
+spring|2|Which season is this music named after?|Spring|Summer|Autumn|Winter
+william|3|Which overture is this?|William Tell|The Barber of Seville|The 1812|Orpheus in the Underworld

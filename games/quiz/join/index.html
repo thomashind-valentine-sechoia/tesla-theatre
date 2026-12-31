@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Join Quiz Night</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#08251d">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../look.css">
+<style>
+html,body{overscroll-behavior:none;position:fixed;inset:0;background:var(--deep)}
+body{--me:var(--brass);--on:#17231c}
+#door,#game{position:absolute;inset:0;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#door{overflow:auto;display:grid;align-content:center;justify-content:center;grid-template-columns:min(100%,400px);gap:18px}
+#door h1{font-size:42px;line-height:1.04}
+#door p{color:var(--dim)}
+#door img{width:68px;height:68px}
+form,#seats{display:grid;gap:12px}
+label{display:grid;gap:7px;font-weight:600}
+input[type=text]{font:700 24px/1 Figtree,sans-serif;height:62px;border:2px solid #ffffff38;border-radius:12px;background:#ffffff14;color:var(--cream);padding:0 16px;width:100%;user-select:text;-webkit-user-select:text}
+#code{text-transform:uppercase;letter-spacing:.12em}
+input:focus{outline:3px solid var(--brass);outline-offset:1px}
+#game{display:flex;flex-direction:column;gap:14px}
+#who{display:flex;align-items:center;gap:10px;flex:none;background:var(--me);color:var(--on);border-radius:14px;padding:10px 16px;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+#who b{font:400 24px/1.1 Caprasimo,serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fuse{height:8px;border-radius:9px;background:#0005;overflow:hidden;flex:none}
+#fuse i{display:block;height:100%;background:var(--brass);transform-origin:0 50%}
+#body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto}
+#body h2{font-size:clamp(36px,11vmin,60px);line-height:1.02}
+.mid{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px}
+.mid p{color:var(--dim);font-size:21px;max-width:22em;text-wrap:balance}
+.mid .gain{font:400 clamp(58px,20vmin,110px)/1 Caprasimo,serif;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+.good{color:var(--good)}.bad{color:#ff8b77}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+#q{font-size:22px;font-weight:700;line-height:1.22;text-wrap:balance;flex:none;padding:2px}
+.opts{flex:1;display:grid;grid-auto-rows:1fr;gap:12px;min-height:290px}
+.opts button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--cream);color:var(--ink);font-size:clamp(20px,6vmin,28px);border-radius:16px;padding:8px 16px;box-shadow:0 5px 0 #b9a677;transition:transform .08s}
+.opts button:active{transform:translateY(4px);box-shadow:0 1px 0 #b9a677;background:var(--cream)}
+.opts .key{background:var(--green);color:var(--cream);font-size:22px}
+.opts .mine{background:var(--me);color:var(--on);box-shadow:none;opacity:1}
+.opts button:disabled:not(.mine){opacity:.3;box-shadow:none}
+.opts.plain button{justify-content:center;text-align:center;font:400 clamp(25px,7.4vmin,36px)/1.08 Caprasimo,serif}
+#buzz{width:min(78vw,48vh);aspect-ratio:1;border-radius:50%;margin:auto;padding:0;font:400 clamp(44px,13vmin,72px)/1 Caprasimo,serif;color:#fff;background:radial-gradient(circle at 38% 28%,#ff8d74,#e23b27 42%,#b01f12 78%);box-shadow:0 18px 0 #6d110a,0 26px 0 12px #04120d,0 34px 40px #000a,inset 0 -10px 24px #7c140c80;touch-action:none;transition:transform .06s,box-shadow .06s}
+#buzz:active,#buzz.down{transform:translateY(15px);box-shadow:0 3px 0 #6d110a,0 11px 0 12px #04120d,0 18px 24px #000a,inset 0 -6px 20px #7c140cb0;opacity:1}
+#num{font:400 clamp(60px,21vmin,112px)/1 Caprasimo,serif;color:var(--brass);font-variant-numeric:tabular-nums;text-align:center}
+#unit{color:var(--dim);font-size:21px;min-height:1.3em}
+.dial{width:100%;display:grid;gap:18px;flex:none}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:56px;background:none;margin:0;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:#0007}
+input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:#0007}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:50px;height:50px;border-radius:50%;background:var(--me);border:4px solid var(--cream);margin-top:-18px}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--me);border:4px solid var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.steps button{font-size:22px;padding:0}
+.go{min-height:70px;font-size:24px;flex:none}
+#lost{position:absolute;z-index:9;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 18px;border-radius:12px;font-size:16px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:560px){.opts:not(.plain){grid-template-columns:1fr 1fr;min-height:0}#game{gap:8px}#who{padding:5px 14px}#q{font-size:19px}#buzz{width:52vh}.dial{gap:6px}.mid{gap:6px}.opts.plain{grid-auto-flow:column;grid-auto-columns:1fr;min-height:90px}}
+</style>
+</head>
+<body>
+<main id="door"></main>
+<div id="game" hidden><div id="who"></div><div id="fuse"><i></i></div><div id="body"></div></div>
+<div id="lost" role="status" hidden>Reconnecting to the car</div>
+<script type="module" src="phone.js"></script>
+</body>
+</html>
