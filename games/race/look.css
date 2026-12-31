@@ -1,0 +1,14 @@
+@font-face{font-family:Racing;src:url(art/racing.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(../verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--night:#0e1318;--slab:#0e1318e0;--cream:#f7f4ee;--dim:#b4bdc6;--go:#c8f53c;--stop:#ff4b3a;--ink:#12181d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;color:var(--cream);background:var(--night);font:500 19px/1.35 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+h1,h2,p{margin:0}
+h1,h2,.rc{font-family:Racing,Figtree,sans-serif;font-weight:400}
+button,.b{font:700 20px/1.1 Figtree,sans-serif;color:var(--cream);border:0;cursor:pointer;touch-action:manipulation;min-height:58px;padding:0 20px;border-radius:12px;background:#ffffff1c;display:inline-grid;place-items:center;text-decoration:none;text-align:center}
+button:active,.b:active{background:#ffffff38}
+.go{background:var(--go);color:var(--ink)}.go:active{background:#a9d322}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
