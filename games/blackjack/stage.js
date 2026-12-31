@@ -53,6 +53,8 @@ export async function makeStage(canvas, clear) {  // clear(): how much of each e
     for (const v in per) { const m = new T.InstancedMesh(chips.geometry, chips.material(v), per[v].length); per[v].forEach(([x, y, z], i) => { o.position.set(x, y, z); o.rotation.set(Math.PI / 2, i * .7, 0); o.scale.setScalar(.78); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.castShadow = m.receiveShadow = true; g.add(m); } for (const z of [-.72, .72]) { const l = new T.Mesh(new T.BoxGeometry(6.8, .05, .05), brass); l.position.set(0, .2, z); g.add(l); } g.position.set(0, 0, TRAY.z); scene.add(g); }
 
   const bot = makeDealer(); bot.group.position.set(0, -1.05, -5.35); bot.group.scale.setScalar(.95); scene.add(bot.group);
+  { const [c, k] = cnv(128, 128), g = k.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, '#c4785a'); g.addColorStop(.45, '#6d3426'); g.addColorStop(1, '#000000'); k.fillStyle = g; k.fillRect(0, 0, 128, 128);       // a warm light behind the dealer, so a black helmet shows against a dark room
+    const m = new T.Mesh(new T.PlaneGeometry(15, 11), new T.MeshBasicMaterial({ map: texture(c), transparent: true, opacity: .3, depthWrite: false, blending: T.AdditiveBlending })); m.position.set(0, 1.4, -8.4); m.rotation.x = -.8; scene.add(m); }
   const HOME = { 1: V(3.05, .4, -2.5), '-1': V(-3.05, .4, -2.5) }, toBot = p => bot.group.worldToLocal(p.clone()), palm = s => bot.group.localToWorld(bot.arms[s].at.clone());
 
   // ---- Places. Each seat has its own turned frame: x across, z towards the player. ----
