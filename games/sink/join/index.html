@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Join Sink or Think</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
+<meta name="theme-color" content="#071b2c">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../look.css">
+<style>
+html,body{overscroll-behavior:none;position:fixed;inset:0}
+body{--me:#8fdcea}
+#door,#game{position:absolute;inset:0;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#door{overflow:auto;display:grid;align-content:center;justify-content:center;grid-template-columns:min(100%,400px);gap:18px}
+#door h1{font-size:34px;line-height:1.08;text-wrap:balance}
+#door p{color:var(--dim)}
+#door img{width:72px;height:72px}
+form{display:grid;gap:14px}
+label{display:grid;gap:7px;font-weight:600}
+input{font:700 24px/1 Figtree,sans-serif;height:62px;border:2px solid #ffffff38;border-radius:12px;background:#ffffff14;color:var(--foam);padding:0 16px;width:100%;user-select:text;-webkit-user-select:text}
+#code{text-transform:uppercase;letter-spacing:.12em}
+input:focus{outline:3px solid #7fe3ff;outline-offset:1px}
+#seats{display:grid;gap:10px}
+#game{display:flex;flex-direction:column;gap:10px}
+#who{display:flex;align-items:center;gap:10px;min-height:40px;flex:none}
+#who i{width:22px;height:22px;border-radius:50%;background:var(--me);flex:none;box-shadow:0 0 0 3px var(--foam)}
+#who b{font:400 21px/1.1 Bowlby,sans-serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#who span{font-weight:800;color:var(--lamp);font-size:21px;font-variant-numeric:tabular-nums}
+#news{flex:none;min-height:44px;display:grid;align-items:center;border-radius:12px;padding:8px 14px;background:#ffffff14;font-weight:600;font-size:18px;line-height:1.2}
+#news.hot{background:#c4341f}#news.mine{background:var(--lamp);color:var(--ink)}
+#body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;flex:none}
+.pick button{min-height:48px;gap:2px;align-content:center;line-height:1.05;padding:4px 6px;font-size:17px;box-shadow:inset 0 -5px 0 var(--c,transparent);overflow:hidden}
+.pick [aria-pressed=true]{background:var(--foam);color:var(--ink)}
+.pick small{font:500 14px/1 Figtree,sans-serif;opacity:.85}
+.hold{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.board{--n:8;position:relative;width:min(100cqw,100cqh);aspect-ratio:1;border-radius:8px;background:radial-gradient(circle at 30% 20%,#2fa9b8,#1583a0 55%,#0e6a8c);box-shadow:0 0 0 3px var(--c,#8fdcea);touch-action:none;container-type:inline-size}
+.cells{position:absolute;inset:0;display:grid;grid-template:repeat(var(--n),1fr)/repeat(var(--n),1fr)}
+.cells button,.cells div{min-height:0;min-width:0;padding:0;border-radius:0;background:none;box-shadow:inset 0 0 0 .5px #ffffff4d;position:relative;display:block}
+.cells .miss{background:#ffffff38}
+.cells .miss::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #ffffff66}
+.cells .hit{background:#e0341acc}
+.cells .hit::after{content:"";position:absolute;inset:24%;border-radius:50%;background:radial-gradient(#fff3b0,#ffb02e 45%,#ff5a1f 75%);box-shadow:0 0 8px #ffb02e}
+.cells .lost{background:#15161ccc}
+.cells .aim{background:#ffd25e80;box-shadow:inset 0 0 0 3px var(--lamp)}
+.cells .aim.miss,.cells .aim.hit,.cells .aim.lost{box-shadow:inset 0 0 0 2px #ffd25e90}
+.ship{position:absolute;width:calc(var(--l)*100%/var(--n));height:calc(100%/var(--n));left:calc(var(--x)*100%/var(--n));top:calc(var(--y)*100%/var(--n));background:center/100% 100% no-repeat;transform-origin:0 0;filter:drop-shadow(0 3px 3px #04203480);pointer-events:none}
+.ship.v{transform:rotate(90deg) translateY(-100%)}
+.ship.free{pointer-events:auto;touch-action:none;cursor:grab}
+.ship.lift{z-index:3;filter:drop-shadow(0 10px 8px #042034b0)}
+.ship.bad{filter:drop-shadow(0 0 6px #ff3b1f) sepia(1) hue-rotate(-50deg) saturate(4)}
+.ship.dead{filter:brightness(.45)}
+.scan{position:absolute;width:calc(3*100%/var(--n));height:calc(3*100%/var(--n));left:calc(var(--x)*100%/var(--n));top:calc(var(--y)*100%/var(--n));border:3px dashed #7dffc8;border-radius:8px;display:grid;place-items:center;font:400 13cqw/1 Bowlby,sans-serif;color:#7dffc8;text-shadow:0 2px 0 var(--ink),0 0 8px var(--ink);pointer-events:none}
+.arms{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;flex:none}
+.arms button{min-height:58px;padding:6px 0;display:grid;gap:4px;justify-items:center;align-content:center}
+.arms svg{width:26px;height:26px;fill:currentColor}
+.arms small{font:700 15px/1 Figtree,sans-serif;color:var(--lamp)}
+.arms [aria-pressed=true]{background:var(--foam);color:var(--ink)}.arms [aria-pressed=true] small{color:#6a5200}
+.go-now #who{display:none}.go-now #news::after{content:attr(data-pts);font-weight:800}.go-now #news{grid-template-columns:1fr auto;font-size:20px}
+.acts{display:flex;gap:10px;flex:none}.acts .go{flex:1;min-height:58px;font-size:21px;padding:0 8px}.acts button{padding:0 16px}
+.note{color:var(--dim);text-align:center;font-size:17px;flex:none;text-wrap:balance}
+#quiz{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#quiz .top{display:flex;justify-content:space-between;font-weight:700;color:var(--dim);font-size:17px}
+#quiz .top b{color:var(--lamp)}
+#bar{height:8px;border-radius:4px;background:#ffffff24;overflow:hidden;flex:none}#bar i{display:block;height:100%;background:var(--lamp);transform-origin:0 50%}
+#quiz h2{font:700 clamp(22px,6.200vw,28px)/1.2 Figtree,sans-serif;flex:1;display:grid;align-content:center;text-wrap:balance;min-height:90px}
+#quiz .o{display:grid;gap:10px}
+#quiz .o button{min-height:62px;font-size:20px;padding:8px 18px;text-align:left;justify-items:start}
+#quiz .o .yes{background:#2f9e4f;opacity:1}#quiz .o .no{background:#c4341f;opacity:1}#quiz .o .sent{background:#ffffff50;opacity:1}
+#quiz .o .fade{opacity:.35}
+#msg{flex:1;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center}
+#msg h2{font-size:clamp(30px,9vmin,48px);line-height:1.05;text-wrap:balance}
+#msg p{color:var(--dim);max-width:24em;text-wrap:balance}
+#lost{position:absolute;z-index:9;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:#c4341f;color:#fff;padding:10px 18px;border-radius:12px;font-size:16px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:560px){
+ #body.wide{display:grid;grid-template:auto auto 1fr auto/minmax(0,1fr) minmax(0,1.15fr);gap:8px 14px}
+ #body.wide .hold{grid-area:1/1/5/2}#body.wide>:not(.hold){grid-column:2}
+ #who{min-height:28px}#news{min-height:34px;padding:4px 12px}.arms button{min-height:52px}.acts .go,.acts button{min-height:50px}#game{gap:7px}
+ #quiz .o{grid-template-columns:1fr 1fr}#quiz .o button{min-height:52px;font-size:18px}#quiz h2{min-height:50px;font-size:21px}
+}
+</style>
+</head>
+<body>
+<main id="door"></main>
+<div id="game" hidden><div id="who"></div><div id="news" role="status"></div><div id="body"></div></div>
+<div id="lost" role="status" hidden>Reconnecting to the car</div>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

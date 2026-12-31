@@ -1,0 +1,14 @@
+@font-face{font-family:Bowlby;src:url(art/bowlby.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(../verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--deep:#0c2a42;--deeper:#071b2c;--foam:#f3f8f7;--dim:#a9c4d3;--lamp:#ffd25e;--sea:#1b8fa3;--ink:#0a2032;--hit:#ff5236}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;color:var(--foam);background:var(--deeper);font:500 19px/1.35 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+h1,h2,p{margin:0}
+h1,h2,.big{font-family:Bowlby,Figtree,sans-serif;font-weight:400;letter-spacing:-.01em}
+button,.b{font:700 20px/1.15 Figtree,sans-serif;color:var(--foam);border:0;cursor:pointer;touch-action:manipulation;min-height:58px;padding:0 20px;border-radius:12px;background:#ffffff1c;display:inline-grid;place-items:center;text-decoration:none;text-align:center}
+button:active,.b:active{background:#ffffff36}
+.go{background:var(--lamp);color:var(--ink)}.go:active{background:#eeb92f}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid #7fe3ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
