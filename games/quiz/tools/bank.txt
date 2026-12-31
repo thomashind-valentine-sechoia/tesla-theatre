@@ -1,0 +1,420 @@
+# science
+1|What is H₂O better known as?|Water|Salt|Oxygen|Hydrogen
+1|Which planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury
+1|What force pulls objects towards the ground?|Gravity|Magnetism|Friction|Tension
+1|How many planets are in our solar system?|Eight|Seven|Nine|Ten
+1|Which organ pumps blood around the body?|The heart|The liver|The lungs|The kidneys
+1|Which gas do plants take in to make their food?|Carbon dioxide|Oxygen|Helium|Methane
+1|At what temperature does water freeze?|0°C|10°C|32°C|100°C
+1|Which is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth
+1|What do we call molten rock once it reaches the surface?|Lava|Magma|Granite|Ash
+1|Which metal is liquid at room temperature?|Mercury|Lead|Tin|Zinc
+1|How many legs does an insect have?|Six|Four|Eight|Ten
+1|Which part of a plant takes in water from the soil?|The roots|The leaves|The petals|The stem
+1|What do you call a scientist who studies the stars and planets?|An astronomer|A geologist|A botanist|A biologist
+1|Which gas makes party balloons float?|Helium|Oxygen|Nitrogen|Carbon dioxide
+1|What is the hottest planet in our solar system?|Venus|Mercury|Mars|Jupiter
+2|What is the chemical symbol for gold?|Au|Go|Gd|Ag
+2|Which gas makes up most of the air we breathe?|Nitrogen|Oxygen|Carbon dioxide|Argon
+2|What is the hardest natural substance on Earth?|Diamond|Quartz|Granite|Topaz
+2|How many bones does an adult human normally have?|206|106|306|406
+2|Which scientist set out the three laws of motion?|Isaac Newton|Galileo Galilei|Albert Einstein|Charles Darwin
+2|What is the largest organ of the human body?|The skin|The liver|The brain|The heart
+2|Which vitamin does your skin make in sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin K
+2|What does DNA stand for?|Deoxyribonucleic acid|Dinitrogen acid|Dual nucleic array|Dioxyribose nitrate
+2|Who discovered penicillin in 1928?|Alexander Fleming|Louis Pasteur|Marie Curie|Edward Jenner
+2|What unit is electrical resistance measured in?|Ohms|Volts|Amps|Watts
+2|Roughly how long does sunlight take to reach the Earth?|Eight minutes|Eight seconds|Eight hours|Eight days
+2|Which blood cells help fight infection?|White blood cells|Red blood cells|Platelets|Stem cells
+2|What is the pH of pure water at room temperature?|7|1|10|14
+2|Which part of the eye controls how much light gets in?|The iris|The retina|The cornea|The optic nerve
+2|What is the name of the galaxy we live in?|The Milky Way|Andromeda|The Whirlpool|The Sombrero
+2|What is the smallest bone in the human body?|The stirrup, in the ear|The kneecap|The little toe|The collarbone
+2|What is table salt’s chemical name?|Sodium chloride|Sodium carbonate|Potassium chloride|Calcium chloride
+2|Which planet spins on its side compared with the others?|Uranus|Saturn|Mars|Earth
+2|What does a barometer measure?|Air pressure|Wind speed|Humidity|Earthquakes
+2|Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins
+3|Which element has the atomic number 1?|Hydrogen|Helium|Oxygen|Carbon
+3|What is the powerhouse of the cell?|The mitochondrion|The nucleus|The ribosome|The vacuole
+3|Which subatomic particle has no electric charge?|The neutron|The proton|The electron|The positron
+3|Titan is a moon of which planet?|Saturn|Jupiter|Uranus|Neptune
+3|What is the chemical symbol for tungsten?|W|T|Tu|Tn
+3|Which scientist first proposed that continents drift?|Alfred Wegener|Charles Lyell|James Hutton|Ernest Rutherford
+3|What does a Geiger counter detect?|Radiation|Magnetism|Radio waves|Gravity
+3|Which acid is found in the human stomach?|Hydrochloric acid|Sulphuric acid|Citric acid|Nitric acid
+3|How many chromosomes are in a typical human body cell?|46|23|48|64
+3|Which of these is a noble gas?|Neon|Nitrogen|Chlorine|Hydrogen
+3|Which hormone lowers blood sugar?|Insulin|Adrenaline|Cortisol|Melatonin
+3|What kind of rock is marble?|Metamorphic|Igneous|Sedimentary|Volcanic
+3|Which planet has the shortest day?|Jupiter|Earth|Mercury|Mars
+# nature
+1|What is the fastest land animal?|The cheetah|The lion|The greyhound|The ostrich
+1|What is a baby kangaroo called?|A joey|A cub|A kit|A calf
+1|Which bird is a symbol of peace?|The dove|The raven|The robin|The eagle
+1|What do pandas mostly eat?|Bamboo|Fish|Eucalyptus|Berries
+1|What is the largest animal on Earth?|The blue whale|The African elephant|The giraffe|The whale shark
+1|How many arms does an octopus have?|Eight|Six|Ten|Twelve
+1|What is a group of lions called?|A pride|A herd|A pack|A flock
+1|Which animal is known as the ship of the desert?|The camel|The horse|The donkey|The lizard
+1|What do caterpillars turn into?|Butterflies and moths|Beetles|Worms|Dragonflies
+1|Which is the tallest animal in the world?|The giraffe|The elephant|The moose|The ostrich
+1|What do bees collect from flowers?|Nectar|Honey|Sap|Dew
+1|Which black and white bird waddles, swims and cannot fly?|The penguin|The magpie|The puffin|The zebra finch
+1|What is a female deer called?|A doe|A stag|A mare|A ewe
+1|What is the home of a badger called?|A sett|A drey|A holt|A lodge
+1|Which tree do conkers come from?|The horse chestnut|The oak|The beech|The sycamore
+2|What is a group of crows called?|A murder|A gaggle|A parliament|A colony
+2|How many hearts does an octopus have?|Three|One|Two|Eight
+2|What is the only mammal that can truly fly?|The bat|The flying squirrel|The sugar glider|The colugo
+2|What is the largest species of big cat?|The tiger|The lion|The jaguar|The leopard
+2|Where do wild lemurs live?|Madagascar|Borneo|Brazil|Sri Lanka
+2|What is a squirrel’s nest called?|A drey|A sett|A form|A warren
+2|Which bird lays the largest eggs?|The ostrich|The emu|The albatross|The eagle
+2|What colour is a polar bear’s skin beneath its fur?|Black|White|Pink|Grey
+2|What is the largest living species of lizard?|The Komodo dragon|The iguana|The gila monster|The chameleon
+2|Acorns grow on which tree?|The oak|The ash|The elm|The birch
+2|Which bird lays its eggs in other birds’ nests in Britain?|The cuckoo|The wren|The swift|The blackbird
+2|What is a young swan called?|A cygnet|A gosling|A squab|An eyas
+2|How many legs does a lobster have, counting its claws?|Ten|Six|Eight|Twelve
+2|What does a carnivore eat?|Meat|Plants|Only insects|Only fish
+2|Which insect can carry malaria?|The mosquito|The wasp|The housefly|The flea
+2|What is an otter’s home called?|A holt|A sett|A lodge|An earth
+2|Which big cat cannot roar but can purr?|The cheetah|The lion|The tiger|The jaguar
+2|What is a group of owls called?|A parliament|A murder|A charm|A pride
+2|Which marine animal is said to sleep holding hands with others?|The sea otter|The seal|The dolphin|The walrus
+3|What is a baby hedgehog called?|A hoglet|A kit|A pinkie|A leveret
+3|Which mammal lays eggs?|The platypus|The armadillo|The anteater|The koala
+3|What is a group of flamingos called?|A flamboyance|A parade|A blush|A stand
+3|Which plant is the main food of the koala?|Eucalyptus|Bamboo|Acacia|Fern
+3|Which British mammal is a leveret the young of?|The hare|The rabbit|The fox|The otter
+3|What is the largest species of shark?|The whale shark|The great white|The basking shark|The hammerhead
+3|The study of birds is called what?|Ornithology|Entomology|Herpetology|Ichthyology
+3|Which animal’s fingerprints look very like a human’s?|The koala|The lemur|The otter|The sloth
+3|What colour is a hippo’s “sweat”?|Red|Blue|Green|Yellow
+3|Which is the only bird that can fly backwards with ease?|The hummingbird|The swift|The kingfisher|The kestrel
+3|What do you call an animal that is most active at dawn and dusk?|Crepuscular|Nocturnal|Diurnal|Arboreal
+3|Which seabird is famous for its blue feet?|The booby|The gannet|The puffin|The skua
+# screen
+1|Which film features a clownfish who loses his son?|Finding Nemo|Shark Tale|The Little Mermaid|Moana
+1|What is the name of the cowboy in Toy Story?|Woody|Buzz|Rex|Andy
+1|Which band recorded “Hey Jude”?|The Beatles|The Rolling Stones|Queen|The Who
+1|Who sang “Rolling in the Deep”?|Adele|Dua Lipa|Amy Winehouse|Duffy
+1|What is the name of the snowman in Frozen?|Olaf|Sven|Kristoff|Hans
+1|What is the name of the school in Harry Potter?|Hogwarts|Beauxbatons|Malory Towers|St Trinian’s
+1|Which family lives at 742 Evergreen Terrace?|The Simpsons|The Griffins|The Flintstones|The Jetsons
+1|How many strings does a standard guitar have?|Six|Four|Five|Eight
+1|Who lives in a pineapple under the sea?|SpongeBob SquarePants|Patrick Star|Ariel|Nemo
+1|What colour are the Minions?|Yellow|Blue|Green|Orange
+1|Which pig has a little brother called George?|Peppa Pig|Babe|Piglet|Miss Piggy
+1|Which film is about a lion cub called Simba?|The Lion King|Madagascar|The Jungle Book|Tarzan
+1|What is Batman’s city called?|Gotham City|Metropolis|Star City|Central City
+1|What is Wallace’s dog called?|Gromit|Gnasher|Scooby|Shaun
+1|Which instrument has 88 keys?|The piano|The violin|The accordion|The trumpet
+2|Who directed Jaws and E.T.?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott
+2|Which band did Freddie Mercury front?|Queen|Genesis|The Police|Led Zeppelin
+2|What is the name of Kate Winslet’s character in Titanic?|Rose|Ruby|Violet|Molly
+2|Which group won Eurovision for Sweden in 1974?|ABBA|Roxette|Ace of Base|Europe
+2|Which pub is at the heart of EastEnders?|The Queen Vic|The Rovers Return|The Woolpack|The Nag’s Head
+2|Which pub is at the heart of Coronation Street?|The Rovers Return|The Woolpack|The Queen Vic|The Feathers
+2|Who played Jack Sparrow in Pirates of the Caribbean?|Johnny Depp|Orlando Bloom|Brad Pitt|Geoffrey Rush
+2|What is the Doctor’s time machine called in Doctor Who?|The TARDIS|The DeLorean|The Liberator|The Sonic
+2|Which singer was known as the King of Pop?|Michael Jackson|Elvis Presley|Prince|George Michael
+2|In The Matrix, which colour pill does Neo take?|Red|Blue|Green|White
+2|Who sang the Bond theme “Skyfall”?|Adele|Shirley Bassey|Sam Smith|Duffy
+2|What is the name of the coffee shop in Friends?|Central Perk|Café Nervosa|Monk’s|The Peach Pit
+2|Which Trotter brother is nicknamed Del Boy?|Derek|Rodney|Albert|Dennis
+2|“Wonderwall” was a hit for which band?|Oasis|Blur|Pulp|Suede
+2|What is the name of the hobbit played by Elijah Wood in The Lord of the Rings?|Frodo|Bilbo|Samwise|Pippin
+2|Which film is about dinosaurs brought back on an island?|Jurassic Park|King Kong|The Lost City|Godzilla
+2|What is Mr Bean’s teddy bear called?|Teddy|Barnaby|Paddington|Bertie
+2|Which Scottish singer won the hearts of Britain’s Got Talent viewers in 2009?|Susan Boyle|Lulu|Annie Lennox|Emeli Sandé
+2|Who composed the music for Star Wars?|John Williams|Hans Zimmer|Howard Shore|Danny Elfman
+2|Which year did the first Star Wars film come out?|1977|1971|1983|1987
+3|Which film won 11 Oscars for 1997, including Best Picture?|Titanic|Gladiator|Braveheart|Schindler’s List
+3|Which David Bowie song begins “Ground Control to Major Tom”?|Space Oddity|Starman|Life on Mars?|Ashes to Ashes
+3|What is the name of the hotel in The Shining?|The Overlook|The Bates|The Grand Budapest|The Dolphin
+3|Who directed Pulp Fiction?|Quentin Tarantino|Martin Scorsese|Guy Ritchie|David Fincher
+3|What was the first full-length animated film from Walt Disney?|Snow White and the Seven Dwarfs|Pinocchio|Bambi|Fantasia
+3|What is the name of the hotel owner played by John Cleese?|Basil Fawlty|Major Gowen|Arthur Dent|Victor Meldrew
+3|Which composer wrote the opera Carmen?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Richard Wagner
+3|What was Fleetwood Mac’s best-selling 1977 album?|Rumours|Tusk|Mirage|Tango in the Night
+3|Who played Ripley in Alien?|Sigourney Weaver|Linda Hamilton|Jamie Lee Curtis|Carrie Fisher
+3|“Here’s looking at you, kid” comes from which film?|Casablanca|Gone with the Wind|Citizen Kane|The Maltese Falcon
+3|Which singer’s real name was Reginald Dwight?|Elton John|David Bowie|Cliff Richard|Freddie Mercury
+3|Which country did the band a-ha come from?|Norway|Sweden|Denmark|Iceland
+# food
+1|What is the main ingredient of guacamole?|Avocado|Lime|Peas|Cucumber
+1|Which fruit is dried to make raisins?|Grapes|Plums|Cherries|Figs
+1|What do you add to milk and eggs to make pancake batter?|Flour|Rice|Yeast|Vinegar
+1|Which country does pizza come from?|Italy|Greece|France|Spain
+1|What is hummus mainly made from?|Chickpeas|Lentils|Potatoes|Butter beans
+1|Which nut is used to make marzipan?|Almond|Walnut|Peanut|Hazelnut
+1|What colour is the inside of a ripe watermelon usually?|Red|Orange|White|Green
+1|What drink is made by pouring hot water on roasted ground beans?|Coffee|Tea|Hot chocolate|Cordial
+1|Which vegetable is said to make your eyes water when you chop it?|An onion|A carrot|A pepper|A leek
+1|What are chips made from?|Potatoes|Parsnips|Flour|Corn
+1|What is sushi usually wrapped in?|Seaweed|Lettuce|Filo pastry|Cabbage
+1|Which sweet food do bees make?|Honey|Syrup|Jam|Treacle
+1|What is a dried plum called?|A prune|A sultana|A date|A currant
+1|Which meat is used in a traditional shepherd’s pie?|Lamb|Beef|Pork|Chicken
+1|Which fruit do you find in a Bakewell tart’s jam, traditionally?|Raspberry|Blackcurrant|Apricot|Orange
+2|Which spice gives curry its yellow colour?|Turmeric|Cumin|Paprika|Cinnamon
+2|Which country does the cheese Gouda come from?|The Netherlands|Switzerland|Belgium|Germany
+2|What is the main ingredient of tofu?|Soya beans|Milk|Rice|Wheat
+2|Which pasta’s name means “little worms”?|Vermicelli|Penne|Farfalle|Rigatoni
+2|Sauerkraut is made from which vegetable?|Cabbage|Turnip|Beetroot|Cauliflower
+2|What is the most expensive spice by weight?|Saffron|Vanilla|Cardamom|Cloves
+2|Which cheese is traditionally used on a Margherita pizza?|Mozzarella|Cheddar|Feta|Halloumi
+2|Which English county is famous for its pasties?|Cornwall|Kent|Norfolk|Cumbria
+2|What does “al dente” mean when cooking pasta?|Firm to the bite|Very soft|With butter|Served cold
+2|Paella comes from which country?|Spain|Portugal|Mexico|Italy
+2|What is the main ingredient of tahini?|Sesame seeds|Sunflower seeds|Pine nuts|Peanuts
+2|Which fruit gives a traditional tarte Tatin its flavour?|Apple|Pear|Plum|Cherry
+2|Naan is traditionally baked in which kind of oven?|A tandoor|A tagine|A kiln|A wok
+2|What is the Scottish dish of haggis traditionally served with?|Neeps and tatties|Chips and peas|Rice and beans|Bubble and squeak
+2|Which herb is the main ingredient of traditional pesto?|Basil|Parsley|Coriander|Mint
+2|Kimchi is a staple food of which country?|Korea|Japan|Thailand|Vietnam
+2|What kind of animals are prawns, crabs and lobsters?|Crustaceans|Molluscs|Fish|Amphibians
+2|Which English city is the home of the Sally Lunn bun?|Bath|York|Leeds|Bristol
+2|What is the French word for bread?|Pain|Pan|Brot|Pane
+2|Which fruit is known for its strong smell and is banned from some hotels in Asia?|Durian|Lychee|Papaya|Jackfruit
+3|What is baba ganoush mainly made from?|Aubergine|Courgette|Chickpeas|Red pepper
+3|Which country does feta come from?|Greece|Turkey|Italy|Cyprus
+3|What type of food is Stinking Bishop?|A cheese|A sausage|A pudding|A pickle
+3|What gives tonic water its bitter taste?|Quinine|Caffeine|Citric acid|Tannin
+3|Which vegetable is also known as an eggplant?|Aubergine|Courgette|Marrow|Okra
+3|What are the three main ingredients of a classic béchamel sauce?|Butter, flour and milk|Eggs, oil and vinegar|Cream, wine and cheese|Stock, egg and lemon
+3|Which bean is used to make traditional baked beans?|The haricot bean|The kidney bean|The broad bean|The runner bean
+3|What is ghee?|Clarified butter|Fermented milk|Flatbread|Rice flour
+3|In which country did the croissant’s ancestor, the kipferl, originate?|Austria|France|Belgium|Italy
+3|What is the Japanese horseradish served with sushi called?|Wasabi|Miso|Nori|Mirin
+3|Which scale measures how hot a chilli is?|The Scoville scale|The Beaufort scale|The Mohs scale|The Kelvin scale
+# general
+1|How many days are there in a leap year?|366|365|364|360
+1|How many sides does a hexagon have?|Six|Five|Seven|Eight
+1|What colour do you get by mixing blue and yellow?|Green|Purple|Orange|Brown
+1|How many minutes are in two hours?|120|100|90|180
+1|What is the first letter of the Greek alphabet?|Alpha|Beta|Omega|Delta
+1|How many letters are in the English alphabet?|26|24|25|28
+1|Which month comes after June?|July|May|August|September
+1|How many people play in a game of chess?|Two|Three|Four|Six
+1|What do you call a shape with three sides?|A triangle|A square|A pentagon|A cube
+1|How many colours are traditionally listed in a rainbow?|Seven|Five|Six|Eight
+1|What does a thermometer measure?|Temperature|Weight|Speed|Distance
+1|How many years are in a century?|100|10|50|1,000
+1|Which hand on a clock moves fastest?|The second hand|The minute hand|The hour hand|They all move the same
+1|What is half of 250?|125|115|120|150
+1|How many squares are on a chessboard?|64|48|72|100
+2|What is the Roman numeral for 50?|L|C|D|X
+2|How many degrees are in a right angle?|90|45|180|360
+2|What is the emergency phone number across the European Union?|112|911|999|000
+2|What does the “www” in a web address stand for?|World Wide Web|World Web Wide|Wide World Web|Web World Wide
+2|What birthstone goes with July?|Ruby|Emerald|Opal|Sapphire
+2|How many dots are there in total on a standard dice?|21|18|24|20
+2|What colour is the letter M in the McDonald’s sign usually?|Yellow|Red|White|Blue
+2|Which star sign is represented by a pair of scales?|Libra|Virgo|Gemini|Aquarius
+2|What is a dozen dozen called?|A gross|A score|A ream|A bushel
+2|What is the main colour of a London Underground Central line on the map?|Red|Yellow|Green|Blue
+2|Which metal are Olympic second-place medals named after?|Silver|Bronze|Gold|Platinum
+2|How many sides does a 50p coin have?|Seven|Six|Eight|Nine
+2|What does a philatelist collect?|Stamps|Coins|Butterflies|Teapots
+2|What do UK traffic lights show between red and green?|Red and amber|Flashing green|Amber alone|Flashing red
+2|Which company makes the iPhone?|Apple|Samsung|Google|Nokia
+2|How many cards are in a standard pack, without jokers?|52|48|50|54
+2|What does “RSVP” ask you to do?|Reply|Arrive early|Bring a gift|Dress smartly
+2|What is the traditional gift for a 25th wedding anniversary?|Silver|Gold|Pearl|Ruby
+2|Which property is the most expensive on a classic London Monopoly board?|Mayfair|Park Lane|Bond Street|Regent Street
+2|What is 15% of 200?|30|15|20|45
+3|How many years does a platinum jubilee celebrate for a British monarch?|70|50|60|75
+3|What is the only even prime number?|2|4|6|0
+3|What does a cartographer make?|Maps|Playing cards|Carts|Clocks
+3|How many sides does a dodecagon have?|12|10|20|14
+3|What is the square root of 144?|12|14|11|16
+3|What is the NATO phonetic word for the letter Q?|Quebec|Queen|Quarter|Quiz
+3|What word describes a word that reads the same backwards?|A palindrome|An anagram|An acronym|A synonym
+3|In Morse code, which letter is a single dot?|E|T|A|S
+3|What is the fear of spiders called?|Arachnophobia|Agoraphobia|Claustrophobia|Ophidiophobia
+3|How many zeros are in one billion?|Nine|Six|Eight|Twelve
+3|What does the Latin phrase “carpe diem” mean?|Seize the day|Buyer beware|Time flies|Always faithful
+3|Which day of the week is named after the Norse god Thor?|Thursday|Tuesday|Wednesday|Friday
+# history
+1|Which ship sank after hitting an iceberg in 1912?|The Titanic|The Lusitania|The Mary Rose|The Bismarck
+1|Who built the pyramids at Giza?|The ancient Egyptians|The Romans|The Vikings|The Greeks
+1|How many wives did Henry VIII have?|Six|Four|Five|Eight
+1|In which year did the Second World War end?|1945|1939|1918|1950
+1|Which people came to Britain from Scandinavia in longships?|The Vikings|The Romans|The Normans|The Saxons
+1|What was a knight’s suit made of metal called?|Armour|A tunic|A toga|A kilt
+1|Which queen reigned over the UK for 70 years, until 2022?|Elizabeth II|Victoria|Anne|Mary I
+1|Who was the first president of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+1|What did Guy Fawkes and his fellow plotters try to blow up?|Parliament|The Tower of London|Buckingham Palace|London Bridge
+1|In which city did a great fire start in Pudding Lane?|London|York|Paris|Edinburgh
+1|Which Roman general was murdered on the Ides of March?|Julius Caesar|Mark Antony|Hadrian|Pompey
+1|What nationality was Napoleon Bonaparte, the emperor?|French|Spanish|German|Russian
+2|In which year was the Battle of Hastings?|1066|1166|1215|1016
+2|Who was British prime minister for most of the Second World War?|Winston Churchill|Neville Chamberlain|Clement Attlee|Anthony Eden
+2|Which wall fell in 1989?|The Berlin Wall|Hadrian’s Wall|The Great Wall|The Antonine Wall
+2|In which decade did humans first land on the Moon?|The 1960s|The 1950s|The 1970s|The 1980s
+2|Which document did King John agree to in 1215?|Magna Carta|The Domesday Book|The Bill of Rights|The Act of Union
+2|Who was the UK’s first woman prime minister?|Margaret Thatcher|Theresa May|Barbara Castle|Shirley Williams
+2|In which decade was the first iPhone released?|The 2000s|The 1990s|The 2010s|The 1980s
+2|Which civilisation built Machu Picchu?|The Inca|The Aztecs|The Maya|The Olmecs
+2|Which volcano buried Pompeii?|Vesuvius|Etna|Stromboli|Krakatoa
+2|In which century was the Great Fire of London?|The 17th|The 15th|The 16th|The 18th
+2|What was the name of the ship that took the Pilgrims to America in 1620?|The Mayflower|The Golden Hind|The Santa Maria|The Beagle
+2|Who led India’s peaceful campaign for independence?|Mahatma Gandhi|Nelson Mandela|Indira Gandhi|Desmond Tutu
+2|In which decade did decimal coins replace shillings in the UK?|The 1970s|The 1950s|The 1960s|The 1980s
+2|Which toy cube became a craze in the early 1980s?|Rubik’s Cube|The Companion Cube|The Soma Cube|The Magic Box
+2|Which queen was the last ruler of the Ptolemies in Egypt?|Cleopatra|Nefertiti|Hatshepsut|Boudicca
+2|In which year did the UK vote to leave the European Union?|2016|2014|2018|2020
+2|Which nurse was known as the Lady with the Lamp?|Florence Nightingale|Edith Cavell|Mary Seacole|Clara Barton
+2|What was the Cold War superpower that broke up in 1991?|The Soviet Union|Yugoslavia|Czechoslovakia|Prussia
+2|Who sailed the ocean blue in 1492?|Christopher Columbus|Francis Drake|James Cook|Vasco da Gama
+2|In which decade did Live Aid take place?|The 1980s|The 1970s|The 1990s|The 2000s
+3|Which English king was found under a Leicester car park in 2012?|Richard III|Henry V|Edward II|John
+3|Who was the first Tudor king?|Henry VII|Henry VIII|Edward IV|Richard III
+3|In which year did the First World War begin?|1914|1912|1916|1918
+3|Which battle did Nelson win, and die at, in 1805?|Trafalgar|Waterloo|The Nile|Copenhagen
+3|Which queen led the Iceni against the Romans?|Boudicca|Cartimandua|Matilda|Zenobia
+3|What was the name of the plague that struck Europe in the 1340s?|The Black Death|The Red Death|The Sweating Sickness|Scarlet Fever
+3|Who was the Lord Protector of England after Charles I?|Oliver Cromwell|Thomas Cromwell|Thomas Fairfax|John Pym
+3|Which wonder of the ancient world still stands?|The Great Pyramid of Giza|The Colossus of Rhodes|The Lighthouse of Alexandria|The Hanging Gardens
+3|Where was Napoleon finally exiled?|Saint Helena|Elba|Corsica|Malta
+3|Which US president was in office when the Second World War ended?|Harry S. Truman|Franklin D. Roosevelt|Dwight D. Eisenhower|Herbert Hoover
+3|Where did Rosa Parks refuse to give up her bus seat?|Montgomery, Alabama|Memphis, Tennessee|Atlanta, Georgia|Jackson, Mississippi
+3|Which treaty formally ended war with Germany after the First World War?|The Treaty of Versailles|The Treaty of Utrecht|The Treaty of Rome|The Treaty of Paris
+# geography
+1|What is the capital of France?|Paris|Lyon|Marseille|Nice
+1|Which is the largest ocean?|The Pacific|The Atlantic|The Indian|The Arctic
+1|Which country is shaped like a boot?|Italy|Greece|Portugal|Norway
+1|What is the capital of Scotland?|Edinburgh|Glasgow|Aberdeen|Inverness
+1|On which continent is Egypt’s capital, Cairo?|Africa|Asia|Europe|South America
+1|Which is the highest mountain above sea level?|Mount Everest|K2|Kilimanjaro|Mont Blanc
+1|What is the capital of Wales?|Cardiff|Swansea|Newport|Wrexham
+1|Which country has a maple leaf on its flag?|Canada|Japan|Lebanon|Austria
+1|Which river runs through London?|The Thames|The Severn|The Mersey|The Trent
+1|Which is the largest country by area?|Russia|Canada|China|The USA
+1|How many continents are there, as taught in UK schools?|Seven|Five|Six|Eight
+1|Which country is home to kangaroos and Uluru?|Australia|New Zealand|South Africa|Brazil
+1|What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia
+2|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth
+2|Which is the largest hot desert in the world?|The Sahara|The Gobi|The Kalahari|The Atacama
+2|What is the highest mountain in the UK?|Ben Nevis|Snowdon|Scafell Pike|Slieve Donard
+2|What is the smallest country in the world?|Vatican City|Monaco|San Marino|Malta
+2|Which country has the city of Marrakesh?|Morocco|Tunisia|Egypt|Turkey
+2|What is the capital of Canada?|Ottawa|Toronto|Montreal|Vancouver
+2|Which two countries share the island of Hispaniola?|Haiti and the Dominican Republic|Cuba and Jamaica|Trinidad and Tobago|Barbados and Grenada
+2|What is the currency of Japan?|The yen|The yuan|The won|The baht
+2|What is the longest river in the UK?|The Severn|The Thames|The Trent|The Tay
+2|Reykjavik is the capital of which country?|Iceland|Finland|Norway|Estonia
+2|In which US state is the Grand Canyon?|Arizona|Nevada|Utah|Colorado
+2|What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Queenstown
+2|Mount Kilimanjaro is in which country?|Tanzania|Kenya|Uganda|Ethiopia
+2|Which sea lies between Britain and Denmark?|The North Sea|The Irish Sea|The Baltic Sea|The Celtic Sea
+2|Which is the largest island in the world?|Greenland|Madagascar|Borneo|Great Britain
+2|What is the capital of Turkey?|Ankara|Istanbul|Izmir|Antalya
+2|Which English city is home to the Royal Liver Building?|Liverpool|Manchester|Bristol|Hull
+2|Through which city does the River Seine flow?|Paris|Brussels|Vienna|Rome
+2|What is the largest lake in England?|Windermere|Ullswater|Derwentwater|Coniston Water
+2|Which mountain range separates France and Spain?|The Pyrenees|The Alps|The Apennines|The Carpathians
+2|What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador
+3|What is the capital of Slovenia?|Ljubljana|Bratislava|Zagreb|Sarajevo
+3|Which strait separates Europe from Africa?|The Strait of Gibraltar|The Bosphorus|The Strait of Hormuz|The Dover Strait
+3|Timbuktu is in which country?|Mali|Chad|Niger|Sudan
+3|Which country has the most time zones, counting overseas territories?|France|Russia|The USA|China
+3|What is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek
+3|Which African country was formerly called Abyssinia?|Ethiopia|Ghana|Zimbabwe|Benin
+3|Which is the deepest lake in the world?|Lake Baikal|Lake Tanganyika|Loch Ness|Lake Superior
+3|What is the capital of Vietnam?|Hanoi|Ho Chi Minh City|Da Nang|Hue
+3|Which country lies between Austria and Switzerland?|Liechtenstein|Luxembourg|Andorra|Slovenia
+3|The city of Dubrovnik is in which country?|Croatia|Montenegro|Slovenia|Greece
+3|Which is the only US state to begin with the letter P?|Pennsylvania|Portland|Phoenix|Plymouth
+3|Angel Falls, the world’s highest waterfall, is in which country?|Venezuela|Brazil|Guyana|Peru
+# sport
+1|How many players from one team are on a football pitch at kick-off?|11|10|12|9
+1|In which sport would you hit a shuttlecock?|Badminton|Tennis|Squash|Table tennis
+1|What colour card means a footballer is sent off?|Red|Yellow|Blue|Green
+1|How often are the Summer Olympics normally held?|Every four years|Every two years|Every three years|Every five years
+1|Which sport is played at Wimbledon?|Tennis|Cricket|Golf|Polo
+1|In golf, what do you call hitting the ball in with one shot?|A hole in one|A birdie|A bogey|A slam dunk
+1|How many rings are on the Olympic flag?|Five|Four|Six|Seven
+1|In which sport do you score a try?|Rugby|Hockey|Basketball|Cricket
+1|How many points is a bullseye worth in darts?|50|25|100|20
+1|What is it called when a bowler knocks down all ten pins with one ball?|A strike|A spare|A split|A turkey
+1|In which sport do teams compete for the Ashes?|Cricket|Rugby union|Rowing|Netball
+1|Which sport is Usain Bolt famous for?|Sprinting|Swimming|Boxing|Cycling
+2|Which country won the 1966 men’s football World Cup?|England|West Germany|Brazil|Portugal
+2|How many points is the black ball worth in snooker?|Seven|Six|Five|Eight
+2|What is the highest possible break in snooker, barring a foul?|147|155|180|140
+2|How far is a marathon, to the nearest mile?|26 miles|20 miles|24 miles|30 miles
+2|Which team plays home games at Old Trafford football ground?|Manchester United|Manchester City|Liverpool|Everton
+2|What is the lowest score you can finish on in darts, using one double?|2|1|3|5
+2|How many players are in a rugby union team on the pitch?|15|13|11|14
+2|Which country does the martial art judo come from?|Japan|China|Korea|Thailand
+2|What do you call a score of nil in tennis?|Love|Duck|Zero|Blank
+2|How many balls are in a standard over in cricket?|Six|Five|Eight|Ten
+2|In which city were the 2012 Summer Olympics held?|London|Beijing|Rio de Janeiro|Athens
+2|Who won the Wimbledon men’s singles in 2013, ending Britain’s long wait?|Andy Murray|Tim Henman|Greg Rusedski|Cameron Norrie
+2|What colour jersey does the overall leader of the Tour de France wear?|Yellow|Green|Pink|White
+2|Which sport uses the terms “slam dunk” and “free throw”?|Basketball|Volleyball|Handball|Netball
+2|Over which famous course is the Grand National run?|Aintree|Ascot|Epsom|Cheltenham
+2|Which national team is known as the All Blacks?|New Zealand|South Africa|Fiji|Australia
+2|What is one under par called in golf?|A birdie|An eagle|A bogey|An albatross
+2|Which boxer said he would “float like a butterfly, sting like a bee”?|Muhammad Ali|Joe Frazier|Mike Tyson|Lennox Lewis
+2|In which sport would you do an ollie?|Skateboarding|Surfing|Gymnastics|Judo
+2|What is the maximum score with three darts?|180|170|150|200
+3|How many events are in a heptathlon?|Seven|Five|Eight|Ten
+3|Which country hosted the first men’s football World Cup, in 1930?|Uruguay|Brazil|Italy|Argentina
+3|Which stroke swims first in an individual medley?|Butterfly|Backstroke|Breaststroke|Freestyle
+3|How many Formula 1 world titles did Michael Schumacher win?|Seven|Five|Six|Eight
+3|Which horse won the Grand National three times in the 1970s?|Red Rum|Shergar|Desert Orchid|Aldaniti
+3|In which sport is the Ryder Cup contested?|Golf|Sailing|Tennis|Show jumping
+3|What is three strikes in a row called in ten-pin bowling?|A turkey|A chicken|A hambone|A clover
+3|Who was the first person to run a mile in under four minutes?|Roger Bannister|Sebastian Coe|Steve Ovett|John Landy
+3|What is the name of the trophy in ice hockey’s NHL?|The Stanley Cup|The Lombardi Trophy|The Webb Ellis Cup|The Calcutta Cup
+3|How many points is a touchdown worth in American football, before the extra point?|Six|Five|Seven|Three
+3|Which country invented the sport of curling?|Scotland|Canada|Norway|Switzerland
+3|Which position wears number 9 in rugby union?|Scrum-half|Fly-half|Hooker|Full back
+# arts
+1|Who wrote Romeo and Juliet?|William Shakespeare|Charles Dickens|Jane Austen|Oscar Wilde
+1|Who painted the Mona Lisa?|Leonardo da Vinci|Michelangelo|Vincent van Gogh|Pablo Picasso
+1|What kind of animal is Paddington?|A bear|A dog|A rabbit|A mouse
+1|Who wrote Matilda and The BFG?|Roald Dahl|Enid Blyton|David Walliams|C. S. Lewis
+1|What does the Very Hungry Caterpillar turn into?|A butterfly|A bee|A bird|A beetle
+1|Which bear is friends with Piglet and Eeyore?|Winnie-the-Pooh|Paddington|Rupert|Baloo
+1|What three colours are the primary colours in painting?|Red, yellow and blue|Green, purple and orange|Black, white and grey|Pink, brown and green
+1|Who wrote the Harry Potter books?|J. K. Rowling|Jacqueline Wilson|Philip Pullman|Suzanne Collins
+1|Which boy never grew up and lived in Neverland?|Peter Pan|Oliver Twist|Tom Sawyer|Huckleberry Finn
+1|Which wooden puppet’s nose grew when he lied?|Pinocchio|Mr Punch|Geppetto|Andy Pandy
+1|What does the Gruffalo have on the end of his nose?|A poisonous wart|A golden ring|A black spot|A purple prickle
+2|Which artist cut off part of his own ear?|Vincent van Gogh|Claude Monet|Paul Gauguin|Salvador Dalí
+2|Who wrote A Christmas Carol?|Charles Dickens|Thomas Hardy|Lewis Carroll|Robert Louis Stevenson
+2|Who painted the ceiling of the Sistine Chapel?|Michelangelo|Raphael|Leonardo da Vinci|Donatello
+2|Which detective lives at 221B Baker Street?|Sherlock Holmes|Hercule Poirot|Inspector Morse|Miss Marple
+2|Who wrote Pride and Prejudice?|Jane Austen|Charlotte Brontë|George Eliot|Mary Shelley
+2|Who created the detective Hercule Poirot?|Agatha Christie|Dorothy L. Sayers|Arthur Conan Doyle|P. D. James
+2|Which monster-making scientist did Mary Shelley create?|Victor Frankenstein|Dr Jekyll|Dr Moreau|Van Helsing
+2|In which Shakespeare play are there three witches?|Macbeth|Hamlet|King Lear|Othello
+2|What is the name of the wizard in The Hobbit?|Gandalf|Merlin|Saruman|Dumbledore
+2|Which Spanish artist painted Guernica?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco Goya
+2|Who wrote Animal Farm?|George Orwell|Aldous Huxley|H. G. Wells|Graham Greene
+2|What is the name of the lion in The Lion, the Witch and the Wardrobe?|Aslan|Mufasa|Leo|Tumnus
+2|Japanese origami is the art of folding what?|Paper|Napkins|Leaves|Silk
+2|Which London gallery is housed in a former power station?|Tate Modern|The National Gallery|The Serpentine|The Royal Academy
+2|How many lines does a sonnet have?|14|12|16|10
+2|In which city is the Louvre?|Paris|Rome|Madrid|Brussels
+2|Who wrote Treasure Island?|Robert Louis Stevenson|Daniel Defoe|Jules Verne|Jonathan Swift
+2|Who wrote the Discworld novels?|Terry Pratchett|Douglas Adams|Neil Gaiman|Philip Pullman
+2|Which French artist is famous for painting water lilies?|Claude Monet|Edgar Degas|Paul Cézanne|Henri Matisse
+2|Who is Shakespeare’s Prince of Denmark?|Hamlet|Macbeth|Prospero|Iago
+3|Who wrote Wuthering Heights?|Emily Brontë|Anne Brontë|Charlotte Brontë|Elizabeth Gaskell
+3|What is the first book of the Bible?|Genesis|Exodus|Matthew|Leviticus
+3|Which artist painted The Hay Wain?|John Constable|J. M. W. Turner|Thomas Gainsborough|William Hogarth
+3|Who wrote Brave New World?|Aldous Huxley|Ray Bradbury|Anthony Burgess|John Wyndham
+3|What is Dr Jekyll’s alter ego called?|Mr Hyde|Mr Dark|Mr Black|Mr Utterson
+3|In which European city is the Rijksmuseum?|Amsterdam|Berlin|Copenhagen|Vienna
+3|Who wrote The Handmaid’s Tale?|Margaret Atwood|Ursula K. Le Guin|Toni Morrison|Doris Lessing
+3|Which ship does Captain Ahab command in Moby-Dick?|The Pequod|The Hispaniola|The Nautilus|The Nellie
+3|Which art movement is Salvador Dalí best known for?|Surrealism|Impressionism|Cubism|Pop art
+3|Who wrote the poem “Daffodils”, about wandering lonely as a cloud?|William Wordsworth|John Keats|Lord Byron|William Blake
+3|Which sculptor made The Thinker?|Auguste Rodin|Donatello|Henry Moore|Antony Gormley
+3|Which novel opens “It was the best of times, it was the worst of times”?|A Tale of Two Cities|Great Expectations|Middlemarch|Bleak House

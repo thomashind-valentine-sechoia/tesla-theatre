@@ -1,0 +1,37 @@
+# checked 2026-12-31
+1|Which country won the men’s football World Cup in 2026?|Spain|Argentina|France|England|https://www.aljazeera.com/amp/sports/liveblog/2026/7/19/spain-vs-argentina-live-2026-fifa-world-cup-final
+2|Which team did Spain beat in the 2026 World Cup final?|Argentina|France|Brazil|Germany|https://www.aljazeera.com/amp/sports/liveblog/2026/7/19/spain-vs-argentina-live-2026-fifa-world-cup-final
+1|Which footballer won BBC Sports Personality of the Year in 2026?|Harry Kane|Bukayo Saka|Jude Bellingham|Declan Rice|https://www.espn.com/soccer/story/_/id/50770391/harry-kane-bbc-spoty-2026
+2|Who won the men’s Ballon d’Or in 2026?|Harry Kane|Kylian Mbappé|Lamine Yamal|Erling Haaland|https://www.aljazeera.com/amp/sports/2026/10/26/englands-harry-kane-wins-ballon-dor-alexia-putellas-takes-womens-award
+1|Which song was the UK’s Christmas number one in 2026?|Last Christmas|Step into Christmas|Fairytale of New York|Merry Christmas Everyone|https://www.officialcharts.com/chart-news/wham-last-christmas-number-1-2026/
+2|Which country won Eurovision in 2026?|Bulgaria|Israel|Sweden|Austria|https://www.npr.org/2026/05/16/nx-s1-5824393/eurovision-winner-dara-bangaranga-bulgaria-vienna-austria
+2|What was the winning Eurovision song in 2026 called?|Bangaranga|Volare|Zitti e buoni|Espresso Macchiato|https://www.pbs.org/newshour/amp/arts/bulgaria-wins-the-70th-eurovision-song-contest-with-bangaranga
+3|Which city hosted Eurovision in 2026?|Vienna|Basel|Malmö|Sofia|https://www.rte.ie/entertainment/2026/0516/1573733-bulgaria-wins-eurovision-song-contest-in-vienna/
+2|Who won Strictly Come Dancing in 2026?|Tabby Stoecker|Delta Goodrem|John Nellis|Wayne Rooney|https://www.thepinknews.com/2026/12/19/tabby-stoecker-strictly-2026/
+1|Which former England footballer won I’m a Celebrity in 2026?|Wayne Rooney|Jamie Redknapp|Peter Crouch|Rio Ferdinand|https://www.huffingtonpost.co.uk/entry/who-won-im-a-celebrity-2026-final_uk_6b17ac2ce4b0c02cc4ec35c0
+2|Which film won Best Picture at the Oscars in March 2026?|One Battle After Another|Hamnet|Sinners|Marty Supreme|https://www.opb.org/article/2026/03/15/oscars-2026-the-complete-winners-list
+3|Which film won Jessie Buckley the Best Actress Oscar in 2026?|Hamnet|Wicked: For Good|Bugonia|Sentimental Value|https://www.opb.org/article/2026/03/15/oscars-2026-the-complete-winners-list
+2|Who was named as the new James Bond in November 2026?|Robert Pattinson|Aaron Taylor-Johnson|Callum Turner|Jacob Elordi|https://www.washingtontimes.com/news/2026/nov/16/robert-pattinson-announced-next-james-bond/
+2|Which chef was named as the new host of Top Gear in 2026?|Gordon Ramsay|Jamie Oliver|James Martin|Tom Kerridge|https://deadline.com/2026/11/top-gear-gordon-ramsay-host-bbc-2027-andrew-flintoff-1237233336/
+2|Who replaced Prue Leith as a judge on The Great British Bake Off in 2026?|Nigella Lawson|Mary Berry|Delia Smith|Nadiya Hussain|https://www.itv.com/news/2026-12-13/2026-the-year-in-review
+1|Who became prime minister of the UK in July 2026?|Andy Burnham|Wes Streeting|Angela Rayner|Rachel Reeves|https://www.itv.com/news/2026-12-13/2026-the-year-in-review
+1|Which naturalist and broadcaster turned 100 in May 2026?|Sir David Attenborough|Chris Packham|Bill Oddie|Michaela Strachan|https://www.itv.com/news/2026-12-13/2026-the-year-in-review
+1|Which singer married Travis Kelce in July 2026?|Taylor Swift|Sabrina Carpenter|Dua Lipa|Olivia Rodrigo|https://www.itv.com/news/2026-12-13/2026-the-year-in-review
+2|Where did Artemis II take its four astronauts in April 2026?|Around the Moon|To Mars|To the space station|Onto the Moon’s surface|https://www.opb.org/article/2026/04/10/artemis-ii-astronauts-return-from-moon-with-a-splashdown-to-close-out-a-record-breaking-lunar-voyage
+3|In which ocean did the Artemis II crew splash down?|The Pacific|The Atlantic|The Indian|The Arctic|https://www.opb.org/article/2026/04/10/artemis-ii-astronauts-return-from-moon-with-a-splashdown-to-close-out-a-record-breaking-lunar-voyage
+2|What was special about the iPhone Duo, unveiled in September 2026?|It folds|It has no screen|It has no battery|It floats|https://www.npr.org/2026/09/09/nx-s1-5961487/apple-duo-foldable-iphone-john-ternus
+3|Who took over from Tim Cook as Apple’s chief executive in 2026?|John Ternus|Craig Federighi|Jony Ive|Phil Schiller|https://www.npr.org/2026/09/09/nx-s1-5961487/apple-duo-foldable-iphone-john-ternus
+2|What was Oxford’s Word of the Year for 2026?|Slopaganda|Rage bait|Brain rot|Rizz|https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/
+3|Who won the Booker Prize in 2026?|M. John Harrison|Kazuo Ishiguro|Zadie Smith|Ian McEwan|https://thebookerprizes.com/media-centre/press-releases/the-end-of-everything-by-m-john-harrison-wins-the-booker-prize-2026
+1|Which team won the Premier League in 2026, their first title for 22 years?|Arsenal|Manchester City|Tottenham|Newcastle United|https://www.nbcsports.com/soccer/news/arsenal-win-premier-league-title-for-first-time-in-22-years
+2|Which team won the men’s Champions League in 2026?|Paris Saint-Germain|Arsenal|Real Madrid|Bayern Munich|https://www.tsn.ca/soccer/champions-league/article/psg-defeats-arsenal-on-penalties-to-defend-champions-league-title/
+2|Who won the men’s singles at Wimbledon in 2026?|Jannik Sinner|Carlos Alcaraz|Alexander Zverev|Jack Draper|https://www.nbcnewyork.com/news/sports/tennis/defending-champ-jannik-sinner-wins-wimbledon/
+3|Who won the women’s singles at Wimbledon in 2026?|Linda Nosková|Iga Świątek|Aryna Sabalenka|Coco Gauff|https://www.cbssports.com/tennis/news/wimbledon-2026-results-winners-jannik-sinner-linda-noskova/live/
+3|Who became Formula 1 world champion in 2026?|Kimi Antonelli|George Russell|Lando Norris|Max Verstappen|https://tribune.net.ph/2026/12/07/verstappen-wins-abu-dhabi-gp-antonelli-crowned-champion
+2|Who won the men’s Tour de France in 2026, for the fifth time?|Tadej Pogačar|Jonas Vingegaard|Remco Evenepoel|Geraint Thomas|https://www.aljazeera.com/sports/2026/7/27/tadej-pogacar-tour-de-france-2026-cycling-record-fifth-title
+1|Which Scottish city hosted the Commonwealth Games in 2026?|Glasgow|Edinburgh|Aberdeen|Dundee|https://www.glasgow2026.com/news/4552333/no-glasgow-no-party-commonwealth-games-redefined
+2|Which country hosted the Winter Olympics in February 2026?|Italy|France|Switzerland|Canada|https://puzzlerow.co.uk/quiz-of-the-year-2026
+1|Which long-awaited video game came out in November 2026?|Grand Theft Auto VI|Half-Life 3|Minecraft 2|Red Dead Redemption 3|https://www.itv.com/news/2026-12-13/2026-the-year-in-review
+3|Which country adopted the euro on 1 January 2026?|Bulgaria|Croatia|Romania|Hungary|https://puzzlerow.co.uk/quiz-of-the-year-2026
+2|What did Sarah Mullally become the first woman to be, in 2026?|Archbishop of Canterbury|Astronomer Royal|Poet Laureate|Speaker of the Commons|https://puzzlerow.co.uk/quiz-of-the-year-2026
+3|Which country hosted the COP31 climate summit in November 2026?|Turkey|Australia|Brazil|Egypt|https://quizquiz.co/blog/quiz-of-the-year-2026

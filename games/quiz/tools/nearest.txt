@@ -1,0 +1,46 @@
+# question|answer|lowest|highest|unit or year
+In which year did the Titanic sink?|1912|1880|1960|year
+In which year did Neil Armstrong walk on the Moon?|1969|1940|1990|year
+In which year was the Battle of Hastings?|1066|900|1500|year
+In which year did the Great Fire of London break out?|1666|1500|1850|year
+In which year was the first Harry Potter book published in the UK?|1997|1970|2015|year
+In which year did England’s men win the football World Cup?|1966|1930|2000|year
+In which year did the Berlin Wall fall?|1989|1950|2010|year
+In which year did the first iPhone go on sale?|2007|1990|2020|year
+In which year did Queen Victoria come to the throne?|1837|1700|1900|year
+In which year did the Channel Tunnel open?|1994|1960|2015|year
+In which year did the BBC broadcast the first episode of Doctor Who?|1963|1940|2005|year
+In which year was the storming of the Bastille?|1789|1600|1900|year
+In which year did Everest get its first confirmed ascent?|1953|1900|2000|year
+In which year did Facebook launch?|2004|1990|2015|year
+In which year did Live Aid take place?|1985|1960|2010|year
+In which year did Michael Jackson’s album Thriller come out?|1982|1960|2000|year
+In which year did Shakespeare die?|1616|1450|1800|year
+In which year did the Wright brothers make their first powered flight?|1903|1850|1950|year
+In which year did Toy Story reach cinemas?|1995|1975|2010|year
+In which year did the UK switch to decimal coins?|1971|1940|1990|year
+In which year did the London Eye open to the public?|2000|1970|2015|year
+In which year was Nelson Mandela elected president of South Africa?|1994|1960|2015|year
+How many metres high is Ben Nevis?|1345|500|3000|metres
+How many metres tall is the Eiffel Tower, with its aerials?|330|50|800|metres
+How many bones are in the adult human body?|206|50|500|bones
+How many stairs are there to the top of the Elizabeth Tower’s belfry, where Big Ben hangs?|334|50|1000|steps
+How many keys are on a standard piano?|88|40|140|keys
+How many countries are members of the United Nations?|193|50|300|countries
+How many days does Mercury take to go round the Sun?|88|10|400|days
+How many miles is it by road from Land’s End to John o’ Groats, roughly?|874|300|2000|miles
+How many teeth does an adult human have, counting wisdom teeth?|32|10|60|teeth
+How many plays are in the Shakespeare canon, by the usual count?|37|10|100|plays
+How many kilometres long is a marathon, to the nearest one?|42|10|100|kilometres
+How many minutes long is a football match, without added time?|90|30|180|minutes
+How many metres high is Mount Everest?|8849|3000|15000|metres
+How many tiles are in a Scrabble set?|100|40|200|tiles
+How many numbered symphonies did Haydn write, by the usual count?|104|5|200|symphonies
+How many rooms does Buckingham Palace have?|775|50|2000|rooms
+How many moons does Mars have?|2|0|40|moons
+How many dimples does a typical golf ball have, roughly?|336|50|800|dimples
+How many elements are in the periodic table?|118|40|250|elements
+How many kilometres an hour is 60 miles an hour, roughly?|97|50|200|kilometres an hour
+At what temperature in Fahrenheit does water boil?|212|50|500|°F
+How many counties does the island of Ireland traditionally have?|32|5|80|counties
+How many spots are on a full set of 28 dominoes?|168|50|400|spots
