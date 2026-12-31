@@ -2,7 +2,7 @@
 
 Static pages for the Tesla browser, with no build step.
 
-- `index.html` is the home screen, with Theatre and Arcade. The Arcade card says "Coming soon" until there is a page at `games/`.
+- `index.html` is the home screen, with Theatre and Arcade. Its pictures are 3D renders in `home/`.
 - `theatre/` is the streaming launcher.
 - `games/` is the Arcade.
 
