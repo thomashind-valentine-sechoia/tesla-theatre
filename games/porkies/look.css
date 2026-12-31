@@ -1,0 +1,15 @@
+@font-face{font-family:Caprasimo;src:url(art/caprasimo.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(../verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--shop:#0b3a2d;--deep:#072a20;--white:#fbfaf5;--dim:#b4d0c5;--pink:#ff9db0;--gold:#ffc83d;--ink:#0a241c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;color:var(--white);background:var(--deep);font:500 19px/1.35 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+h1,h2,p{margin:0}
+h1,h2,.cap{font-family:Caprasimo,Georgia,serif;font-weight:400}
+button,.b{font:700 20px/1.1 Figtree,sans-serif;color:var(--white);border:0;cursor:pointer;touch-action:manipulation;min-height:58px;padding:8px 20px;border-radius:14px;background:#ffffff1f;display:inline-grid;place-items:center;text-decoration:none;text-align:center}
+button:active,.b:active{background:#ffffff38}
+.go{background:var(--pink);color:var(--ink)}.go:active{background:#ff7f98}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.gap{display:inline-block;width:3.4em;height:.86em;border-bottom:.12em solid currentColor;vertical-align:baseline;margin:0 .08em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
