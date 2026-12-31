@@ -174,7 +174,7 @@ function panel() {
   if (!G) {
     const n = st.people.length, L = h('div', 'levels');
     for (const [k, l] of Object.entries(LEVELS)) { const b = button('', '', () => { st.level = k; save(); panel(); }); b.append(h('span', '', l.name), h('small', '', l.letters)); b.setAttribute('aria-pressed', st.level === k); L.append(b); }
-    out.push(h('h1', '', 'Word Squirt'), h('p', '', linked ? 'Scan with your phone’s camera to join. Two to four can play, but not the driver.' : 'Connecting to the phone link.'), ...joinBits(), L, h('div', 'grow'));
+    out.push(h('h1', '', 'Word Squirt'), h('p', '', linked ? 'Scan with your phone’s camera to join. Two to four can play. The driver can’t play while driving.' : 'Connecting to the phone link.'), ...joinBits(), L, h('div', 'grow'));
     if (n < 4) out.push(button('Add an elephant played by the car', '', () => { const free = NAMES.find(x => !st.people.some(p => p.name === x)); st.people.push({ pid: random(20), name: free, bot: true }); stage.herd(st.people.length); save(); panel(); }));
     out.push(button(n > 1 ? `Start with ${n} players` : n ? 'Waiting for one more player' : 'Waiting for players', 'go', start, n < 2 || !st.people.some(p => !p.bot) && !dev));
     const fs = h('a', 'b', 'Go full screen'); fs.href = 'https://www.youtube.com/redirect?q=' + encodeURIComponent(location.href); const r = h('div', 'row'); r.append(fs, button('How to play', '', help), button('Arcade', '', leave)); out.push(r);
