@@ -10,6 +10,7 @@
 <style>
 @font-face{font-family:Figtree;src:url(verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
 @font-face{font-family:"Young Serif";src:url(verba/fonts/youngserif.woff2);font-display:swap}
+@font-face{font-family:Lilita;src:url(squirt/art/lilita.woff2);font-display:swap}
 :root{color-scheme:light;--bg:#e3e5e8;--ink:#17191c;--dim:#50555c;--blue:#2f5fe0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -23,17 +24,17 @@ h1,h2,p{margin:0}
 h1{font-size:clamp(28px,2.9vw,48px);line-height:1.1;font-weight:500;letter-spacing:-.02em}
 .btn{min-height:56px;padding:0 26px;border-radius:14px;background:#fff;display:inline-flex;align-items:center}
 .btn.main{background:var(--blue);color:#fff}
-main{flex:1;display:grid;grid-template:1fr 1fr/minmax(0,2fr) minmax(0,1fr);gap:16px;min-height:420px}
+main{flex:1;display:grid;grid-template:1.25fr 1fr/minmax(0,1fr) minmax(0,1fr);gap:16px;min-height:420px}
 .game{background:#0d0e11;border-radius:24px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .15s;position:relative}
 .game div{padding:clamp(16px,2vw,34px) clamp(20px,2.4vw,40px)}
 .game h2{font-size:clamp(26px,2.5vw,42px);line-height:1.05;font-weight:500;letter-spacing:-.02em}
 .game p{margin-top:6px;font-size:clamp(17px,1.5vw,25px);text-wrap:balance}
-#amp{grid-row:span 2}
 a.game:active{transform:scale(.985)}
 .game img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .game div{position:relative;background:linear-gradient(transparent,#08090be6 55%);padding-top:80px!important}
+#squ h2{font:400 clamp(38px,4.6vw,78px)/1 Lilita,sans-serif;letter-spacing:0}
 #amp h2{font:400 clamp(38px,4.6vw,78px)/1 "Young Serif",serif;letter-spacing:0}
-@media(max-width:700px){main{grid-template:none/1fr}#amp{grid-row:auto}.game{min-height:260px}}
+@media(max-width:700px){main{grid-template:none/1fr}.game{min-height:260px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -42,6 +43,7 @@ a.game:active{transform:scale(.985)}
   <header><h1>Arcade</h1><div><a class="btn main" id="full">Go full screen</a><a class="btn" href="../">Home</a></div></header>
   <main>
     <a class="game" id="amp" href="verba/"><img src="verba/board.webp" alt=""><div><h2>Verba</h2><p>Build words with up to four phones</p></div></a>
+    <a class="game" id="squ" href="squirt/"><img src="squirt/card.webp" alt=""><div><h2>Word Squirt</h2><p>Win secret letters and guess the word, with two to four players</p></div></a>
     <a class="game" id="dra" href="draughts/"><img src="draughts/card.webp" alt=""><div><h2>Draughts</h2><p>Two players, or play the car</p></div></a>
     <a class="game" id="row" href="four/"><img src="four/board.webp" alt=""><div><h2>Four in a row</h2><p>Two players, or play the car</p></div></a>
   </main>
