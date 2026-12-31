@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Join poker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0c1210">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../look.css">
+<style>
+html,body{overscroll-behavior:none;position:fixed;inset:0}
+body{background:radial-gradient(120% 70% at 50% 42%,#17694f,#0a3226 62%,#072219)}
+#door,#game{position:absolute;inset:0;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#door{overflow:auto;display:grid;align-content:center;justify-content:center;grid-template-columns:min(100%,400px);gap:18px}
+#door h1{font-size:40px;line-height:1.06}
+#door p{color:#cbd6cc}
+#door .pair{display:flex;height:112px}
+#door .pair i{width:74px;box-shadow:0 8px 18px #0007;transform:rotate(-8deg)}#door .pair i+i{margin-left:-24px;transform:rotate(7deg)}
+form{display:grid;gap:14px}
+label{display:grid;gap:7px;font-weight:600}
+input[type=text]{font:650 24px/1 Figtree,sans-serif;height:62px;border:1px solid #ffffff40;border-radius:14px;background:#0005;color:var(--ink);padding:0 16px;width:100%;user-select:text;-webkit-user-select:text}
+#code{text-transform:uppercase;letter-spacing:.12em}
+#seats{display:grid;gap:10px}
+#game{display:grid;gap:10px;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
+#head{display:flex;align-items:center;gap:10px;min-height:46px}
+#head div{flex:1}
+#head b{display:block;font-size:20px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#head span{color:var(--brass);font-weight:650;font-size:20px;line-height:1.2}
+#head button{min-height:46px;padding:0 15px;font-size:17px;background:#0004}
+#table{display:grid;justify-items:center;gap:8px;text-align:center}
+#board{display:flex;gap:6px;justify-content:center}
+#board i{width:min(46px,12vw)}
+#board .gap{aspect-ratio:5/7;border-radius:6.5%/4.65%;box-shadow:inset 0 0 0 2px #e6c07a4d}
+#table p{font-size:18px;font-weight:600;line-height:1.25}
+#table small{display:block;font-size:16px;font-weight:500;color:#cbd6cc}
+#mine{align-self:stretch;display:grid;align-content:center;justify-items:center;gap:14px;min-height:0;position:relative}
+#cards{display:flex;justify-content:center;touch-action:manipulation}
+#cards button{all:unset;cursor:pointer;position:relative;flex:none;width:var(--w);margin-left:var(--m);box-shadow:0 6px 16px #0008;transition:transform .16s,filter .16s;-webkit-tap-highlight-color:transparent}
+#cards button:first-child{margin-left:0}
+#cards button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+#cards .up{transform:translateY(-10px)}
+#cards .out{transform:translateY(-26px);filter:brightness(.62)}
+#cards .new{animation:deal .38s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--k)*90ms)}
+@keyframes deal{from{transform:translateY(-60vh) rotate(24deg)}}
+#cards.folded{filter:grayscale(.6) brightness(.5)}
+#made{font-size:21px;font-weight:650;text-align:center;text-wrap:balance;line-height:1.25;min-height:1.25em}
+#acts{display:grid;gap:10px;min-height:138px;align-content:end}
+#acts .r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+#acts button{min-height:64px;padding:0 10px;background:#0006;font-size:21px}
+#acts .go{background:var(--brass)}#acts .go:active{background:#cfa65a}
+#acts .quick button{min-height:46px;font-size:17px;padding:0 4px}
+#acts p{text-align:center;color:#cbd6cc;align-self:center;text-wrap:balance}
+#acts.mine{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(20px);opacity:.3}}
+.slide{display:grid;grid-template-columns:58px 1fr 58px;gap:10px;align-items:center}
+.slide button{min-height:58px!important;font-size:28px!important;padding:0!important}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:46px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--brass) var(--p,0%),#0007 var(--p,0%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#0007}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-16px;border-radius:50%;background:#1d1e24;border:6px dashed #f0c777;box-shadow:0 3px 10px #0009}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#1d1e24;border:6px dashed #f0c777}
+#list{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;gap:8px;background:#0a3226;padding-bottom:10px;z-index:3}
+#list>*{flex:none}#list h2{font-size:28px}#list button{text-align:left;justify-items:start;padding:10px 16px;gap:3px;background:#0005}
+#list small{font:500 15px/1.25 Figtree,sans-serif;color:#cbd6cc}
+#lost{position:absolute;z-index:9;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 18px;border-radius:12px;font-size:16px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:560px){
+ #game{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) minmax(290px,42%);gap:6px 18px}
+ #head{grid-column:1/-1}#mine{grid-area:2/1/4/2}#table{grid-area:2/2}#acts{grid-area:3/2;min-height:0}
+ #board i{width:34px}#acts button{min-height:54px}#acts{gap:7px}.slide button{min-height:48px!important}#acts .quick button{min-height:42px}
+}
+</style>
+</head>
+<body>
+<main id="door"></main>
+<div id="game" hidden><div id="head"></div><div id="table"></div><div id="mine"><div id="cards"></div><div id="made"></div></div><div id="acts"></div></div>
+<div id="lost" role="status" hidden>Reconnecting to the car</div>
+<script type="module" src="phone.js"></script>
+</body>
+</html>
