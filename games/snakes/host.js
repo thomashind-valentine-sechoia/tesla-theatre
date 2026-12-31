@@ -50,7 +50,7 @@ function hear(m) {
       if (!free().length) { const c = st.people.findIndex(p => p.by === 'car'); if (c < 0) return link.send(m.pid, { t: 'no', why: 'full' }); st.people.splice(c, 1); }
       st.people.push({ pid: m.pid, name: who, piece: free()[0], by: 'phone' }); i = st.people.length - 1; sfx.play('joined'); seat_();
     } else if (!G && people()[i].name !== who) people()[i].name = who;
-    seen.set(m.pid, Date.now()); save(); panel(); return tell(i);
+    seen.set(m.pid, Date.now()); save(); check(); return tell(i);
   }
   if (i < 0) return; seen.set(m.pid, Date.now());
   const mine = G && G.turn === i && m.k === G.n && !settling;
@@ -126,10 +126,10 @@ function panel() {
   if (!G) {
     const n = st.people.length, seats = h('div', 'seats');
     for (const p of E.PIECES) { const i = st.people.findIndex(q => q.piece === p), q = st.people[i], b = button('', 'seat' + (q ? '' : ' free'), () => q ? taken(i) : add(p)); b.style.setProperty('--c', LOOK[p].color); b.append(img(p), h('b', '', q?.name ?? LOOK[p].name), h('small', '', !q ? 'Tap to add' : q.by === 'car' ? 'The car' : q.by === 'here' ? 'Here' : on(q) ? 'Phone' : 'Offline')); seats.append(b); }
-    out.push(h('h1', '', 'Snakes and Ladders'), h('p', '', linked ? 'Scan to play on your phone. Up to four can play, but not the driver while driving.' : 'Connecting to the phone link.'), ...joinBits(), seats, h('div', 'grow'), button(n > 1 ? `Start with ${n} players` : n ? 'Waiting for one more player' : 'Waiting for players', 'go', start, n < 2));
+    out.push(h('h1', '', 'Snakes and Ladders'), h('p', '', linked ? 'Scan to play on your phone. Up to four can play, but not the driver while driving.' : 'Connecting to the phone link.'), ...joinBits(), seats, h('div', 'grow'), button(n > 1 ? `Start with ${n} players` : n ? 'Add one more player' : 'Waiting for players', 'go', start, n < 2));
     const fs = h('a', 'b', 'Full screen'); fs.href = 'https://www.youtube.com/redirect?q=' + encodeURIComponent(location.href); const r = h('div', 'row'); r.append(fs, button('How to play', '', help), button('Arcade', '', leave)); out.push(r);
   } else if (G.phase === 'over') {
-    const w = G.over.i, who = h('div', 'who'); if (w !== null) who.append(img(G.players[w].piece)); const t = h('div'); t.append(h('h2', '', w === null ? 'Game over' : `${name(w)} wins!`)); who.append(t);
+    const w = G.over.i, who = h('div', 'who'); if (w !== null) { who.style.setProperty('--c', LOOK[G.players[w].piece].color); who.append(img(G.players[w].piece)); } const t = h('div'); t.append(h('h2', '', w === null ? 'Game over' : `${name(w)} wins!`)); who.append(t);
     out.push(who, h('p', '', w === null ? '' : G.over.alone ? 'Everyone else has left.' : `First to the summit, in ${G.players[w].rolls} rolls.`), standings(G), h('div', 'grow'), button('Play again', 'go', start), button('Change players', '', lobby), button('Arcade', '', leave));
   } else {
     const p = G.players[G.turn], who = h('div', 'who'), t = h('div'); who.style.setProperty('--c', LOOK[p.piece].color); t.append(h('h2', '', p.name)); who.append(img(p.piece), t);

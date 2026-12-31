@@ -8,7 +8,7 @@ h1,h2,p{margin:0}
 h1,h2,.big{font-family:Bagel,Figtree,sans-serif;font-weight:400;letter-spacing:-.01em}
 button,.b{font:700 20px/1.15 Figtree,sans-serif;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation;min-height:58px;padding:0 20px;border-radius:16px;background:#1c2b3f14;display:inline-grid;place-items:center;text-decoration:none;text-align:center}
 button:active,.b:active{background:#1c2b3f2b}
-.go{background:#d9391b;color:#fff}.go:active{background:#b32c12}
+.go{background:linear-gradient(#e64a28,#cf3315);color:#fff;box-shadow:0 5px 0 #8f210b,0 10px 18px #5a1a0840,inset 0 2px 0 #ffffff40}.go:active{background:#c23012;transform:translateY(4px);box-shadow:0 1px 0 #8f210b}.go:disabled{box-shadow:none}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:4px solid #1267d8;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

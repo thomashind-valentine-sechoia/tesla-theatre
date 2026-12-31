@@ -1,5 +1,6 @@
 // The four playing pieces: loads the sculpted parts, joins them up, and poses them.
 import * as T from '../squirt/vendor/three.js';
+import { maps, SLOPE, BEND } from './surface.js';
 export const LOOK = {
   monkey: { name: 'Monkey', color: '#ff9a1f' }, dog: { name: 'Dog', color: '#3b9dff' },
   robot: { name: 'Optimus', color: '#ff4b5c' }, hog: { name: 'Hedgehog', color: '#35c56a' },
@@ -18,21 +19,25 @@ export async function models() {
   return out;
 }
 // Paint that darkens in the baked creases, with a soft light around the edge so pieces stand out from the board.
-export function clay(opts, rim = .22) {
+// grain picks a texture for fur, skin or stone: [name, scale, how much it shades, how deep it looks].
+export function clay(opts, rim = .22, grain = null) {
   const m = new (opts.clearcoat ? T.MeshPhysicalMaterial : T.MeshStandardMaterial)({ roughness: .62, ...opts });
   m.onBeforeCompile = s => {
-    s.vertexShader = 'attribute float ao; varying float vAo;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo=ao;');
-    s.fragmentShader = 'varying float vAo;\n' + s.fragmentShader
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb*=mix(.42,1.,smoothstep(0.,.8,vAo));')
+    if (grain) s.uniforms.tG = { value: maps[grain[0]] };
+    s.vertexShader = 'attribute float ao; varying float vAo; varying vec3 vO; varying vec3 vOn;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo=ao; vO=position; vOn=normal;');
+    s.fragmentShader = SLOPE + 'uniform sampler2D tG; varying float vAo; varying vec3 vO; varying vec3 vOn; float gG=.5;\n' + s.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + (grain ? `{ vec3 w=pow(abs(normalize(vOn)),vec3(4.)); w/=w.x+w.y+w.z; vec3 q=vO*${grain[1].toFixed(2)}; float a=texture2D(tG,q.zy).r,b=texture2D(tG,q.xz).r,c=texture2D(tG,q.xy).r; gG=a*w.x+b*w.y+c*w.z; vec2 g1=slope(tG,q.zy,a)*w.x, g2=slope(tG,q.xz,b)*w.y, g3=slope(tG,q.xy,c)*w.z; gW=(vec3(0.,g1.y,g1.x)+vec3(g2.x,0.,g2.y)+vec3(g3.x,g3.y,0.))*${(grain[1]*grain[3]).toFixed(4)}; diffuseColor.rgb*=1.+(gG-.5)*${grain[2].toFixed(2)}; }` : '') + '\ndiffuseColor.rgb*=mix(vec3(.36,.30,.34),vec3(1.),smoothstep(0.,.8,vAo));')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (grain ? BEND : ''))
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=mix(.4,1.,vAo); reflectedLight.indirectSpecular*=vAo;')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*${rim.toFixed(2)}*pow(1.-max(dot(normal,normalize(vViewPosition)),0.),3.);`);
   };
-  m.customProgramCacheKey = () => 'clay' + rim; return m;
+  m.customProgramCacheKey = () => 'clay' + rim + (grain ?? ''); return m;
 }
 
 const ball = new T.SphereGeometry(1, 20, 14), HIP = .54, WAIST = .52, NECK = 1.08;
 const plain = (color, roughness = .5, more = {}) => new T.MeshStandardMaterial({ color, roughness, ...more });
 const gloss = new T.MeshPhysicalMaterial({ color: '#120d10', roughness: .08, clearcoat: 1 }), shine = new T.MeshBasicMaterial({ color: '#ffffff' });
+const FUR = ['wood', 1.7, .5, .004], SKIN = ['stone', 1.2, .2, .004];
 const line = (pts, r, mat) => new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => V(...p))), 16, r, 7), mat);
 
 export function makePiece(who, M) {
@@ -44,13 +49,13 @@ export function makePiece(who, M) {
   const eyes = [], eye = (x, y, z, r, turn = .3) => [1, -1].forEach(s => { const g = new T.Group(); g.position.set(x * s, y, z); g.rotation.y = s * turn; head.add(g); const e = put(ball, gloss, g, 0, 0, 0, [r * .86, r, r * .6]); e.castShadow = false; const w = put(ball, shine, g, .3 * r - s * .1 * r, .36 * r, .5 * r, r * .27); w.castShadow = false; eyes.push(g); });
   let tail = null;
   if (who === 'monkey') {
-    const fur = clay({ color: '#8a4f2a', roughness: .8 }), tan = clay({ color: '#f3c48f', roughness: .7 }), ink = plain('#5a2f1c', .6);
+    const fur = clay({ color: '#8f4a22', roughness: .85 }, .5, FUR), tan = clay({ color: '#f5bd84', roughness: .62 }, .25, SKIN), ink = plain('#5a2f1c', .6);
     part('head', fur, head); part('face', tan, head); part('body', fur, body); part('belly', tan, body); both('arm', fur, arms); both('hand', tan, arms); both('leg', fur, legs); both('foot', tan, legs);
     eye(.145, .585, .42, .082, .2); [.05, -.05].forEach(x => put(ball, ink, head, x, .405, .505, [.02, .014, .012])); head.add(line([[-.15, .3, .475], [-.07, .245, .51], [0, .23, .52], [.07, .245, .51], [.15, .3, .475]], .0125, ink));
     tail = new T.Group(); tail.position.set(0, .02, -.24); body.add(tail); const t = line([[0, 0, 0], [.02, -.08, -.22], [.12, .02, -.45], [.2, .32, -.5], [.16, .56, -.42], [.04, .6, -.38], [.04, .48, -.4]], .045, fur); tail.add(t);
   }
   if (who === 'dog') {
-    const coat = clay({ color: '#e9a95a', roughness: .8 }), white = clay({ color: '#fff5e6', roughness: .75 }), brown = clay({ color: '#7d452a', roughness: .8 });
+    const coat = clay({ color: '#eba04a', roughness: .85 }, .45, FUR), white = clay({ color: '#fff3e2', roughness: .85 }, .3, ['wood', 1.7, .28, .003]), brown = clay({ color: '#74391f', roughness: .85 }, .5, FUR);
     part('head', coat, head); part('face', white, head); part('patch', brown, head); [1, -1].forEach(s => { const e = part('ear', brown, head); e.scale.x = s; });
     part('body', coat, body); part('belly', white, body); both('arm', coat, arms); both('hand', white, arms); both('leg', coat, legs); both('foot', white, legs);
     eye(.175, .56, .375, .08, .3); put(ball, gloss, head, 0, .43, .575, [.082, .058, .05]); const tongue = put(ball, plain('#ff7f8e', .45), head, 0, .185, .47, [.07, .11, .035]); tongue.rotation.x = -.25;
@@ -63,7 +68,7 @@ export function makePiece(who, M) {
     put(new T.CylinderGeometry(.045, .045, .02, 24), new T.MeshBasicMaterial({ color }), body, .13, .44, .182).rotation.x = Math.PI / 2;
   }
   if (who === 'hog') {
-    const tan = clay({ color: '#f0c79a', roughness: .75 }), steel = plain('#c3c9d1', .3, { metalness: .85, flatShading: true }), base = clay({ color: '#59616d', roughness: .5, metalness: .5 }), lens = clay({ color: '#0a0b0e', roughness: .05, metalness: .3, clearcoat: 1 }, .6), paw = clay({ color: '#d9a272', roughness: .75 });
+    const tan = clay({ color: '#f2be88', roughness: .8 }, .4, ['wood', 1.7, .3, .003]), steel = plain('#d3dae3', .24, { metalness: .92, flatShading: true }), base = clay({ color: '#59616d', roughness: .5, metalness: .5 }), lens = clay({ color: '#0a0b0e', roughness: .05, metalness: .3, clearcoat: 1 }, .6), paw = clay({ color: '#cf9059', roughness: .8 }, .4, SKIN);
     part('head', tan, head); part('shell', base, head); part('shades', lens, head); part('bar', new T.MeshBasicMaterial({ color: '#f4fbff' }), head); part('body', tan, body); part('back', base, body); both('arm', paw, arms); both('leg', paw, legs); both('foot', paw, legs);
     put(ball, gloss, head, 0, .425, .605, .062);
     const spike = new T.ConeGeometry(.095, .34, 4); spike.translate(0, .13, 0); const list = [], up = V(0, 1, 0);
@@ -73,7 +78,7 @@ export function makePiece(who, M) {
     head.add(line([[-.06, .275, .4], [0, .25, .42], [.08, .275, .395], [.12, .31, .365]], .012, plain('#6d3f2a', .6)));
   }
   // a scarf in the player's colour
-  const wool = plain(color, .8), scarf = put(new T.TorusGeometry(who === 'robot' ? .165 : .2, .07, 10, 28), wool, body, 0, NECK - WAIST + .02, .01, [1, 1, .95]); scarf.rotation.x = Math.PI / 2; const flap = new T.Group(); flap.position.set(.14, NECK - WAIST, .17); body.add(flap); put(ball, wool, flap, .02, -.12, .035, [.06, .15, .03]);
+  const wool = plain(color, .75), scarf = put(new T.TorusGeometry(who === 'robot' ? .165 : .2, .07, 10, 28), wool, body, 0, NECK - WAIST + .02, .01, [1, 1, .95]); scarf.rotation.x = Math.PI / 2; const flap = new T.Group(); flap.position.set(.14, NECK - WAIST, .17); body.add(flap); put(ball, wool, flap, .02, -.12, .035, [.06, .15, .03]);
   if (who === 'robot') scarf.position.y -= .03;
   const cur = {}, want = {}; let blink = rnd(1, 4), seed = Math.random() * 9;
   const set = (k, v, dt, rate = 14) => (cur[k] = cur[k] === undefined ? v : lerp(cur[k], v, soft(rate, dt)));

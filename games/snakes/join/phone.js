@@ -117,8 +117,11 @@ const full = () => { if (/Android/.test(navigator.userAgent)) document.documentE
 // ---- Dragging the piece along its path ----
 let dragging = false;
 const place = v => { const p = $('#path'); if (!p) return; k = v; const w = p.clientWidth / (S.die + 1), im = p.querySelector('img'); im.style.transform = `translate(${w * (v + .5) - im.clientWidth / 2}px,${dragging ? -10 : 0}px)`; };
+// The same colours as the squares on the car screen: top, rock, number.
+const TINT = [['#fcd07e', '#b97c43', '#6b3a0a'], ['#fcd07e', '#b97c43', '#6b3a0a'], ['#93cb33', '#7d4e29', '#133d12'], ['#74b72c', '#7d4e29', '#133d12'], ['#45a043', '#5f462c', '#0d330f'], ['#f7934a', '#a33f25', '#5a1c0a'], ['#ea7a3d', '#953723', '#4f1707'], ['#a68fe8', '#5d5085', '#2b1d61'], ['#8bc5f5', '#4675a8', '#1d3a6e'], ['#f3f8ff', '#6399cb', '#1d3a6e']];
+const block = (n, end) => { const e = el('span', { textContent: n || '', className: end ? 'end' : '' }); const t = n === 100 ? ['#ffc531', '#c07a10', '#6b3a0a'] : TINT[Math.max(0, Math.floor((n - 1) / 10))]; ['--cap', '--rock', '--num'].forEach((k, i) => e.style.setProperty(k, t[i])); return e; };
 function path() {
-  const p = el('div', { id: 'path', className: 'free' }), from = S.players[S.you.i].at; p.style.setProperty('--n', S.die + 1); p.append(...[from, ...S.steps].map((n, i) => el('span', { textContent: n || '', className: i === S.die ? 'end' : '' })), pic(S.you.piece)); let x0 = 0, k0 = 0, at = 0;
+  const p = el('div', { id: 'path', className: 'free' }), from = S.players[S.you.i].at; p.style.setProperty('--n', S.die + 1); p.append(...[from, ...S.steps].map((n, i) => block(n, i === S.die)), pic(S.you.piece)); let x0 = 0, k0 = 0, at = 0;
   p.addEventListener('pointerdown', e => { if (pending?.a === 'go') return; e.preventDefault(); p.setPointerCapture(e.pointerId); dragging = true; p.classList.remove('free'); x0 = e.clientX; k0 = k; buzz(15); place(k); });
   p.addEventListener('pointermove', e => { if (!dragging) return; const old = Math.round(k); place(Math.max(0, Math.min(S.die, k0 + (e.clientX - x0) / (p.clientWidth / (S.die + 1))))); if (Math.round(k) !== old) buzz(12); const now = performance.now(); if (now - at > 100) { at = now; link.send('car', { a: 'drag', pid, k: S.n, d: +k.toFixed(2) }); } });
   for (const t of ['pointerup', 'pointercancel']) p.addEventListener(t, () => { if (!dragging) return; dragging = false; p.classList.add('free'); if (k > S.die - .45) { place(S.die); buzz(40); send({ a: 'go', carried: true }); } else { place(0); send({ a: 'back' }); } render(); }); return p;
