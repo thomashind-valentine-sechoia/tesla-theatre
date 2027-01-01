@@ -219,7 +219,7 @@ function turnToSeat() {                          // hide the stand behind a "pas
   const i = g().turn, p = g().players[i]; if (!p.local) return;
   cover.replaceChildren(h('h2', '', `Pass the screen to ${p.name}`), button('Show my tiles', 'b go', () => {
     cover.hidden = true; seat.hidden = false;
-    const old = views.get(p.pid)?.el, el = old ?? h('div'); el.style.cssText = 'position:absolute;inset:0';
+    const old = views.get(p.pid)?.el, el = old ?? h('div'); el.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0';
     seat.firstElementChild.replaceChildren(el);
     if (!old) views.set(p.pid, { el, view: playerView(el, { key: '-' + p.pid, send: a => { const r = request(i, a); if (r.ok) { seat.hidden = true; } refresh(r); tellAll(); } }) });
     const refresh = r => views.get(p.pid).view.update(snapshot(p, i), r);

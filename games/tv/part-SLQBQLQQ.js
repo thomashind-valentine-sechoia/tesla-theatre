@@ -1,0 +1,1 @@
+var a=["localhost","127.0.0.1"].includes(location.hostname),e=a&&new URLSearchParams(location.search).get("plays"),t=a?e:"https://plays.sechoia.com/play",o=c=>{if(t)try{fetch(t,{method:"POST",body:c,keepalive:!0,credentials:"omit"}).catch(()=>{})}catch{}};export{o as a};
