@@ -9,7 +9,7 @@ import { icon } from './icons.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
-const COLORS = ['#f0483e', '#ffb81f', '#37b34a', '#8d5cf0'], $ = s => document.querySelector(s), h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const COLORS = E.SEATS, $ = s => document.querySelector(s), h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const button = (text, cls, fn, off) => { const b = h('button', cls, text); b.type = 'button'; b.disabled = !!off; if (fn) b.onclick = fn; return b; };
 const SAVE = 'race-game', AWAY = 17000, nth = n => n + (['th', 'st', 'nd', 'rd'][n] ?? 'th'), clock = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 let st, G = null, link, linked = false, stage, seq = Date.now(), was = '', paused = false, loading = false;
@@ -18,14 +18,14 @@ const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ ...st, at
 try { const old = JSON.parse(localStorage.getItem(SAVE)); if (old && TRACKS[old.id] && Date.now() - old.at < 6 * 36e5) st = old; } catch {}
 const asked = location.hash.slice(1);             // "Go full screen" carries the code across
 if (!st || (/^\w{8}$/.test(asked) && asked !== st.code)) st = { code: /^\w{8}$/.test(asked) ? asked : random(8), people: [], id: 'coast', laps: 3, rivals: 'easy' };
-const FIRST = ['cybertruck', 'roadster', 'model3', 'models'];   // until people pick for themselves
-for (const p of st.people) if (!E.CARS[p.car]) p.car = FIRST[p.seat];
+const FIRST = ['cybertruck', 'roadster', 'model3', 'models'], PAINT = ['silver', 'red', 'blue', 'white'];   // until people pick for themselves
+for (const p of st.people) { if (!E.CARS[p.car]) p.car = FIRST[p.seat]; if (!Object.hasOwn(E.PAINTS, p.color)) p.color = PAINT[p.seat]; }
 history.replaceState(null, '', location.search + '#' + st.code);
 const on = p => Date.now() - (seen.get(p.pid) || 0) < AWAY, joinUrl = () => new URL('join/' + (dev ? location.search : ''), location.href.split('#')[0]), carOf = pid => G?.cars.find(c => c.pid === pid);
 
 // ---- Talking to phones ----
 const snapshot = p => {
-  const c = carOf(p.pid), base = { t: 's', seq: ++seq, ack: acks.get(p.pid), phase: G && !loading ? G.phase : 'lobby', you: { name: p.name, seat: p.seat, car: p.car }, players: st.people.map(q => ({ name: q.name, seat: q.seat, car: q.car })), track: TRACKS[st.id].name, paused };
+  const c = carOf(p.pid), base = { t: 's', seq: ++seq, ack: acks.get(p.pid), phase: G && !loading ? G.phase : 'lobby', you: { name: p.name, seat: p.seat, car: p.car, color: p.color }, players: st.people.map(q => ({ name: q.name, seat: q.seat, car: q.car })), track: TRACKS[st.id].name, paused };
   if (G && !c) return { ...base, phase: 'wait' };
   if (G && c) base.race = { place: c.place, of: G.cars.length, lap: Math.max(1, c.lap), laps: G.laps, time: c.time, best: c.laps.length ? Math.min(...c.laps) : null, wrong: !!c.wrong, items: c.items, room: E.CARS[c.car].storage, power: +c.power.toFixed(2), pilot: Math.ceil(c.pilot), wait: E.RECHARGE[E.CARS[c.car].auto], hit: c.spin > 0 };
   if (G?.phase === 'over') base.top = E.ranking(G).slice(0, 3).map(i => G.cars[i].name);
@@ -47,7 +47,7 @@ function hear(m) {
       if (blocked.delete(m.pid)) return;          // a removed phone's last hello
       const gone = st.people.length >= 4 && !G && st.people.find(q => !on(q)); if (gone) { st.people.splice(st.people.indexOf(gone), 1); lines.drop(gone.pid); }
       if (st.people.length >= 4) return link.send(m.pid, { t: 'no', why: 'full' });
-      const seat = [0, 1, 2, 3].find(s => !st.people.some(q => q.seat === s)); p = { pid: m.pid, name: who, seat, car: FIRST[seat] }; st.people.push(p); st.people.sort((a, b) => a.seat - b.seat); sfx.joined(); seen.set(m.pid, Date.now()); tellAll();
+      const seat = [0, 1, 2, 3].find(s => !st.people.some(q => q.seat === s)); p = { pid: m.pid, name: who, seat, car: FIRST[seat], color: PAINT[seat] }; st.people.push(p); st.people.sort((a, b) => a.seat - b.seat); sfx.joined(); seen.set(m.pid, Date.now()); tellAll();
     } else if (!G) p.name = who;
     seen.set(m.pid, Date.now()); save(); panel(); return tell(p);
   }
@@ -55,7 +55,7 @@ function hear(m) {
   if (m.a === 'i') return steer(m.pid, m);
   if (m.a === 'rtc') return lines.offer(m.pid, m, r => link.send(m.pid, r));
   if (acks.get(m.pid)?.id === m.id) return tell(p);   // a repeat of something already done
-  if (m.a === 'car' && E.CARS[m.car]) { p.car = m.car; save(); panel(); }
+  if (m.a === 'car' && Object.hasOwn(E.CARS, m.car)) { p.car = m.car; if (typeof m.color === 'string' && Object.hasOwn(E.PAINTS, m.color)) p.color = m.color; save(); panel(); }
   if (m.a === 'go' && (!G || G.phase === 'over')) start();
   if (m.a === 'reset' && G?.phase === 'race') { const c = carOf(m.pid); if (c && c.time === null && G.clock - (c.lifted ?? -9) > 3) { c.lifted = G.clock; E.reset(track(G.id), c); stage.happen({ e: 'reset', i: G.cars.indexOf(c) }, G); } }
   acks.set(m.pid, { id: m.id }); tellAll();
@@ -129,7 +129,7 @@ function panel() {
   if (pressing) { waiting = true; return; } const over = G?.phase === 'over', open = !G || over; side.hidden = !open; side.classList.toggle('over', over); $('#title').hidden = pick.hidden = !!G; if (!open) return; const out = [];
   if (!G) {
     const n = st.people.length, seats = h('div'); seats.id = 'seats';
-    for (let s = 0; s < 4; s++) { const p = st.people.find(q => q.seat === s), d = h('div', 'seat' + (p ? '' : ' free')); d.style.setProperty('--c', COLORS[s]); if (p) { const i = h('img'), b = h('b', '', p.name); i.src = `art/${p.car}-${s}.webp`; i.alt = ''; b.append(h('small', '', on(p) ? E.CARS[p.car].name : 'Offline')); const x = button('✕', '', () => { st.people.splice(st.people.indexOf(p), 1); blocked.add(p.pid); lines.drop(p.pid); link?.send(p.pid, { t: 'no', why: 'removed' }); save(); panel(); tellAll(); }); x.setAttribute('aria-label', `Remove ${p.name}`); d.append(i, b, x); } else d.append(h('span', '', 'Free seat')); seats.append(d); }
+    for (let s = 0; s < 4; s++) { const p = st.people.find(q => q.seat === s), d = h('div', 'seat' + (p ? '' : ' free')); d.style.setProperty('--c', COLORS[s]); if (p) { const i = h('img'), b = h('b', '', p.name); i.src = `art/${p.car}-${E.paintOf(p)}.webp`; i.alt = ''; b.append(h('small', '', on(p) ? E.CARS[p.car].name : 'Offline')); const x = button('✕', '', () => { st.people.splice(st.people.indexOf(p), 1); blocked.add(p.pid); lines.drop(p.pid); link?.send(p.pid, { t: 'no', why: 'removed' }); save(); panel(); tellAll(); }); x.setAttribute('aria-label', `Remove ${p.name}`); d.append(i, b, x); } else d.append(h('span', '', 'Free seat')); seats.append(d); }
     out.push(h('p', '', linked ? 'One to four can play, each with a phone. The driver can’t play while driving.' : 'Connecting to the phone link.'), ...joinBits(), seats, h('div', 'grow'), button(n ? `Start with ${n} ${n > 1 ? 'players' : 'player'}` : 'Waiting for players', 'go', start, !n || loading));
     const fs = h('a', 'b', 'Go full screen'); fs.href = 'https://www.youtube.com/redirect?q=' + encodeURIComponent(location.href); const r = h('div', 'row'); r.append(fs, button('How to play', '', help), button('Arcade', '', leave)); out.push(r);
     const tr = h('div'); tr.id = 'tracks'; for (const [id, t] of Object.entries(TRACKS)) { const b = button('', '', () => choose(id)); b.append(h('b', '', t.name), h('small', '', t.line), shapeOf(id)); b.setAttribute('aria-pressed', id === st.id); tr.append(b); }
@@ -147,7 +147,7 @@ async function start() {
 const lobby = () => { G = null; paused = false; shout(''); stage.cut(); panel(); tellAll(); }, leave = () => { location.href = '../'; };
 const pop = $('#pop'), show = (title, fill) => { paused = !!G; const c = h('div'); c.setAttribute('role', 'dialog'); c.append(h('h2', '', title)); fill(c); c.append(button('Close', '', close)); pop.replaceChildren(c); pop.hidden = false; tellAll(); }, close = () => { pop.hidden = true; paused = false; last = 0; tellAll(); };
 pop.addEventListener('click', e => { if (e.target === pop) close(); });
-const help = () => show('How to play', c => ['Hold your phone sideways, like a steering wheel, and tilt it to steer. Hold the right side to accelerate and the left side to brake.', 'Pick a car to suit the track. The Cybertruck flies through mud, the Roadster is fastest on the road, and the Model X carries the most weapons.', 'Three tunnels go through each hill. The smallest is the shortest, but only small cars fit.', 'Drive through the floating crates to collect weapons, then tap the weapon button to fire.', 'Autopilot drives perfectly for five seconds. Save it for the rope bridge, which is a short cut if you don’t fall off.', 'To drift, hold both pedals in a bend. Let go of the brake when the bar fills for a burst of speed.', 'The gold Cybercabs are driven by the computer. Pick one yourself and you steer it with a joystick.', 'If a phone drops out, its car drives itself until the phone is back.'].forEach(t => c.append(h('p', '', t))));
+const help = () => show('How to play', c => ['Hold your phone sideways, like a steering wheel, and tilt it to steer. Hold the right side to accelerate and the left side to brake.', 'Pick a car and its paint on your phone, and choose one that suits the track. The Cybertruck flies through mud, the Roadster is fastest on the road, and the Model X carries the most weapons.', 'Three tunnels go through each hill. The smallest is the shortest, but only small cars fit.', 'Drive through the floating crates to collect weapons, then tap the weapon button to fire.', 'Autopilot drives perfectly for five seconds. Save it for the rope bridge, which is a short cut if you don’t fall off.', 'To drift, hold both pedals in a bend. Let go of the brake when the bar fills for a burst of speed.', 'The gold Cybercabs are driven by the computer. Pick one yourself and you steer it with a joystick.', 'If a phone drops out, its car drives itself until the phone is back.'].forEach(t => c.append(h('p', '', t))));
 $('#menu').onclick = () => show('Paused', c => c.append(button(sfx.soundOn() ? 'Turn sound off' : 'Turn sound on', '', e => { sfx.setSound(!sfx.soundOn()); e.target.textContent = sfx.soundOn() ? 'Turn sound off' : 'Turn sound on'; }), button('How to play', '', help), button('Reconnect a phone', '', () => show('Scan to get back in', d => d.append(...joinBits()))), button('Start this race again', '', () => { close(); start(); }), button('End this race', '', () => { close(); lobby(); }), button('Back to Arcade', '', leave)));
 
 // ---- Go ----

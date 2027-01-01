@@ -1,11 +1,10 @@
 // Draws the race: one view for each player, sharing one world. It reads the race from engine.js and decides nothing itself.
 import * as T from '../squirt/vendor/three.js';
 import { buildWorld } from './world.js';
-import { loadCars, carMaterials, carParts, FRAME, COLORS } from './cars.js';
+import { loadCars, carMaterials, carParts, FRAME } from './cars.js';
 import { paint, texture, V, box } from './shapes.js';
-import { TOP, ahead } from './engine.js';
+import { TOP, ahead, SEATS } from './engine.js';
 import { height, locate } from './track.js';
-export { COLORS };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), soft = (r, dt) => 1 - Math.exp(-r * dt), turn = a => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, SMOKE = 700, MARKS = 900;
 
@@ -16,7 +15,7 @@ export async function makeStage(canvas) {
   const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; gl.setPixelRatio(ratio); gl.setSize(W, H, false); }; addEventListener('resize', size); size();
 
   // ---- Things that move with the cars: shadows, wheels, flames, smoke and tyre marks ----
-  const wheelMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .45, metalness: .35 }), wheels = new T.InstancedMesh(art.wheel, wheelMat, 32), discs = new T.InstancedMesh(art.disc, wheelMat, 32); wheels.frustumCulled = discs.frustumCulled = false;
+  const wheelMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .45, metalness: .35 }), wheels = Object.fromEntries(Object.entries(art.wheels).map(([k, g]) => { const m = new T.InstancedMesh(g, wheelMat, 32); m.frustumCulled = false; m.count = 0; return [k, m]; })), rims = Object.values(wheels);
   const shade = texture(paint(128, 256, (k, w, h) => { k.filter = 'blur(13px)'; k.fillStyle = '#000'; k.beginPath(); k.roundRect(34, 34, w - 68, h - 68, 22); k.fill(); k.fill(); })), shadowMat = new T.MeshBasicMaterial({ map: shade, transparent: true, opacity: .72, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, color: '#000' }), shadowGeo = new T.PlaneGeometry(3.7, 7.2); shadowGeo.rotateX(-Math.PI / 2);
   const flameMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { uT: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 u; uniform float uT; void main(){ float y=1.-u.y; float f=(1.-y)*(.75+.25*sin(y*22.-uT*60.)); vec3 c=mix(vec3(.15,.5,2.2),vec3(1.4,2.2,2.6),f*f); gl_FragColor=vec4(c*f,f); }' }), flameGeo = new T.ConeGeometry(.24, 2, 14, 1, true); flameGeo.rotateX(-Math.PI / 2); flameGeo.translate(0, 0, -1);
   const pos = new Float32Array(SMOKE * 3), colr = new Float32Array(SMOKE * 4), big = new Float32Array(SMOKE), bits = Array.from({ length: SMOKE }, () => ({ life: 0 })); let nextBit = 0;
@@ -48,32 +47,36 @@ export async function makeStage(canvas) {
   let building = null;
   async function load(id) {                       // a new circuit
     if (world?.T.id === id) return; if (building?.id === id) return building.p;
-    const p = (async () => { const w = await buildWorld(gl, id); if (building?.p !== p) return; if (world) { world.scene.remove(wheels, discs, puffs, marks, kit); cars.forEach(c => { world.scene.remove(c.g, c.shadow); }); world.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { m.map?.dispose(); m.emissiveMap?.dispose(); m.dispose(); } }); world.scene.environment?.dispose?.(); world.sun.shadow.map?.dispose(); }
-      world = w; cars = []; shape = ''; world.scene.add(wheels, discs, puffs, marks, kit); DIRT.set(id === 'mars' ? '#8a4426' : id === 'neon' ? '#4a3b38' : '#5b3f28'); gl.toneMappingExposure = w.L.exposure; DUST.set(w.L.dust); ma.fill(0); maa.needsUpdate = true; bits.forEach(b => { b.life = 0; }); gl.shadowMap.needsUpdate = true; })(); building = { id, p }; await p;
+    const p = (async () => { const w = await buildWorld(gl, id); if (building?.p !== p) return; if (world) { world.scene.remove(...rims, puffs, marks, kit); cars.forEach(c => { world.scene.remove(c.g, c.shadow); if (c.tag) world.scene.remove(c.tag); }); world.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { m.map?.dispose(); m.emissiveMap?.dispose(); m.dispose(); } }); world.scene.environment?.dispose?.(); world.sun.shadow.map?.dispose(); }
+      world = w; cars = []; shape = ''; world.scene.add(...rims, puffs, marks, kit); DIRT.set(id === 'mars' ? '#8a4426' : id === 'neon' ? '#4a3b38' : '#5b3f28'); gl.toneMappingExposure = w.L.exposure; DUST.set(w.L.dust); ma.fill(0); maa.needsUpdate = true; bits.forEach(b => { b.life = 0; }); gl.shadowMap.needsUpdate = true; })(); building = { id, p }; await p;
   }
   function cast(list) {                           // the cars in this race
-    const key = world.T.id + list.map(c => c.car + c.seat).join(); if (key === shape) return; shape = key; cars.forEach(c => { world.scene.remove(c.g, c.shadow); Object.values(c.m).forEach(m => m.dispose()); });
-    cars = list.map(c => { const g = new T.Group(), body = new T.Group(), F = FRAME[c.car], m = carMaterials(c.seat, world.night ? 1.1 : 1, c.car), lod = [0, 1].map(k => { const q = carParts(art, c.car, k, m); q.scale.setScalar(F.size); body.add(q); return q; }), shell = new T.Mesh(shellGeo, shellMat); shell.scale.set(1.75, 1.45, 2.9); shell.position.y = .7; shell.visible = false; g.add(shell);
-      const fl = [-.45, .45].map(x => { const f = new T.Mesh(flameGeo, flameMat); f.position.set(x, .42, -2.1); f.visible = false; body.add(f); return f; }), brake = new T.Mesh(new T.PlaneGeometry(2.5, 1), new T.MeshBasicMaterial({ color: '#ff2a12', map: glow, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); brake.position.set(0, .78, -2.32); brake.rotation.y = Math.PI; body.add(brake); let beam = null; if (world.night) { beam = new T.Mesh(beamGeo, beamMat); beam.position.set(0, .06, 0); g.add(beam); }
-      const shadow = new T.Mesh(shadowGeo, shadowMat); shadow.renderOrder = 2; g.add(body); world.scene.add(g, shadow); g.rotation.order = 'YXZ'; return { g, body, m, lod, F, shell, fl, brake, shadow, spin: 0, roll: 0, dip: 0, steer: 0, squash: 0, last: null, v: 0, gap: 0 }; });
+    const key = world.T.id + list.map(c => c.car + c.color + c.name).join(); if (key === shape) return; shape = key; cars.forEach(c => { world.scene.remove(c.g, c.shadow); Object.values(c.m).forEach(m => m.dispose()); if (c.tag) { world.scene.remove(c.tag); c.tag.material.map.dispose(); c.tag.material.dispose(); } });
+    cars = list.map(c => { const g = new T.Group(), body = new T.Group(), F = FRAME[c.car], m = carMaterials(c.car, c.color, world.night ? 1.1 : 1), lod = [0, 1].map(k => { const q = carParts(art, c.car, k, m); q.scale.setScalar(F.size); body.add(q); return q; }), shell = new T.Mesh(shellGeo, shellMat); shell.scale.set(1.75, 1.45, F.back * 1.2); shell.position.y = .7; shell.visible = false; g.add(shell);
+      const fl = [-.45, .45].map(x => { const f = new T.Mesh(flameGeo, flameMat); f.position.set(x, .42, -F.back * F.size + .22); f.visible = false; body.add(f); return f; }), brake = new T.Mesh(new T.PlaneGeometry(2.5, 1), new T.MeshBasicMaterial({ color: '#ff2a12', map: glow, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); brake.position.set(0, .78, -F.back * F.size - .03); brake.rotation.y = Math.PI; body.add(brake); let beam = null; if (world.night) { beam = new T.Mesh(beamGeo, beamMat); beam.position.set(0, .06, 0); g.add(beam); }
+      const shadow = new T.Mesh(shadowGeo, shadowMat); shadow.renderOrder = 2; g.add(body); const tag = c.bot ? null : nameTag(c); if (tag) world.scene.add(tag); world.scene.add(g, shadow); g.rotation.order = 'YXZ'; return { g, body, tag, m, lod, F, shell, fl, brake, shadow, spin: 0, roll: 0, dip: 0, steer: 0, squash: 0, last: null, v: 0, gap: 0 }; });
   }
   const glow = texture(paint(128, 64, (k, w, h) => { k.scale(1, .5); const g = k.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, '#fff'); g.addColorStop(.3, '#777'); g.addColorStop(1, '#000'); k.fillStyle = g; k.fillRect(0, 0, w, h * 2); }));
   const beamGeo = new T.PlaneGeometry(8, 15); beamGeo.rotateX(-Math.PI / 2); beamGeo.translate(0, 0, 9.4); const beamMat = new T.MeshBasicMaterial({ map: texture(paint(128, 256, (k, w, h) => { k.fillStyle = '#000'; k.fillRect(0, 0, w, h); k.filter = 'blur(9px)'; const g = k.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fff'); g.addColorStop(.85, '#000'); k.fillStyle = g; for (const x of [.4, .6]) { k.beginPath(); k.moveTo(w * x - 5, 6); k.lineTo(w * x + 5, 6); k.lineTo(w * (x + (x - .5) * 1.6) + 26, h); k.lineTo(w * (x + (x - .5) * 1.6) - 26, h); k.fill(); } })), blending: T.AdditiveBlending, transparent: true, depthWrite: false, color: '#cfe4ff', opacity: .5, polygonOffset: true, polygonOffsetFactor: -4 });
 
   // ---- One frame ----
+  function nameTag(c) {                           // floats over a player's car in everyone else's view, so two of the same car can be told apart
+    const font = '700 46px system-ui, sans-serif', k0 = document.createElement('canvas').getContext('2d'); k0.font = font; const w = Math.ceil(k0.measureText(c.name).width) + 52, t = texture(paint(w, 76, (k, w, h) => { k.fillStyle = '#0c1016e6'; k.beginPath(); k.roundRect(3, 3, w - 6, h - 6, 35); k.fill(); k.lineWidth = 6; k.strokeStyle = SEATS[c.seat]; k.stroke(); k.font = font; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillStyle = '#fff'; k.fillText(c.name, w / 2, h / 2 + 3); }));
+    const s = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, fog: false })); s.renderOrder = 9; s.userData.wide = w / 76; return s;
+  }
   const o = new T.Object3D(), Mw = new T.Matrix4(), a = V(), b = V(), up = V(0, 1, 0), n = V(); let clock = 0;
   function pose(G, dt) {
-    const Tr = world.T; cast(G.cars); let nw = 0, nd = 0;
+    const Tr = world.T; cast(G.cars); rims.forEach(m => { m.count = 0; });
     G.cars.forEach((c, i) => {
       const k = cars[i], F = k.F, at = c.at, P = Tr.paths[c.path], sl = P.slope[at.i], bk = P.bank[at.i], rel = turn(c.yaw - Math.atan2(P.tx[at.i], P.tz[at.i])), pitch = -(sl * Math.cos(rel) - bk * Math.sin(rel)), roll = -(bk * Math.cos(rel) + sl * Math.sin(rel)), dv = dt > 0 ? (c.v - k.v) / dt : 0; k.v = c.v; k.tilt = c.air ? mix(k.tilt ?? pitch, clamp(-c.vy * .02, -.2, .2), soft(3, dt)) : mix(k.tilt ?? pitch, pitch, soft(14, dt)); k.lean = mix(k.lean ?? roll, roll, soft(12, dt));
       const slip = c.drift ? c.drift * -.42 : 0; k.slip = mix(k.slip ?? 0, slip, soft(7, dt)); k.roll = mix(k.roll, clamp(-c.steer * Math.abs(c.v) * .0032, -.12, .12), soft(6, dt)); k.dip = mix(k.dip, clamp(-dv * .0016, -.05, .06), soft(7, dt)); k.steer = mix(k.steer, c.steer, soft(14, dt)); k.spin += c.v * dt / (F.r * F.size); k.shell.visible = c.shield > 0; if (c.spin > (k.span ?? 0)) k.span = c.spin; if (c.spin <= 0) k.span = 0; const twirl = k.span ? (1 - (c.spin / k.span) ** 2) * Math.PI * (k.span > .8 ? 4 : 2) : 0; k.squash += (-k.squash * 90 - (k.sv ?? 0) * 11) * dt * 0; k.sv = (k.sv ?? 0) + (-k.squash * 160 - (k.sv ?? 0) * 13) * dt; k.squash += k.sv * dt;
       const jitter = c.offroad ? Math.sin(clock * 47 + i) * (c.mud ? .05 : .03) * clamp(Math.abs(c.v) / 14, 0, 1) : 0; k.g.position.set(c.x, c.y + jitter, c.z); k.g.rotation.set(k.tilt + (c.fall > 0 ? (1.15 - c.fall) * .9 : 0), c.yaw + k.slip + twirl, k.lean + (c.fall > 0 ? (1.15 - c.fall) * .7 : 0)); k.body.rotation.set(k.dip, 0, k.roll); k.body.position.y = k.squash * .12; k.g.updateMatrixWorld(true);
       const boosting = c.boost > 0; k.fl.forEach(f => { f.visible = boosting; f.scale.setScalar(.8 + Math.random() * .4); }); k.brake.material.opacity = mix(k.brake.material.opacity, c.brake && G.phase !== 'grid' ? .95 : world.night ? .35 : 0, soft(18, dt));
-      [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([x, z], j) => { o.position.set(x * F.x, F.r, z * F.z).multiplyScalar(F.size); o.scale.setScalar(F.fat * F.size); o.rotation.set(k.spin, z > 0 ? -k.steer * .42 : 0, 0, 'YXZ'); o.updateMatrix(); (c.car === 'cybercab' ? discs : wheels).setMatrixAt(c.car === 'cybercab' ? nd++ : nw++, Mw.multiplyMatrices(k.g.matrixWorld, o.matrix)); });
-      const drop = Math.max(0, c.y - groundY(c)); k.shadow.position.set(c.x - world.L.sun.x * (.5 + drop), groundY(c) + .035, c.z - world.L.sun.z * (.5 + drop)); k.shadow.rotation.order = 'YXZ'; k.shadow.rotation.set(pitch, c.yaw + k.slip + twirl, roll); k.shadow.scale.setScalar(F.size * (1 + drop * .12)); k.shadow.visible = c.fall <= 0;
+      [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([x, z], j) => { const r = z > 0 ? F.r : F.rb, m = wheels[F.wheel]; o.position.set(x * F.x, r, z * F.z).multiplyScalar(F.size); o.scale.setScalar(r / .43 * F.size); o.rotation.set(k.spin, z > 0 ? -k.steer * .42 : 0, 0, 'YXZ'); o.updateMatrix(); m.setMatrixAt(m.count++, Mw.multiplyMatrices(k.g.matrixWorld, o.matrix)); });
+      const drop = Math.max(0, c.y - groundY(c)); k.shadow.position.set(c.x - world.L.sun.x * (.5 + drop), groundY(c) + .035, c.z - world.L.sun.z * (.5 + drop)); k.shadow.rotation.order = 'YXZ'; k.shadow.rotation.set(pitch, c.yaw + k.slip + twirl, roll); k.shadow.scale.setScalar(F.size * (1 + drop * .12)); k.shadow.scale.z *= F.back / 2.4; k.shadow.visible = c.fall <= 0;
       if (dt > 0) trail(c, k, i, dt);
     });
-    o.scale.setScalar(1); wheels.count = nw; discs.count = nd; wheels.instanceMatrix.needsUpdate = discs.instanceMatrix.needsUpdate = true;
+    o.scale.setScalar(1); rims.forEach(m => { m.instanceMatrix.needsUpdate = true; });
   }
   const groundY = c => height(world.T.paths[c.path], c.at);
   function trail(c, k, i, dt) {
@@ -96,17 +99,17 @@ export async function makeStage(canvas) {
     if (P.under) { const q = locate(P, v.pos.x, v.pos.z, c.at.i, 9), lim = P.edge - .7; if (P.under[q.i] || P.under[c.at.i]) { if (Math.abs(q.d) > lim) { const m = Math.sign(q.d) * lim - q.d; v.pos.x -= P.tz[q.i] * m; v.pos.z += P.tx[q.i] * m; } v.pos.y = Math.min(v.pos.y, height(P, q) + (P.main ? world.T.ceil : P.ceil) * .62); } }      // stay inside the tunnel
     v.cam.position.copy(v.pos); v.cam.up.copy(up); v.cam.lookAt(v.look); v.cam.fov = v.fov; v.cam.aspect = wide; v.cam.updateProjectionMatrix();
   }
-  function render(cam, box) {
+  function render(cam, box, own) {
     gl.setViewport(box[0], H - box[1] - box[3], box[2], box[3]); gl.setScissor(box[0], H - box[1] - box[3], box[2], box[3]); uH.value = box[3] * ratio * .5; world.dome.position.set(cam.position.x, 0, cam.position.z); world.dome.updateMatrixWorld();
     for (const q of world.near) { const s = q.m.boundingSphere ?? (q.m.geometry.boundingSphere || q.m.geometry.computeBoundingSphere(), { center: q.m.position, radius: 5 }), d = Math.hypot(s.center.x - cam.position.x, s.center.z - cam.position.z) - s.radius; q.m.visible = d < q.far * keen; }
-    for (const k of cars) { const d = k.g.position.distanceTo(cam.position); k.lod[0].visible = d < 11; k.lod[1].visible = d >= 11; }
+    for (const k of cars) { const d = k.g.position.distanceTo(cam.position); k.lod[0].visible = d < 11; k.lod[1].visible = d >= 11; if (k.tag) { k.tag.visible = k !== own && d > 8 && d < 130; const s = clamp(d * .052, .5, 3.2); k.tag.scale.set(s * k.tag.userData.wide, s, 1); k.tag.position.copy(k.g.position); k.tag.position.y += 1.6 + s * .55; k.tag.quaternion.copy(cam.quaternion); } }
     gl.clearDepth(); gl.render(world.scene, cam);
   }
   function draw(G, dt, idle) {                    // idle: the slow fly-round behind the menu
     if (!world) return; clock += dt; world.tick(clock); flameMat.uniforms.uT.value = clock; gl.setScissorTest(true);
     const humans = G ? G.cars.map((c, i) => i).filter(i => !G.cars[i].bot) : [];
-    if (G) pose(G, dt); else wheels.count = discs.count = 0; weapons(G, dt); smoke(dt);
-    if (G && !idle) { views = layout(humans.length); humans.slice(0, 4).forEach((i, n) => { chase(cams[n], G.cars[i], cars[i], dt, views[n], G.cars[i].time !== null ? 'finish' : ''); render(cams[n].cam, views[n]); }); if (humans.length === 3) { gl.setViewport(...[views[1][0], 0, W / 2, H / 2]); gl.setScissor((W + 3) / 2, 0, W / 2, (H - 3) / 2); gl.setClearColor('#0c0f14'); gl.clear(); } }
+    if (G) pose(G, dt); else rims.forEach(m => { m.count = 0; }); weapons(G, dt); smoke(dt);
+    if (G && !idle) { views = layout(humans.length); humans.slice(0, 4).forEach((i, n) => { chase(cams[n], G.cars[i], cars[i], dt, views[n], G.cars[i].time !== null ? 'finish' : ''); render(cams[n].cam, views[n], cars[i]); }); if (humans.length === 3) { gl.setViewport(...[views[1][0], 0, W / 2, H / 2]); gl.setScissor((W + 3) / 2, 0, W / 2, (H - 3) / 2); gl.setClearColor('#0c0f14'); gl.clear(); } }
     else { const Tr = world.T, s = clock * 5.5 / Tr.ds, i = Math.floor(s) % Tr.N, f = s % 1, q = (i + 1) % Tr.N, l = (i + 16) % Tr.N, lead = G ? G.cars.reduce((m, c) => c.place < m.place ? c : m) : null, v = cams[0], box = [0, 0, W, H]; if (lead) { chase(v, lead, cars[G.cars.indexOf(lead)], dt, box, 'finish'); v.cut = true; } else { const d = Math.sin(clock * .07) * 5; a.set(mix(Tr.x[i], Tr.x[q], f) - Tr.tz[i] * d, mix(Tr.y[i], Tr.y[q], f) + 5.4, mix(Tr.z[i], Tr.z[q], f) + Tr.tx[i] * d); b.set(Tr.x[l], Tr.y[l] + 2.2, Tr.z[l]); if (v.cut !== true) { v.pos.copy(a); v.look.copy(b); v.cut = true; } v.pos.lerp(a, soft(3, dt)); v.look.lerp(b, soft(1.6, dt)); v.cam.position.copy(v.pos); v.cam.lookAt(v.look); v.cam.fov = 52; v.cam.aspect = W / H; v.cam.updateProjectionMatrix(); } if (idle?.shift) { v.cam.setViewOffset?.(W, H, W * idle.shift, 0, W, H); } render(v.cam, box); v.cam.clearViewOffset?.(); }
     if (dt > .03 && !fixed) { if (++slow > 45 && ratio > .6) { ratio *= .84; keen = Math.max(.35, keen * .8); slow = 0; size(); } } else { slow = Math.max(0, slow - .5); }
   }

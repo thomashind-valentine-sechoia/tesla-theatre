@@ -15,9 +15,12 @@ export const ITEMS = { bolt: 'Shock bolt', slick: 'Ice slick', horn: 'Horn blast
 export const LAPS = [2, 3, 5], RIVALS = { none: 'None', easy: 'Easy', hard: 'Hard' }, GRID = 6, TOP = 44, MPH = 3.6, PILOT = 5, RECHARGE = [0, 48, 40, 32, 24, 15];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), turn = a => Math.atan2(Math.sin(a), Math.cos(a)), MUD = [0, .5, .58, .7, .82, .97];
 
+// Tesla's six paints. The Cybertruck only comes in steel, and the Cybercab in gold. SEATS: each player's own colour for their name, map dot and place.
+export const PAINTS = { red: ['Ultra Red', '#9a101a'], blue: ['Deep Blue', '#0d3177'], white: ['Pearl White', '#f1f2f2'], black: ['Diamond Black', '#0b0c0f'], silver: ['Quicksilver', '#a4a9ad'], grey: ['Stealth Grey', '#4b5056'] };
+export const ONLY = { cybertruck: 'steel', cybercab: 'gold' }, SEATS = ['#f0483e', '#ffb81f', '#37b34a', '#8d5cf0'], paintOf = p => ONLY[p.car] ?? p.color;
 export function newRace({ people, id, laps, rivals, rnd = Math.random }) {
-  const T = track(id), cars = people.map(p => ({ pid: p.pid, name: p.name, car: p.car, seat: p.seat, bot: false }));
-  if (rivals !== 'none') for (let k = 0; cars.length < GRID; k++) cars.push({ pid: 'bot' + k, name: `Robotaxi ${k + 1}`, car: 'cybercab', seat: 4, bot: true });
+  const T = track(id), cars = people.map(p => ({ pid: p.pid, name: p.name, car: p.car, color: paintOf(p), seat: p.seat, bot: false }));
+  if (rivals !== 'none') for (let k = 0; cars.length < GRID; k++) cars.push({ pid: 'bot' + k, name: `Robotaxi ${k + 1}`, car: 'cybercab', color: 'gold', seat: 4, bot: true });
   const order = cars.map((_, i) => i); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   cars.forEach((c, i) => {
     const g = order.indexOf(i), back = 7 + g * 5.5, j = Math.floor((T.len - back) / T.ds) % T.N, d = (g % 2 ? 1 : -1) * T.half * .42;
