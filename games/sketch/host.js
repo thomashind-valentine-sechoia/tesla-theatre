@@ -84,11 +84,11 @@ function carPick(G) {
   const all = Object.keys(doodles), fresh = all.filter(w => !st.used.includes(split(w).word)), from = fresh.length ? fresh : all, key = from[Math.floor(Math.random() * from.length)];
   st.doodle = { key, k: Math.floor(Math.random() * doodles[key].length) }; G.choices = [{ ...split(key), level: 'easy' }]; E.choose(G, CAR, 0);
 }
-const carScript = () => { const d = doodles[st.doodle.key][st.doodle.k]; script = { at: 0, list: scribe(d, { x: 270, y: 130, w: 660, h: 640, secs: 30 }) }; };
+const carScript = () => { const d = doodles[st.doodle.key][st.doodle.k]; script = { at: 0, list: scribe(d, { x: 398, y: 100, w: 800, h: 700, secs: 30 }) }; };
 let show = null;                                  // the pad doodles to itself while people join
 function attract(dt) {
   const keys = Object.keys(doodles); if (!keys.length) return;
-  if (!show) { const one = (x, w, t) => { const v = doodles[keys[Math.floor(Math.random() * keys.length)]]; return scribe(v[Math.floor(Math.random() * v.length)], { x, y: 170, w, h: 560, ink: [1, 4, 5, 8, 10, 11, 12, 9][Math.floor(Math.random() * 8)], size: 1 + (Math.random() < .5), secs: 4.5 }).map(([a, e]) => [a + t, e]); }; show = { t: -1.2, at: 0, list: [...one(90, 470, 0), ...one(640, 470, 5.3)] }; }
+  if (!show) { const one = (x, w, t) => { const v = doodles[keys[Math.floor(Math.random() * keys.length)]]; return scribe(v[Math.floor(Math.random() * v.length)], { x, y: 140, w, h: 620, ink: [1, 4, 5, 8, 10, 11, 12, 9][Math.floor(Math.random() * 8)], size: 1 + (Math.random() < .5), secs: 4.5 }).map(([a, e]) => [a + t, e]); }; show = { t: -1.2, at: 0, list: [...one(120, 600, 0), ...one(870, 600, 5.3)] }; }
   show.t += dt; while (show.at < show.list.length && show.list[show.at][0] <= show.t) stage.feed([show.list[show.at++][1]]);
   if (show.t > 13) { show = null; if (stage.turn()) sfx.page(); }
 }
@@ -164,11 +164,11 @@ let hung = '';
 function wall() {                                 // every sketch from the game, dealt out over the desk
   const G = g(), e = $('#wall'); e.hidden = G?.phase !== 'over' || !st.gallery.length; if (e.hidden) { hung = ''; return; }
   const n = st.gallery.length, w = e.clientWidth || innerWidth * .6, tall = e.clientHeight || innerHeight, key = [n, w, tall].join(); if (key === hung) return; const first = !hung; hung = key;
-  let best = { s: 0 }; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min((w - 40) / c, (tall - 40) / r / .92); if (s > best.s) best = { s, c, r }; }
+  let best = { s: 0 }; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min((w - 40) / c, (tall - 40) / r / .73); if (s > best.s) best = { s, c, r }; }
   const s = Math.min(best.s, w * .62), gap = s * .07; e.style.setProperty('--g', gap + 'px'); e.style.gridTemplateColumns = `repeat(${best.c}, ${s - gap}px)`;
   e.replaceChildren(...st.gallery.map((p, i) => {
     const b = h('button'), im = h('img'); im.src = p.img; im.alt = `Sketch of ${p.word}`; const t = h('span', '', p.word); t.append(h('small', '', p.by)); b.append(im, t);
-    b.style.cssText = `--r:${((i * 47) % 7 - 3) * .8}deg;--f:${s * .1}px;height:${(s - gap) * .9}px;animation-delay:${first ? i * .09 : 0}s`; if (!first) b.style.animation = 'none';
+    b.style.cssText = `--r:${((i * 47) % 7 - 3) * .8}deg;--f:${s * .085}px;height:${(s - gap) * .71}px;animation-delay:${first ? i * .09 : 0}s`; if (!first) b.style.animation = 'none';
     b.onclick = () => { const big = b.classList.contains('big'); e.querySelectorAll('.big').forEach(x => x.classList.remove('big')); if (big) return; b.style.setProperty('--dx', w / 2 - b.offsetLeft - b.offsetWidth / 2 + 'px'); b.style.setProperty('--dy', tall / 2 - b.offsetTop - b.offsetHeight / 2 + 'px'); b.style.setProperty('--z', Math.min(w * .94 / b.offsetWidth, tall * .94 / b.offsetHeight)); b.style.animation = 'none'; b.classList.add('big'); }; return b;
   }));
 }
@@ -179,7 +179,7 @@ function layout(now) {
   const w = innerWidth, t = innerHeight, tall = t > w * 1.05, side = mid(320, w * .33, 560), col = mid(230, w * .23, 430), head = mid(84, t * .135, 150), G = g(), play = G && G.phase !== 'over';
   Object.assign($('#panel').style, tall ? { width: '100%', top: 'auto', height: '56%' } : { width: side + 'px', top: 0, height: '' });
   Object.assign($('#wall').style, tall ? { width: w + 'px', height: t * .44 + 'px' } : { width: w - side + 'px', height: t + 'px' });
-  stage?.place(() => !play ? tall ? { x: 16, y: 16, w: w - 32, h: t * .44 - 90 } : { x: 24, y: 24, w: w - side - 48, h: t - 24 - 100 } : tall ? { x: 12, y: head + 22, w: w - 24, h: w * .82 } : { x: 14, y: head + 24, w: w - col - 40, h: t - head - 38 }, now);
+  stage?.place(() => !play ? tall ? { x: 16, y: 16, w: w - 32, h: t * .44 - 90 } : { x: 24, y: 24, w: w - side - 48, h: t - 24 - 100, see: w - side } : tall ? { x: 12, y: head + 22, w: w - 24, h: w * .82 } : { x: 14, y: head + 24, w: w - col - 40, h: t - head - 38 }, now);
   const p = stage?.paper() ?? { x: 0, y: 0, w, h: t }, px = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v + 'px']));
   Object.assign($('#say').style, px({ left: p.x, top: p.y, width: p.w, height: p.h })); Object.assign($('#top').style, px({ left: p.x, width: p.w, height: head }));
   Object.assign($('#people').style, tall ? px({ left: 12, right: 12, top: p.y + p.h + 24, bottom: 12, width: w - 24 }) : { left: p.x + p.w + 22 + 'px', top: 'clamp(8px,1.4vh,18px)', bottom: '14px', right: '', width: Math.min(col, w - p.x - p.w - 36) + 'px' });

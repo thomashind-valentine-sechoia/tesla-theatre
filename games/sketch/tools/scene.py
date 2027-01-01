@@ -71,12 +71,12 @@ if what=='desk':
     m=mat('#2a50c4',.62,0,(9,.12)); n=m.node_tree; t=n.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(out+'/mat.png'); n.links.new(t.outputs[0],n.nodes['Principled BSDF'].inputs['Base Color'])
     bpy.ops.mesh.primitive_plane_add(size=1,location=(0,0,0)); o=bpy.context.object; o.scale=(40,28,1); o.data.materials.append(m)
     # the pad
-    X,Y,PWu,PHu,zt=-1.0,-.35,14.,10.5,.62; top=Y+PHu/2; card=mat('#b98d5e',.85,0,(14,.3)); paper=mat('#f6f4ee',.8,0,(26,.05))
+    X,Y,PWu,PHu,zt=-1.6,-.35,16.6,16.6*900/1596,.62; top=Y+PHu/2; card=mat('#b98d5e',.85,0,(14,.3)); paper=mat('#f6f4ee',.8,0,(26,.05))
     box((X,Y+.42,.07),(PWu+.34,PHu+1.25,.14),card,.03)
     random.seed(4)
     for i in range(9): box((X+random.uniform(-.035,.035),Y+.42+random.uniform(-.03,.02),.17+i*.05),(PWu+.04,PHu+.9,.044),paper,.008,(0,0,random.uniform(-.0016,.0016)))
     box((X,Y+.42,zt-.02),(PWu,PHu+.86,.04),paper,.008)
-    hole=mat('#3a3f52',.9); wire=mat('#d9dce2',.2,metal=1); cnt=30
+    hole=mat('#3a3f52',.9); wire=mat('#d9dce2',.2,metal=1); cnt=36
     for i in range(cnt):
         x=X-PWu/2+.42+i*(PWu-.84)/(cnt-1); bpy.ops.mesh.primitive_cylinder_add(radius=.105,depth=.01,location=(x,top+.42,zt+.004)); bpy.context.object.data.materials.append(hole)
         for q in (-.05,.05):

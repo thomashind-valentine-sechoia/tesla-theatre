@@ -1,6 +1,6 @@
 // The drawing itself. The phone and the car run this same file on the same list of events, so they always end up with the same picture.
 // Events: ['d', colour, size, x, y] pen down · ['m', x, y, x, y, …] pen moves · ['u'] pen up · ['f', colour, x, y] fill · ['z'] undo · ['c'] clear
-export const W = 1200, H = 900, SIZES = [9, 18, 38, 84];
+export const W = 1596, H = 900, SIZES = [9, 18, 38, 84];
 export const INKS = ['#ffffff', '#1d1f26', '#878d97', '#8a5530', '#e5352b', '#ff8a1f', '#ffd21f', '#7ccf3a', '#1f8a46', '#4fb9f0', '#2456d6', '#8440c8', '#ff7fb5'];   // 0 is the rubber
 const Q = 3, CW = W / Q, CH = H / Q, num = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
 
@@ -9,7 +9,7 @@ export function clean(ev) {                       // messages come from outside,
   if (k === 'u' || k === 'z' || k === 'c') return true;
   if (k === 'd') return Number.isInteger(a) && !!INKS[a] && !!SIZES[b] && num(c, -200, W + 200) && num(d, -200, H + 200);
   if (k === 'f') return a > 0 && !!INKS[a] && num(b, 0, W - 1) && num(c, 0, H - 1);
-  return k === 'm' && ev.length % 2 === 1 && ev.length < 600 && ev.slice(1).every(v => num(v, -200, 1400));
+  return k === 'm' && ev.length % 2 === 1 && ev.length < 600 && ev.slice(1).every(v => num(v, -200, W + 200));
 }
 
 export class Sheet {

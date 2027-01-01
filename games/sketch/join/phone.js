@@ -71,7 +71,7 @@ function render() {
   if (kind === 'draw') return drawView();
   if (kind === 'guess') return guessView();
   if (kind === 'pick') return m.mine ? pickView() : msg(m.car ? 'The car is thinking' : `${m.by} is choosing`, 'Watch the car screen, and get ready to guess.');
-  if (kind === 'ready') return m.mine ? msg('Get ready to sketch', `Your word is ${m.word}. No letters or numbers!`) : msg('Get ready to guess', 'First to get it wins the most points.');
+  if (kind === 'ready') return m.mine ? msg('Get ready to sketch', `Turn your phone sideways and sketch “${m.word}”. No letters or numbers!`) : msg('Get ready to guess', 'First to get it wins the most points.');
   if (kind === 'got') return msg(`You got it! +${m.got}`, `It’s ${m.word}. Keep it to yourself.`);
   if (kind === 'show') return msg(m.mine ? m.solved ? `+${m.earned} for your sketch` : 'Nobody got it' : m.got ? `+${m.got}` : 'So near', m.mine ? m.solved ? `${m.solved} of ${m.of} guessed it.` : 'You get to try again with a new word next time.' : `It was ${m.word}.`);
   if (kind === 'over') { const place = m.rank.findIndex(r => r.score === m.you.score); return msg(m.rank.length < 2 ? `${m.you.score} points!` : m.rank.filter(r => r.score === m.you.score).length > 1 && !place ? 'It’s a draw!' : place ? `You came ${['', 'second', 'third', 'fourth', 'fifth', 'sixth'][place]}` : 'You win!', 'See all the sketches on the car screen.', ...(m.rank.length > 1 ? [el('div', { className: 'rank' }, ...m.rank.map(r => el('div', { className: r.me ? 'me' : '' }, el('span', { textContent: r.name }), String(r.score))))] : [])); }
@@ -92,7 +92,7 @@ function guessView() {
 let sheet = null, sender = null, inkTurn = '', drawing = null, ink = 1, size = 1, filling = false;
 const canvas = el('canvas'), pad = el('div', { id: 'sheet', role: 'application', ariaLabel: 'Sketch here' }, canvas);
 function openInk(m) {
-  inkTurn = m.turn; sheet = new Sheet(Math.min(1.4, Math.max(.7, Math.max(innerWidth, 400) * Math.min(3, devicePixelRatio) / W)), canvas); let chunks = []; ink = 1; size = 1; filling = false;
+  inkTurn = m.turn; sheet = new Sheet(Math.min(1.4, Math.max(.7, Math.max(innerWidth, innerHeight) * Math.min(3, devicePixelRatio) / W)), canvas); let chunks = []; ink = 1; size = 1; filling = false;
   try { const s = JSON.parse(read('sketch-ink')); if (s?.turn === m.turn) chunks = s.chunks; } catch {}         // the page was reloaded part way through
   chunks.flat().forEach(e => sheet.apply(e)); if (chunks.length) sheet.apply(['u']);
   const turn = m.turn; sender = new Sender(b => link.send('car', { a: 'ink', pid, turn, ...b }), chunks); sender.got = Math.min(m.ink, chunks.length); if (chunks.length) add(['u']);
@@ -100,13 +100,18 @@ function openInk(m) {
 const keep = () => write('sketch-ink', JSON.stringify({ turn: inkTurn, chunks: [...sender.chunks, ...(sender.wait.length ? [sender.wait] : [])] }));
 const add = ev => { sheet.apply(ev); sender.add(ev); };
 const can = () => S?.mine && S.phase === 'draw' && !S.paused;
-const at = e => { const r = pad.getBoundingClientRect(); return [Math.round(Math.max(-150, Math.min(W + 150, (e.clientX - r.left) / r.width * W))), Math.round(Math.max(-150, Math.min(H + 150, (e.clientY - r.top) / r.height * H)))]; };
+const turned = () => innerHeight > innerWidth;      // the phone is upright, so the pad is drawn on its side for them
+const fit = () => $('#draw')?.classList.toggle('sideways', turned()); addEventListener('resize', fit);
+const at = e => {
+  const r = pad.getBoundingClientRect(), side = $('#draw').classList.contains('sideways'), x = side ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width, y = side ? (r.right - e.clientX) / r.width : (e.clientY - r.top) / r.height;
+  return [Math.round(Math.max(-150, Math.min(W + 150, x * W))), Math.round(Math.max(-150, Math.min(H + 150, y * H)))];
+};
 let spot = [0, 0];
-function lift() { if (drawing === null) return; drawing = null; if (sender) { add(['u']); keep(); } }
+function lift() { if (drawing === null) return; drawing = null; $('#draw')?.classList.remove('busy'); if (sender) { add(['u']); keep(); } }
 pad.addEventListener('pointerdown', e => {
-  e.preventDefault(); if (drawing !== null || !can()) return; const p = at(e);
+  e.preventDefault(); if (drawing !== null || !can()) return; const p = at(e); menu(false);
   if (filling) { if (p[0] >= 0 && p[1] >= 0 && p[0] < W && p[1] < H) { add(['f', ink || 1, ...p]); keep(); tip(); } return; }
-  try { pad.setPointerCapture(e.pointerId); } catch {} drawing = e.pointerId; spot = p; add(['d', ink, size, ...p]); tip();
+  try { pad.setPointerCapture(e.pointerId); } catch {} drawing = e.pointerId; spot = p; $('#draw').classList.add('busy'); add(['d', ink, size, ...p]); tip();
 });
 pad.addEventListener('pointermove', e => {
   if (e.pointerId !== drawing) return; if (!can()) return lift();
@@ -114,16 +119,23 @@ pad.addEventListener('pointermove', e => {
 });
 for (const t of ['pointerup', 'pointercancel']) pad.addEventListener(t, e => { if (e.pointerId === drawing) lift(); });
 for (const t of ['touchstart', 'touchmove', 'contextmenu', 'gesturestart']) pad.addEventListener(t, e => e.preventDefault(), { passive: false });
-const tip = () => { const t = $('#tip'); if (t) t.textContent = sheet.empty ? 'Turn your phone sideways for a bigger pad.' : S.solved ? `${S.solved} of ${S.of} have got it` : ''; };
+const tip = () => { const t = $('#job small'); if (t) t.textContent = S.solved ? `${S.solved} of ${S.of} got it` : ''; };
+let menu = () => {};                              // opens or closes the colours and pens
+const ICONS = { undo: '<path d="M10 7L4 13l6 6"/><path d="M4 13h14a8 8 0 0 1 0 16h-4"/>' };
+const icon = (name, label, fn) => { const b = btn('', '', fn); b.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[name]}</svg>`; b.setAttribute('aria-label', label); return b; };
 function drawView() {
-  const inks = el('div', { id: 'inks' }), tools = el('div', { id: 'tools' });
-  const mark = () => { [...inks.children].forEach((b, i) => b.setAttribute('aria-pressed', ink === i + 1)); tools.querySelectorAll('.size').forEach((b, i) => b.setAttribute('aria-pressed', !filling && size === i)); tools.querySelector('.rub').setAttribute('aria-pressed', ink === 0); tools.querySelector('.fill').setAttribute('aria-pressed', filling); };
+  const box = el('div', { id: 'menu', hidden: true }), now = el('i', { id: 'now' }), open = btn('', '', () => menu(box.hidden)), inks = [], sizes = []; open.append(now); open.setAttribute('aria-label', 'Colours and pens');
+  const quick = el('div', { id: 'quick' }, icon('undo', 'Undo', () => { if (sheet.ops.length) act(['z']); }), open);
+  const mark = () => { inks.forEach((b, i) => b.setAttribute('aria-pressed', ink === i + 1)); sizes.forEach((b, i) => b.setAttribute('aria-pressed', !filling && size === i)); rub.setAttribute('aria-pressed', ink === 0); fill.setAttribute('aria-pressed', filling); now.style.setProperty('--c', INKS[ink]); now.style.borderRadius = filling ? '8px' : ''; };
   const names = ['Black', 'Grey', 'Brown', 'Red', 'Orange', 'Yellow', 'Light green', 'Green', 'Light blue', 'Blue', 'Purple', 'Pink'];
-  INKS.slice(1).forEach((c, i) => { const b = btn('', '', () => { ink = i + 1; mark(); }); b.style.setProperty('--c', c); b.setAttribute('aria-label', names[i]); inks.append(b); });
-  SIZES.forEach((s, i) => { const b = btn('', 'size', () => { size = i; filling = false; mark(); }); b.style.setProperty('--d', [6, 11, 19, 31][i] + 'px'); b.setAttribute('aria-label', ['Thin', 'Medium', 'Thick', 'Very thick'][i] + ' pen'); tools.append(b); });
-  let before = 1; const act = ev => { if (!can()) return; lift(); add(ev); keep(); tip(); };
-  tools.append(btn('Rubber', 'rub', () => { if (ink) { before = ink; ink = 0; filling = false; } else ink = before; mark(); }), btn('Fill', 'fill', () => { filling = !filling; if (filling && !ink) ink = before; mark(); }), btn('Undo', '', () => { if (sheet.ops.length) act(['z']); }), btn('Clear', '', () => { if (!sheet.empty) act(['c']); }));
-  game.replaceChildren(el('div', { id: 'draw' }, el('div', { id: 'job' }, el('b', { textContent: S.word }), el('span')), pad, inks, tools, el('p', { id: 'tip' }))); mark(); tip();
+  INKS.slice(1).forEach((c, i) => { const b = btn('', 'ink', () => { ink = i + 1; mark(); }); b.style.setProperty('--c', c); b.setAttribute('aria-label', names[i]); inks.push(b); });
+  SIZES.forEach((s, i) => { const b = btn('', 'size', () => { size = i; filling = false; mark(); }); b.style.setProperty('--d', [6, 11, 19, 31][i] + 'px'); b.setAttribute('aria-label', ['Thin', 'Medium', 'Thick', 'Very thick'][i] + ' pen'); sizes.push(b); });
+  let before = 1; const act = ev => { if (!can()) return; lift(); add(ev); keep(); };
+  const rub = btn('Rubber', '', () => { if (ink) { before = ink; ink = 0; filling = false; } else ink = before; mark(); }), fill = btn('Fill', '', () => { filling = !filling; if (filling && !ink) ink = before; mark(); });
+  const clear = btn('Clear', '', () => { if (!sheet.empty) act(['c']); menu(false); });
+  box.append(el('div', {}, ...inks.slice(0, 4)), el('div', {}, ...inks.slice(4, 8)), el('div', {}, ...inks.slice(8)), el('div', {}, ...sizes), el('div', {}, rub, fill, clear, btn('Done', '', () => menu(false))));
+  menu = show => { box.hidden = !show; quick.hidden = show; };
+  game.replaceChildren(el('div', { id: 'draw' }, el('div', { id: 'area' }, pad, el('div', { id: 'job' }, el('b', { textContent: S.word }), el('span'), el('small')), quick, box))); mark(); tip(); fit();
 }
 function tick(now) {
   requestAnimationFrame(tick); if (sender && S?.mine && S.phase === 'draw') sender.tick(now);

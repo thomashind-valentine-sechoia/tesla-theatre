@@ -1,7 +1,7 @@
 // The desk on the car screen. The desk, pens and rubber are 3D renders made ahead of time (tools/scene.py);
 // the ink, the pen's movement and the turning page are drawn live on top.
 import { Sheet, W, H, INKS } from './ink.js';
-const D = { w: 2880, h: 1800, x: 631.65, y: 404.88, pw: 1414.62, ph: 1060.96, hinge: 362.4 }, EYE = 6000, TOOL = 640;   // everything below is measured on the desk picture
+const D = { w: 2880, h: 1800, x: 439.66, y: 462.43, pw: 1677.33, ph: 945.86, hinge: 419.99 }, EYE = 6000, TOOL = 640;   // everything below is measured on the desk picture
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('missing ' + src)); i.src = src; });
 const ease = t => t * t * (3 - 2 * t), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
@@ -11,12 +11,12 @@ void main(){ uv=p; vec2 q=box.xy+p*box.zw; vec2 d=q-turn.xy; q=turn.xy+vec2(d.x*
 const INK = `
 float grain(vec2 q){ return texture(noise,q/256.).r*.6+texture(noise,q/97.).r*.4; }
 vec3 inked(vec3 paper,vec2 at,sampler2D ink){                 // felt tip soaking into paper, a little uneven where the paper is rough
-  vec4 k=texture(ink,at); if(k.a<.004) return paper; vec3 c=k.rgb/k.a; float g=grain(at*vec2(1200,900));
+  vec4 k=texture(ink,at); if(k.a<.004) return paper; vec3 c=k.rgb/k.a; float g=grain(at*vec2(1596,900));
   float a=k.a*(.93+.07*smoothstep(.3,.6,g)); return paper*mix(vec3(1),mix(c,vec3(1),.05*(1.-g)),a); }`;
 const DESK = HEAD + `in vec2 uv; out vec4 o; uniform sampler2D desk,ink,wet,noise; uniform vec4 paper; uniform vec3 fall;` + INK + `
 void main(){ vec3 c=texture(desk,uv).rgb; vec2 at=(uv*vec2(${D.w}.,${D.h}.)-paper.xy)/paper.zw;
   if(at.x>=0.&&at.y>=0.&&at.x<=1.&&at.y<=1.){ c=inked(c,at,ink);
-    vec2 e=vec2(1.6/1200.,1.6/900.); float w=texture(wet,at).a, a=texture(ink,at).a;
+    vec2 e=vec2(1.6/1596.,1.6/900.); float w=texture(wet,at).a, a=texture(ink,at).a;
     float n=texture(ink,at+e).a-texture(ink,at-e).a; c*=1.-.1*w*a; c+=w*(max(n,0.)*.38+a*.05*grain(at*vec2(500,2600))); }  // fresh ink stands up and shines
   if(fall.z>0.&&at.x>-.01&&at.x<1.03&&at.y>fall.x){ float s=smoothstep(fall.x,fall.x+.05,at.y)*(1.-smoothstep(fall.y-.2,fall.y+.14,at.y)); c*=1.-.42*fall.z*s*smoothstep(-.01,.05,at.x); }
   o=vec4(c,1); }`;
@@ -35,9 +35,9 @@ void main(){ float v=(rest.y), f=clamp(v,0.,1.)*48.; int i=int(min(f,47.)); floa
   o=vec4(c,1)*show; }`;
 
 export async function makeStage(canvas) {
-  const [desk, tools, mask] = await Promise.all(['desk', 'tools', 'tools-mask'].map(n => load(new URL(`art/${n}.webp`, import.meta.url).href)));
-  const sheet = new Sheet(1.2), queue = [], pen = { x: W * .7, y: H * 1.3, tx: W * .7, ty: H * 1.3, ink: 1, down: false, lift: 1, show: 0, still: 9, lean: 0, speed: 0 };
-  const wet = document.createElement('canvas'); wet.width = 400; wet.height = 300; const wx = wet.getContext('2d'); wx.lineCap = 'round'; let damp = 0, wetNew = true;
+  const [desk, tools, mask] = await Promise.all(['desk-wide', 'tools', 'tools-mask'].map(n => load(new URL(`art/${n}.webp`, import.meta.url).href)));
+  const sheet = new Sheet(1.05), queue = [], pen = { x: W * .7, y: H * 1.3, tx: W * .7, ty: H * 1.3, ink: 1, down: false, lift: 1, show: 0, still: 9, lean: 0, speed: 0 };
+  const wet = document.createElement('canvas'); wet.width = W / 3; wet.height = H / 3; const wx = wet.getContext('2d'); wx.lineCap = 'round'; let damp = 0, wetNew = true;
   let cw = 1, ch = 1, dpr = 1, area = null, view = null, goal = null, flip = null;
   const brush = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' }) ? gpu() : flat();
 
@@ -46,7 +46,7 @@ export async function makeStage(canvas) {
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr); if (!area) return;
     const a = area(cw, ch), top = D.hinge - 26, bx = D.x - 8, bw = D.pw + 16, bh = D.y + D.ph + 14 - top, s = Math.min(a.w / bw, a.h / bh);
     let ox = a.x + (a.w - bw * s) / 2 - bx * s, oy = a.y + (a.h - bh * s) / 2 - top * s;
-    if (D.w * s >= cw) ox = clamp(ox, cw - D.w * s, 0); if (D.h * s >= ch) oy = clamp(oy, ch - D.h * s, 0);
+    if (D.w * s >= cw) ox = clamp(ox, (a.see ?? cw) - D.w * s, 0); if (D.h * s >= ch) oy = clamp(oy, ch - D.h * s, 0);
     goal = { x: ox, y: oy, s }; view ??= { ...goal };
   }
   addEventListener('resize', () => { fit(); view = goal && { ...goal }; });
@@ -58,7 +58,7 @@ export async function makeStage(canvas) {
     pen.lean += (clamp(vx * .006, -.12, .12) - pen.lean) * (1 - Math.exp(-dt * 8));
     pen.lift += ((pen.down ? 0 : 1) - pen.lift) * (1 - Math.exp(-dt * 14)); const near = pen.still < (pen.down ? 6 : 1.6); if (!near && !pen.down) { pen.tx += dt * 420; pen.ty += dt * 520; }
     pen.show += ((near ? 1 : 0) - pen.show) * (1 - Math.exp(-dt * 9));
-    if (damp > 0) { damp -= dt; wetNew = true; wx.globalCompositeOperation = 'destination-out'; wx.fillStyle = `rgba(0,0,0,${Math.min(1, dt * 1.6)})`; wx.fillRect(0, 0, 400, 300); if (damp <= 0) wx.clearRect(0, 0, 400, 300); }
+    if (damp > 0) { damp -= dt; wetNew = true; wx.globalCompositeOperation = 'destination-out'; wx.fillStyle = `rgba(0,0,0,${Math.min(1, dt * 1.6)})`; wx.fillRect(0, 0, W / 3, H / 3); if (damp <= 0) wx.clearRect(0, 0, W / 3, H / 3); }
   }
   function one(ev, live) {
     const k = ev[0], from = sheet.cur?.p.slice(-2); sheet.apply(ev); if (!live) return; const c = sheet.cur;
@@ -132,7 +132,7 @@ export async function makeStage(canvas) {
     feed(events) { for (const e of events) { if (e[0] === 'm') for (let i = 1; i < e.length; i += 2) queue.push(['m', e[i], e[i + 1]]); else queue.push(e); } },
     flush() { while (queue.length) one(queue.shift(), true); },
     restore(events) { sheet.reset(); queue.length = 0; for (const e of events) sheet.apply(e); },
-    turn() { this.flush(); pen.down = false; pen.still = 9; if (sheet.empty) { sheet.reset(); return false; } brush.keep(); sheet.reset(); wx.clearRect(0, 0, 400, 300); damp = 0; wetNew = true; flip = { t: 0 }; return true; },
+    turn() { this.flush(); pen.down = false; pen.still = 9; if (sheet.empty) { sheet.reset(); return false; } brush.keep(); sheet.reset(); wx.clearRect(0, 0, W / 3, H / 3); damp = 0; wetNew = true; flip = { t: 0 }; return true; },
     draw(dt) {
       if (!goal) return; const k = 1 - Math.exp(-dt * 6); for (const n of ['x', 'y', 's']) view[n] += (goal[n] - view[n]) * k;
       if (flip) { flip.t += dt / .95; if (flip.t >= 1) flip = null; } advance(dt); brush.paint();
