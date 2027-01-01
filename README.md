@@ -28,6 +28,8 @@ npm install --prefix /tmp/tv esbuild@0.28.2
 NODE_PATH=/tmp/tv/node_modules node games/tools/tv.mjs
 ```
 
+- **Graphics are lighter on TVs.** All LG TVs get the `games/tv/` copies. They draw a steady 30 pictures a second at about 1280 × 720, with simpler shadows and shine, and go less sharp if the TV still can't keep up. `games/tools/tv.mjs` and `games/run.js` hold the settings.
+- **To check the speed,** add `?fps` to a game's address, such as `/games/dodge/?fps`.
 - **A new game's page** ends with `<script src="../run.js" data-main="host.js"></script>`, not a `type="module"` script, and the script above then finds it.
 - **Theatre and the two menu pages** have no copies, so keep `?.`, `??` and other newer JavaScript out of them.
 - **Phone pages** (`join/`) are not covered, as phones keep their browsers up to date.

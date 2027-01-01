@@ -4,6 +4,7 @@
 (function () {
   var me = document.currentScript, main = me.getAttribute('data-main'), old = false;
   try { new Function('class A{static{}}'); } catch (e) { old = true; }
+  var lg = /web0s|webos/i.test(navigator.userAgent); if (lg) old = true;      // newer LG TVs could read the normal files, but need the lighter graphics
 
   // ---- Small things missing from browsers of 2019 to 2021 ----
   var add = function (on, name, value) { if (on && !on[name]) Object.defineProperty(on, name, { value: value, writable: true, configurable: true }); };
@@ -24,11 +25,30 @@
   add(CanvasRenderingContext2D.prototype, 'roundRect', roundRect); add(window.Path2D && Path2D.prototype, 'roundRect', roundRect);
 
   // ---- On an LG TV, "Go full screen" fills the screen itself. YouTube's route only helps in the car. ----
-  if (/web0s|webos/i.test(navigator.userAgent)) document.addEventListener('click', function (e) {
+  if (lg) document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="https://www.youtube.com/redirect?q=' + encodeURIComponent(location.origin) + '"]'), root = document.documentElement;
     if (!a || !root.requestFullscreen) return;
     e.preventDefault(); if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(function () {});
   });
+
+  // How sharply the TV copies draw 3D: about 1280 by 720 dots, which the TV stretches to fill the screen.
+  window.tvRatio = Math.min(window.devicePixelRatio || 1, Math.sqrt(1280 * 720 / (innerWidth * innerHeight)));
+
+  // A steady 30 pictures a second looks smoother than an uneven 20 to 60, and leaves the TV twice as long to draw each one.
+  if (old && main) (function () {
+    var next = window.requestAnimationFrame.bind(window), drop = window.cancelAnimationFrame.bind(window), queue = new Map(), id = 1e9, last = 0, going = false;
+    var tick = function (t) {
+      if (t - last < 28) return next(tick);
+      last = t; going = false; var now = queue; queue = new Map(); now.forEach(function (f) { try { f(t); } catch (e) { setTimeout(function () { throw e; }); } });
+    };
+    window.requestAnimationFrame = function (f) { queue.set(++id, f); if (!going) { going = true; next(tick); } return id; };
+    window.cancelAnimationFrame = function (n) { if (!queue.delete(n)) drop(n); };
+  })();
+  // Add ?fps to a game's address to see how many pictures a second it manages, and how many dots it draws.
+  if (main && /[?&]fps\b/.test(location.search)) (function () {
+    var box = document.createElement('div'), n = 0, from = 0; box.style.cssText = 'position:fixed;left:0;bottom:0;z-index:9999;background:#000;color:#fff;font:24px/1.4 sans-serif;padding:4px 12px'; document.body.append(box);
+    requestAnimationFrame(function count(t) { requestAnimationFrame(count); n++; if (!from) from = t; if (t - from > 1000) { var c = document.querySelector('canvas'); box.textContent = Math.round(n * 1000 / (t - from)) + ' a second, ' + (c ? c.width + ' × ' + c.height : ''); n = 0; from = t; } });
+  })();
 
   var start = function () {
     if (!main) return;
