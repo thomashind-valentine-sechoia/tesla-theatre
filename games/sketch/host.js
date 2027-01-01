@@ -28,7 +28,7 @@ const joinUrl = () => new URL('join/' + (dev ? location.search : ''), location.h
 
 // ---- Talking to phones ----
 function snapshot(p) {
-  const G = g(), base = { t: 's', seq: ++seq, phase: G ? G.phase : 'lobby', you: { name: p.name, c: COLORS[p.c], score: p.score ?? 0 } }; if (!G) return base;
+  const G = g(), base = { t: 's', pad: W, seq: ++seq, phase: G ? G.phase : 'lobby', you: { name: p.name, c: COLORS[p.c], score: p.score ?? 0 } }; if (!G) return base;
   const mine = G.drawer === p.pid, knows = mine || G.solved[p.pid] || G.phase === 'show';
   return { ...base, turn: turn(), left: Math.max(0, Math.round(G.t * 1000)), paused, mine, by: G.drawer ? E.nameOf(G, G.drawer) : '', car: G.drawer === CAR, mask: G.word && G.phase !== 'ready' ? E.mask(G) : '', word: knows ? G.word : '', got: G.solved[p.pid] ?? 0, earned: mine && G.phase === 'show' ? G.earned : 0,
     choices: mine && G.phase === 'pick' ? G.choices?.map(c => ({ word: c.word, level: c.level })) : null, ink: mine ? st.ink.length : 0, solved: Object.keys(G.solved).length, of: E.guessers(G).length,
@@ -223,6 +223,19 @@ const menu = () => open('Paused', c => {
   c.append(button(sfx.soundOn() ? 'Turn sound off' : 'Turn sound on', '', e => { sfx.setSound(!sfx.soundOn()); e.target.textContent = sfx.soundOn() ? 'Turn sound off' : 'Turn sound on'; }), button('How to play', '', help), button('Skip this sketch', '', () => { close(); E.finish(g(), 'time'); happened(g().phase === 'show' ? 'show' : 'next'); }), button('Join or reconnect a phone', '', () => open('Scan to join', d => d.append(...joinBits()))),
     button('Remove a player', '', () => open('Who’s leaving?', d => g().players.forEach(p => d.append(button(p.name, '', () => { close(); const G = g(), t = turn(), ph = G.phase; blocked.add(p.pid); link.send(p.pid, { t: 'no', why: 'removed' }); E.remove(G, p.pid); if (G.phase === 'over') over(); else if (turn() !== t) fresh(); else if (G.phase !== ph) happened('show'); else changed(); }))))), button('End this game', '', () => { close(); g().phase = 'over'; over(); }), button('Back to Arcade', '', leave));
 });
+
+// ---- Keeping up to date. A page left open, or kept by the browser, would otherwise go on running an old version ----
+const VERSION = 3;                                // change this and version.json together
+async function update() {
+  if (g() || document.visibilityState !== 'visible') return;
+  try {
+    const { v } = await (await fetch(new URL('version.json', import.meta.url), { cache: 'no-store' })).json(), key = 'sketch-updated-' + v;
+    if (!(v > VERSION) || sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1');       // once only, so it can never loop
+    await Promise.all(['index.html', 'look.css', 'host.js', 'stage.js', 'ink.js', 'engine.js', 'words.js', 'link.js', 'sound.js', '../run.js', '../tv/sketch.js'].map(f => fetch(new URL(f, location.href.split(/[?#]/)[0]), { cache: 'reload' }).then(r => r.blob())));
+    await fetch(location.href, { cache: 'reload' }); if (!g()) location.reload();
+  } catch {}
+}
+update(); setInterval(update, 6e5); document.addEventListener('visibilitychange', update);
 
 // ---- Go ----
 layout(true); panel();

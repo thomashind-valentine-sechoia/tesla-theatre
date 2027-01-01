@@ -19,4 +19,5 @@ for(const loss of [0,.1,.35]){let now=0,Q=[],got=[],sent=[],worst=0;const later=
  let gapAt=null;const r=new Receiver(c=>got.push(...c.flat()));const s=new Sender(b=>{b=JSON.parse(JSON.stringify(b));later(()=>{const g=r.take(b.n,b.c),n=r.got;later(()=>s.heard(n,g,now))})});
  let i=0;for(;now<60000;now+=16){if(now<20000){s.add(['m',i,i]);sent.push('m',i,i);i++}s.tick(now);{const due=Q.filter(q=>q[0]<=now);Q=Q.filter(q=>q[0]>now);due.forEach(q=>q[1]())};if(s.done&&now>20000)break}
  const flat=a=>a.filter(v=>v!=='m').join();assert(flat(got)===flat(sent),"ink differs");console.log('loss',loss,'finished',now-20000,'ms after the last line')}
+import fs from 'fs';assert.equal(JSON.parse(fs.readFileSync(new URL('../version.json',import.meta.url))).v,+fs.readFileSync(new URL('../host.js',import.meta.url),'utf8').match(/VERSION = (\d+)/)[1],'version.json and host.js differ');
 console.log('ok');

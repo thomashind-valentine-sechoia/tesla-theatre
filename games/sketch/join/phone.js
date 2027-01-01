@@ -9,6 +9,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const btn = (text, cls, fn) => el('button', { type: 'button', className: cls, textContent: text, onclick: fn });
 const read = k => { try { return localStorage.getItem(k); } catch { return null; } }, write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const letters = c => [...c.toUpperCase()].filter(l => ALPHABET.includes(l)).join('').slice(0, 8), buzz = p => { try { navigator.vibrate?.(p); } catch {} };
+let wide = W;                                     // how wide the main screen's pad is. An older page left open there has a narrower one.
 let code = letters(location.hash.slice(1)), pid, name = read('amp-name') || '', link, heard = 0, screen_ = '', joining = false, seq = 0, S = null, until = 0, lock;
 
 // ---- Joining ----
@@ -40,10 +41,10 @@ function hear(m) {
   if (m.t === 'got') { if (sender && m.turn === inkTurn) sender.heard(m.n, m.gap, performance.now()); return; }
   if (m.t === 'ans') { const a = asks.get(m.id); if (a) { clearInterval(a); asks.delete(m.id); answered(m); } return; }
   if (m.t !== 's' || m.seq <= seq) return;        // relays can deliver out of order
-  seq = m.seq; const old = S; S = m; until = performance.now() + (m.left ?? 0); awake(); document.body.style.setProperty('--me', m.you.c);
+  seq = m.seq; const old = S; S = m; wide = m.pad > 0 ? m.pad : 1200; until = performance.now() + (m.left ?? 0); awake(); document.body.style.setProperty('--me', m.you.c);
   if (old?.turn !== m.turn) { feedback = null; tried = []; asks.forEach(clearInterval); asks.clear(); }
   if (m.mine && old?.phase !== m.phase && (m.phase === 'pick' || m.phase === 'draw')) buzz(m.phase === 'pick' ? [80, 60, 80] : 60);
-  if (m.phase === 'lobby') return say('in', `You’re in, ${m.you.name}`, 'Watch the car screen. The game begins when someone taps Start there.');
+  if (m.phase === 'lobby') return say('in', `You’re in, ${m.you.name}`, `Watch the car screen. The game begins when someone taps Start there.${wide < W ? ' Refresh that screen first to get a wider pad.' : ''}`);
   if (screen_ !== 'game') { screen_ = 'game'; door.hidden = true; game.hidden = false; }
   if (m.mine && m.phase === 'draw') { if (inkTurn !== m.turn) openInk(m); if (sender.got > m.ink) sender.heard(m.ink, true, performance.now()); } else if (m.phase !== 'draw' && drawing) lift();
   render();
@@ -92,7 +93,7 @@ function guessView() {
 let sheet = null, sender = null, inkTurn = '', drawing = null, ink = 1, size = 1, filling = false;
 const canvas = el('canvas'), pad = el('div', { id: 'sheet', role: 'application', ariaLabel: 'Sketch here' }, canvas);
 function openInk(m) {
-  inkTurn = m.turn; sheet = new Sheet(Math.min(1.4, Math.max(.7, Math.max(innerWidth, innerHeight) * Math.min(3, devicePixelRatio) / W)), canvas); let chunks = []; ink = 1; size = 1; filling = false;
+  inkTurn = m.turn; sheet = new Sheet(Math.min(1.4, Math.max(.7, Math.max(innerWidth, innerHeight) * Math.min(3, devicePixelRatio) / wide)), canvas, wide); document.body.style.setProperty('--wide', wide / H); let chunks = []; ink = 1; size = 1; filling = false;
   try { const s = JSON.parse(read('sketch-ink')); if (s?.turn === m.turn) chunks = s.chunks; } catch {}         // the page was reloaded part way through
   chunks.flat().forEach(e => sheet.apply(e)); if (chunks.length) sheet.apply(['u']);
   const turn = m.turn; sender = new Sender(b => link.send('car', { a: 'ink', pid, turn, ...b }), chunks); sender.got = Math.min(m.ink, chunks.length); if (chunks.length) add(['u']);
@@ -104,13 +105,13 @@ const turned = () => innerHeight > innerWidth;      // the phone is upright, so 
 const fit = () => $('#draw')?.classList.toggle('sideways', turned()); addEventListener('resize', fit);
 const at = e => {
   const r = pad.getBoundingClientRect(), side = $('#draw').classList.contains('sideways'), x = side ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width, y = side ? (r.right - e.clientX) / r.width : (e.clientY - r.top) / r.height;
-  return [Math.round(Math.max(-150, Math.min(W + 150, x * W))), Math.round(Math.max(-150, Math.min(H + 150, y * H)))];
+  return [Math.round(Math.max(-150, Math.min(wide + 150, x * wide))), Math.round(Math.max(-150, Math.min(H + 150, y * H)))];
 };
 let spot = [0, 0];
 function lift() { if (drawing === null) return; drawing = null; $('#draw')?.classList.remove('busy'); if (sender) { add(['u']); keep(); } }
 pad.addEventListener('pointerdown', e => {
   e.preventDefault(); if (drawing !== null || !can()) return; const p = at(e); menu(false);
-  if (filling) { if (p[0] >= 0 && p[1] >= 0 && p[0] < W && p[1] < H) { add(['f', ink || 1, ...p]); keep(); tip(); } return; }
+  if (filling) { if (p[0] >= 0 && p[1] >= 0 && p[0] < wide && p[1] < H) { add(['f', ink || 1, ...p]); keep(); tip(); } return; }
   try { pad.setPointerCapture(e.pointerId); } catch {} drawing = e.pointerId; spot = p; $('#draw').classList.add('busy'); add(['d', ink, size, ...p]); tip();
 });
 pad.addEventListener('pointermove', e => {

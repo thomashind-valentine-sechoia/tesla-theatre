@@ -2,7 +2,7 @@
 // Events: ['d', colour, size, x, y] pen down · ['m', x, y, x, y, …] pen moves · ['u'] pen up · ['f', colour, x, y] fill · ['z'] undo · ['c'] clear
 export const W = 1596, H = 900, SIZES = [9, 18, 38, 84];
 export const INKS = ['#ffffff', '#1d1f26', '#878d97', '#8a5530', '#e5352b', '#ff8a1f', '#ffd21f', '#7ccf3a', '#1f8a46', '#4fb9f0', '#2456d6', '#8440c8', '#ff7fb5'];   // 0 is the rubber
-const Q = 3, CW = W / Q, CH = H / Q, num = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
+const Q = 3, CH = H / Q, num = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
 
 export function clean(ev) {                       // messages come from outside, so check them before drawing
   if (!Array.isArray(ev)) return false; const [k, a, b, c, d] = ev;
@@ -13,8 +13,9 @@ export function clean(ev) {                       // messages come from outside,
 }
 
 export class Sheet {
-  constructor(scale = 1, canvas = document.createElement('canvas')) {
-    this.canvas = canvas; canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale); this.scale = scale;
+  constructor(scale = 1, canvas = document.createElement('canvas'), wide = W) {
+    this.wide = wide;
+    this.canvas = canvas; canvas.width = Math.round(wide * scale); canvas.height = Math.round(H * scale); this.scale = scale;
     this.x = canvas.getContext('2d'); this.reset();
   }
   reset() { this.ops = []; this.cur = null; this.wipe(); }
@@ -43,6 +44,7 @@ export class Sheet {
   tail(o) { const n = o.p.length; if (n < 4) return; const x = this.pen(o); x.beginPath(); x.moveTo((o.p[n - 4] + o.p[n - 2]) / 2, (o.p[n - 3] + o.p[n - 1]) / 2); x.lineTo(o.p[n - 2], o.p[n - 1]); x.stroke(); }
   // ---- Fill. It works on a coarse copy of the picture made with plain arithmetic, so every device finds the same edges ----
   grid(until) {
+    const CW = this.wide / Q;
     this.cells ??= new Uint8Array(CW * CH);
     for (; this.celled < until; this.celled++) {
       const o = this.ops[this.celled]; if (o.k === 'c') { this.cells.fill(0); continue; } if (o.k !== 'd') continue;    // fills mark their own cells
@@ -56,6 +58,7 @@ export class Sheet {
     return this.cells;
   }
   rod(ax, ay, bx, by, r, ink) {
+    const CW = this.wide / Q;
     const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, x0 = Math.max(0, Math.floor(Math.min(ax, bx) - r)), x1 = Math.min(CW - 1, Math.ceil(Math.max(ax, bx) + r)), y0 = Math.max(0, Math.floor(Math.min(ay, by) - r)), y1 = Math.min(CH - 1, Math.ceil(Math.max(ay, by) + r));
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const px = x + .5 - ax, py = y + .5 - ay, t = l ? Math.max(0, Math.min(1, (px * dx + py * dy) / l)) : 0, ex = px - dx * t, ey = py - dy * t;
@@ -63,6 +66,7 @@ export class Sheet {
     }
   }
   fill(o) {
+    const CW = this.wide / Q;
     const at = this.ops.indexOf(o), c = this.grid(at); this.celled = at + 1;
     const start = Math.floor(o.y / Q) * CW + Math.floor(o.x / Q), was = c[start]; if (was === o.ink) return;
     const hit = new Uint8Array(CW * CH), todo = [start]; hit[start] = 1;
@@ -79,9 +83,9 @@ export class Sheet {
       if (!hit[y * CW + x]) continue; const inside = x && y && x < CW - 1 && y < CH - 1 && hit[y * CW + x - 1] && hit[y * CW + x + 1] && hit[(y - 1) * CW + x] && hit[(y + 1) * CW + x];
       for (let b = inside ? 0 : -R; b <= (inside ? 0 : R); b++) for (let a = inside ? 0 : -R; a <= (inside ? 0 : R); a++) { const X = x + a, Y = y + b; if (X < 0 || Y < 0 || X >= CW || Y >= CH) continue; const i = (Y * CW + X) * 4; im.data[i] = v >> 16; im.data[i + 1] = v >> 8 & 255; im.data[i + 2] = v & 255; im.data[i + 3] = 255; }
     }
-    mx.putImageData(im, 0, 0); const x = this.x; x.globalCompositeOperation = was ? 'source-over' : 'destination-over'; x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, W, H);
+    mx.putImageData(im, 0, 0); const x = this.x; x.globalCompositeOperation = was ? 'source-over' : 'destination-over'; x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, this.wide, H);
   }
   picture(width = 480) {                          // a small copy for the gallery
-    const c = document.createElement('canvas'); c.width = width; c.height = width * H / W; const x = c.getContext('2d'); x.fillStyle = '#fbfaf6'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(this.canvas, 0, 0, c.width, c.height); return c.toDataURL('image/webp', .82);
+    const c = document.createElement('canvas'); c.width = width; c.height = width * H / this.wide; const x = c.getContext('2d'); x.fillStyle = '#fbfaf6'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(this.canvas, 0, 0, c.width, c.height); return c.toDataURL('image/webp', .82);
   }
 }
