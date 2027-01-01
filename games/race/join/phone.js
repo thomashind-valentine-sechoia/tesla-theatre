@@ -66,7 +66,7 @@ let parts = null;
 const isCab = () => S?.you.car === 'cybercab';
 // Buttons that do something once per tap. The totals go out with the steering, so a lost message can't lose a tap.
 let fired = 0, engaged = 0; const tap = (id, fn) => { const b = el('button', { type: 'button', id }); b.addEventListener('pointerdown', e => { e.preventDefault(); fn(); push(); }); b.addEventListener('click', e => { if (e.detail === 0) { fn(); push(); } }); return b; };
-const fireBtn = () => tap('fire', () => { if (S?.race?.items.length) { fired++; buzz(25); } }), pilotBtn = () => tap('auto', () => { if (S?.race?.power >= 1) { engaged++; buzz([20, 30, 20]); } });
+const fireBtn = () => tap('fire', () => { if (S?.race?.items.length) { fired++; buzz(25); } }), pilotBtn = () => tap('auto', () => { if (S?.race?.power >= 1 || (S?.race?.fly && S.race.pilot)) { engaged++; buzz([20, 30, 20]); } });
 function dash() {
   const kind = isCab() ? 'cab' : byTouch() ? 'touch' : 'tilt';
   if (screen_ !== 'drive' || parts?.kind !== kind) {
@@ -83,7 +83,7 @@ function dash() {
   }
   const r = S.race, ask = $('#ask'), f = parts.fire, a = parts.auto; parts.pl.replaceChildren(String(r.place), el('small', { textContent: nth(r.place) })); parts.lp.textContent = S.paused ? 'Paused' : r.time !== null ? 'Finished' : r.wrong ? 'Wrong way' : S.phase === 'grid' ? 'Get ready' : `Lap ${r.lap} of ${r.laps}`;
   const items = r.items.join(); if (f.dataset.has !== items + r.room) { const more = r.items.length > (f.n ?? 0); f.n = r.items.length; f.dataset.has = items + r.room; if (more) buzz(35); f.classList.toggle('on', !!f.n); f.replaceChildren(icon(r.items[0] ?? 'horn'), el('span', { textContent: r.items[0] ? ITEMS[r.items[0]] : 'No weapon' }), ...(f.n > 1 ? [el('small', { textContent: `+${f.n - 1}` })] : [])); }
-  const state = r.pilot > 0 ? `Autopilot ${r.pilot}` : r.power >= 1 ? 'Autopilot' : `Autopilot in ${Math.ceil((1 - r.power) * r.wait)}`; a.style.setProperty('--p', r.pilot > 0 ? r.pilot / 5 : r.power); a.classList.toggle('on', r.pilot > 0); a.classList.toggle('full', r.power >= 1); if (a.dataset.t !== state) { a.dataset.t = state; a.replaceChildren(...(parts.kind === 'cab' ? [el('b', { textContent: 'End' })] : [icon('auto')]), el('span', { textContent: state })); }
+  const state = r.fly ? r.pilot > 0 ? `Flip! ${r.pilot}` : r.power >= 1 ? 'Fly' : `Fly in ${Math.ceil((1 - r.power) * r.wait)}` : r.pilot > 0 ? `Autopilot ${r.pilot}` : r.power >= 1 ? 'Autopilot' : `Autopilot in ${Math.ceil((1 - r.power) * r.wait)}`; a.style.setProperty('--p', r.pilot > 0 ? r.pilot / 5 : r.power); a.classList.toggle('on', r.pilot > 0); a.classList.toggle('full', r.power >= 1); if (a.dataset.t !== state) { a.dataset.t = state; a.replaceChildren(...(parts.kind === 'cab' ? [el('b', { textContent: 'End' })] : [icon(r.fly ? 'fly' : 'auto')]), el('span', { textContent: state })); }
   if (r.hit && !parts.hit) buzz([120, 40, 120]); parts.hit = r.hit;
   if (T.mode === 'ask' && !touch && !isCab()) { if (!ask) drive.append(el('div', { id: 'ask' }, el('h1', { textContent: 'Turn on tilt steering' }), el('p', { textContent: 'Tap Allow when your phone asks.' }), btn('Turn on tilt', 'go', T.allow), btn('Steer by touch instead', '', () => { touch = true; store(kept, 'race-touch', '1'); render(); }))); } else ask?.remove(); fit();
 }

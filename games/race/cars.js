@@ -1,11 +1,12 @@
-// The seven cars and their wheels. Six are sculpted in tools/bake.mjs; the Cybertruck is flat steel panels, so it is made here.
+// The seven cars and their wheels. Five are sculpted in tools/bake.mjs. The Cybertruck is flat steel panels, so it is made here, and the Roadster is in roadster.js.
 import * as T from '../squirt/vendor/three.js';
 import { pile, box, tube, V } from './shapes.js';
+import { roadster } from './roadster.js';
 import { PAINTS, ONLY } from './engine.js';
 export { PAINTS, ONLY };
 const TINT = { ...Object.fromEntries(Object.entries(PAINTS).map(([k, v]) => [k, v[1]])), gold: '#c9a266', steel: '#a7acb1' }, METAL = { silver: .75, grey: .6, blue: .45, red: .35, gold: .6 };
 // Real sizes in metres. z: axle from the middle, x: middle of the tyre, r and rb: front and back wheel, back: how far the tail reaches, wheel: which design
-const SIZE = .93, AXLE = { cybertruck: [1.81, .885, .44, .44, 2.98, 'truck'], model3: [1.4375, .79, .338, .338, 2.44, 'multi'], models: [1.48, .85, .355, .355, 2.5, 'star'], modelx: [1.4825, .855, .372, .372, 2.55, 'star'], modely: [1.445, .82, .358, .358, 2.47, 'multi'], roadster: [1.375, .84, .345, .365, 2.2, 'star'], cybercab: [1.36, .785, .365, .385, 2.13, 'disc'] };
+const SIZE = .93, AXLE = { cybertruck: [1.81, .885, .44, .44, 2.98, 'truck'], model3: [1.4375, .79, .338, .338, 2.44, 'multi'], models: [1.48, .85, .355, .355, 2.5, 'star'], modelx: [1.4825, .855, .372, .372, 2.55, 'star'], modely: [1.445, .82, .358, .358, 2.47, 'multi'], roadster: [1.4125, .865, .345, .372, 2.1, 'blade'], cybercab: [1.36, .785, .365, .385, 2.13, 'disc'] };
 export const FRAME = Object.fromEntries(Object.entries(AXLE).map(([k, [z, x, r, rb, back, wheel]]) => [k, { z, x, r, rb, back, wheel, size: SIZE }]));
 const GLASS = '#07090c', DARK = '#17191b', LAMP = '#ffffff', TAIL = '#ff1408';
 
@@ -49,6 +50,7 @@ function wheels(kind) {
   for (const s of [1, -1]) {
     if (kind === 'star') { for (let i = 0; i < 5; i++) for (const o of [-.15, .15]) spoke(s, i / 5 * Math.PI * 2 + o, .036, .3, .045, '#b9bec3', o * .75); }
     if (kind === 'multi') for (let i = 0; i < 10; i++) spoke(s, i / 10 * Math.PI * 2, .05, .3, .04, i & 1 ? '#70767b' : '#9aa0a5', .12);
+    if (kind === 'blade') for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; t.add(box(.05, .31, .075), '#15171a', .11 * s, Math.cos(a) * .18, Math.sin(a) * .18, { rx: a + .16 }).add(box(.03, .2, .05), '#2a2d31', .125 * s, Math.cos(a) * .2, Math.sin(a) * .2, { rx: a - .1 }); }
     if (kind === 'truck') { t.add(tube(.29, .29, .03, 7), '#1b1d1f', .08 * s, 0, 0, { rz: Math.PI / 2 }); for (let i = 0; i < 7; i++) spoke(s, i / 7 * Math.PI * 2, .15, .28, .045, '#8a8f93', .1); }
     t.add(tube(.06, .06, .05, 16), '#d9dde0', .11 * s, 0, 0, { rz: Math.PI / 2 }); if (!chunky) t.add(new T.TorusGeometry(in_ - .004, .014, 8, 36), '#c3c8cc', .132 * s, 0, 0, { ry: Math.PI / 2 });
   } return t.geo();
@@ -68,14 +70,15 @@ function hidden(h) {
   if (h.mirror) { const [x, y, z] = h.mirror; for (const s of [1, -1]) p.add(box(.15, .028, .06), DARK, s * (x - .12), y - .055, z).add(tube(1, 1, 1, 20), '#050607', s * x, y, z - .05, { rx: Math.PI / 2, sx: .122, sy: .006, sz: .067 }); } return p.geo();
 }
 // front door, middle pillar, back door, and the height of the handles
-const DOORS = { model3: [.76, -.27, -1.12, .835], models: [.77, -.31, -1.15, .86], modelx: [.86, -.22, -1.16, .955], modely: [.76, -.27, -1.13, .945], roadster: [.72, -.62, -9, .73], cybercab: [.86, -.62, -9, -9] };
+const DOORS = { model3: [.76, -.27, -1.12, .835], models: [.77, -.31, -1.15, .86], modelx: [.86, -.22, -1.16, .955], modely: [.76, -.27, -1.13, .945], cybercab: [.86, -.62, -9, -9] };
 // Lights, front then back: inner and outer edge, height at each, thickness at each. An inner edge below zero is a bar across the whole car.
-const LIGHTS = { model3: [.4, .9, .625, .735, .022, .05, .44, .92, .945, .925, .03, .07], models: [.47, .96, .655, .79, .03, .075, .34, .97, .925, .925, .022, .06], modelx: [.47, .97, .785, .92, .03, .078, .34, .98, 1.06, 1.06, .022, .065], modely: [-1, .95, .795, .775, .019, .019, -1, .95, 1.055, 1.045, .03, .045], roadster: [.45, .95, .5, .68, .018, .04, -1, .95, .8, .8, .02, .024], cybercab: [-1, .92, .665, .655, .024, .024, -1, .92, .79, .79, .022, .022] };
+const LIGHTS = { model3: [.4, .9, .625, .735, .022, .05, .44, .92, .945, .925, .03, .07], models: [.47, .96, .655, .79, .03, .075, .34, .97, .925, .925, .022, .06], modelx: [.47, .97, .785, .92, .03, .078, .34, .98, 1.06, 1.06, .022, .065], modely: [-1, .95, .795, .775, .019, .019, -1, .95, 1.055, 1.045, .03, .045], cybercab: [-1, .92, .665, .655, .024, .024, -1, .92, .79, .79, .022, .022] };
 // Shapes for each car and distance: a list of [shape, name of its material].
 export async function loadCars() {
   const buf = await (await fetch(new URL('art/cars.bin', import.meta.url))).arrayBuffer(), n = new DataView(buf).getUint32(0, true), list = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), shapes = {};
   for (const h of list) (shapes[h.car] ??= [])[h.lod] = [[skin(buf, 4 + n, h), 'body'], [hidden(h), 'trim'], ...(h.mirror ? [[mirrors(h), 'paint']] : [])];
-  const [p, g, l] = truck().map(p => p.geo()), t = [[p, 'paint'], [g, 'trim'], [l, 'light']]; shapes.cybertruck = [t, t]; return { shapes, wheels: Object.fromEntries(['star', 'multi', 'disc', 'truck'].map(k => [k, wheels(k)])) };
+  const [p, g, l] = truck().map(p => p.geo()), t = [[p, 'paint'], [g, 'trim'], [l, 'light']]; shapes.cybertruck = [t, t];
+  shapes.roadster = [1, .4].map(k => { const [p, g, l] = roadster(k); return [[p, 'paint'], [g, 'trim'], [l, 'light']]; }); return { shapes, wheels: Object.fromEntries(['star', 'multi', 'disc', 'truck', 'blade'].map(k => [k, wheels(k)])) };
 }
 export function carMaterials(car, color, env = 1) {
   color = ONLY[car] ?? (PAINTS[color] ? color : 'red'); const steel = color === 'steel', coat = { color: new T.Color(TINT[color]), metalness: METAL[color] ?? .05, roughness: color === 'gold' ? .36 : .4, clearcoat: color === 'gold' ? .35 : 1, clearcoatRoughness: color === 'gold' ? .3 : .04, envMapIntensity: env }, body = new T.MeshPhysicalMaterial({ ...coat, side: T.DoubleSide }), [a, b, c, grip] = DOORS[car] ?? [9, 9, 9, 9];

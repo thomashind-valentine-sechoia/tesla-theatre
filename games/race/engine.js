@@ -3,7 +3,7 @@ import { track, locate, height, progress } from './track.js';
 // Scores out of five. small is how small the car is: 4 and up fits the small tunnel, 2 and up fits the medium one.
 export const CARS = {
   cybertruck: { name: 'Cybertruck', off: 5, speed: 2, storage: 4, small: 1, auto: 3, good: 'Flies through mud and hills', bad: 'Too big for all but the largest tunnel' },
-  roadster: { name: 'Roadster', off: 1, speed: 5, storage: 2, small: 4, auto: 3, good: 'Fastest car on the road', bad: 'Hopeless in mud' },
+  roadster: { name: 'Roadster', off: 1, speed: 5, storage: 1, small: 4, auto: 0, fly: true, mud: .3, good: 'Flies for five seconds, and sticks to corners', bad: 'No Autopilot, one weapon, and hopeless on dirt' },
   model3: { name: 'Model 3', off: 2, speed: 3, storage: 2, small: 5, auto: 3, good: 'Fits the shortest tunnel', bad: 'Light, so it gets shoved around' },
   models: { name: 'Model S', off: 2, speed: 4, storage: 2, small: 2, auto: 5, good: 'Autopilot is ready again soonest', bad: 'Slow in mud, few weapons' },
   modelx: { name: 'Model X', off: 3, speed: 3, storage: 5, small: 1, auto: 3, good: 'Carries five weapons', bad: 'Too big for all but the largest tunnel' },
@@ -12,7 +12,8 @@ export const CARS = {
 };
 export const SKILLS = { off: 'Off-road', speed: 'Speed', storage: 'Storage', small: 'Small size', auto: 'Autonomy' };
 export const ITEMS = { bolt: 'Shock bolt', slick: 'Ice slick', horn: 'Horn blast', sentry: 'Sentry Mode', charge: 'Supercharge' };
-export const LAPS = [2, 3, 5], RIVALS = { none: 'None', easy: 'Easy', hard: 'Hard' }, GRID = 6, TOP = 44, MPH = 3.6, PILOT = 5, RECHARGE = [0, 48, 40, 32, 24, 15];
+export const LAPS = [2, 3, 5], RIVALS = { none: 'None', easy: 'Easy', hard: 'Hard' }, GRID = 6, TOP = 44, MPH = 3.6, PILOT = 5, RECHARGE = [0, 48, 40, 32, 24, 15], FLY = 5, HIGH = 4.4, FLIP = .8;
+export const recharge = car => (CARS[car].fly ? 20 : RECHARGE[CARS[car].auto]), helper = c => (CARS[c.car].fly ? c.fly : c.pilot);   // the Roadster flies where the others have Autopilot
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), turn = a => Math.atan2(Math.sin(a), Math.cos(a)), MUD = [0, .5, .58, .7, .82, .97];
 
 // Tesla's six paints. The Cybertruck only comes in steel, and the Cybercab in gold. SEATS: each player's own colour for their name, map dot and place.
@@ -24,7 +25,7 @@ export function newRace({ people, id, laps, rivals, rnd = Math.random }) {
   const order = cars.map((_, i) => i); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   cars.forEach((c, i) => {
     const g = order.indexOf(i), back = 7 + g * 5.5, j = Math.floor((T.len - back) / T.ds) % T.N, d = (g % 2 ? 1 : -1) * T.half * .42;
-    Object.assign(c, { path: 0, x: T.x[j] - T.tz[j] * d, z: T.z[j] + T.tx[j] * d, yaw: Math.atan2(T.tx[j], T.tz[j]), v: 0, side: 0, y: T.y[j] + d * T.bank[j], vy: 0, air: false, at: { i: j, f: 0, d }, done: -(T.N - j) * T.ds, steer: 0, gas: false, brake: false, drift: 0, charge: 0, boost: 0, lap: 0, laps: [], lapAt: 0, time: null, place: g + 1, stuck: 0, auto: 0, early: 0, lane: d * .8, skill: rnd(), items: [], pilot: 0, power: 1, spin: 0, safe: 0, shield: 0, ice: 0, fall: 0, plan: {}, trigger: 3 + rnd() * 5, tight: 0 });
+    Object.assign(c, { path: 0, x: T.x[j] - T.tz[j] * d, z: T.z[j] + T.tx[j] * d, yaw: Math.atan2(T.tx[j], T.tz[j]), v: 0, side: 0, y: T.y[j] + d * T.bank[j], vy: 0, air: false, at: { i: j, f: 0, d }, done: -(T.N - j) * T.ds, steer: 0, gas: false, brake: false, drift: 0, charge: 0, boost: 0, lap: 0, laps: [], lapAt: 0, time: null, place: g + 1, stuck: 0, auto: 0, early: 0, lane: d * .8, skill: rnd(), items: [], pilot: 0, fly: 0, flip: 0, flips: 0, power: 1, spin: 0, safe: 0, shield: 0, ice: 0, fall: 0, plan: {}, trigger: 3 + rnd() * 5, tight: 0 });
   });
   const G = { id, laps, rivals, cars, t: -4.2, phase: 'grid', clock: 0, ends: null, rnd, shots: [], slicks: [], boxes: T.boxes.map(() => 0), nextId: 1 }; place(G); return G;
 }
@@ -63,7 +64,12 @@ export function step(G, dt, inputs) {             // inputs[i]: { steer, gas, br
   }
   return ev;
 }
-export function engage(G, c, ev = []) {           // Autopilot: five seconds of perfect driving
+export function engage(G, c, ev = []) {           // Autopilot: five seconds of perfect driving. In the Roadster: five seconds of flying, and a flip for each press after that
+  if (CARS[c.car].fly) {
+    if (G.phase !== 'race' || c.time !== null || c.fall > 0 || c.spin > 0) return false; const i = G.cars.indexOf(c);
+    if (c.fly > 0) { if (c.fly < .25) return false; if (c.flip > 0 || c.fly > FLY - .45) { c.next = true; return false; } c.next = false; c.flip = FLIP; c.way = Math.abs(c.steer) > .3 ? { roll: Math.sign(c.steer) } : { pitch: c.brake ? -1 : 1 }; ev.push({ e: 'flip', i }); return true; }
+    if (c.power < 1) return false; Object.assign(c, { fly: FLY, power: 0, flips: 0, drift: 0, charge: 0, air: true, next: false }); ev.push({ e: 'fly', i }); return true;
+  }
   if (G.phase !== 'race' || c.power < 1 || c.pilot > 0 || c.time !== null) return false; const T = track(G.id); c.pilot = PILOT; c.power = 0;
   for (const f of T.forks) if ((f.a - c.at.i + T.N) % T.N > 2) { const ok = f.ways.filter(w => fits(c, w)); c.plan[f.kind] = ok.length ? ok.reduce((a, b) => a.len < b.len ? a : b).id : 0; } ev.push({ e: 'pilot', i: G.cars.indexOf(c) }); return true;
 }
@@ -76,7 +82,10 @@ function drive(G, T, c, i, dt, inp, ev) {
   if (!c.off) { c.off = true; if ((c.held || c.bot) && c.early > -1.05) { c.boost = 1.1; ev.push({ e: 'start', i }); } }
   for (const k of ['safe', 'shield', 'ice', 'tight']) c[k] = Math.max(0, c[k] - dt);
   if (c.fall > 0) { c.fall -= dt; c.vy -= 22 * dt; c.y += c.vy * dt; c.x += Math.sin(c.yaw) * c.v * dt * .6; c.z += Math.cos(c.yaw) * c.v * dt * .6; if (c.fall <= 0) { reset(T, c, true); ev.push({ e: 'reset', i }); } return; }
-  const pilot = c.pilot > 0; if (pilot) { c.pilot -= dt; if (c.pilot <= 0) { c.pilot = 0; for (const f of T.forks) c.plan[f.kind] = 0; } } else if (c.power < 1) { c.power = Math.min(1, c.power + dt / RECHARGE[S.auto]); if (c.power >= 1 && !c.bot) ev.push({ e: 'ready', i }); }
+  const pilot = c.pilot > 0; if (pilot) { c.pilot -= dt; if (c.pilot <= 0) { c.pilot = 0; for (const f of T.forks) c.plan[f.kind] = 0; } } else if (c.power < 1 && !c.fly) { c.power = Math.min(1, c.power + dt / recharge(c.car)); if (c.power >= 1 && !c.bot) ev.push({ e: 'ready', i }); }
+  if (c.fly > 0) c.fly = Math.max(0, c.time !== null ? 0 : c.fly - dt); if (c.flip > 0) { c.flip = Math.max(0, c.flip - dt); if (!c.flip) c.flips++; }
+  if (c.next && c.fly > 0 && !c.flip && c.fly <= FLY - .45) engage(G, c, ev);      // an early tap counts as soon as it can
+  const flying = c.fly > 0, loose = c.air && !flying;
   if (helped || pilot) a = think(G, T, c, dt);
   if (c.spin > 0) { c.spin -= dt; a = { steer: 0, gas: false, brake: false }; c.v *= Math.exp(-dt * 1.5); }
   c.steer += (clamp(a.steer, -1, 1) - c.steer) * Math.min(1, dt * (c.ice > 0 ? 3 : 15)); c.gas = !!a.gas; c.brake = !!a.brake;
@@ -90,17 +99,17 @@ function drive(G, T, c, i, dt, inp, ev) {
   const lead = G.cars.reduce((m, o) => Math.max(m, o.done), -1e9), trail = clamp((lead - c.done) / 160, 0, 1), human = !c.bot && !helped && !pilot;
   let top = TOP * (.895 + S.speed * .035) * (c.bot ? (G.rivals === 'hard' ? .98 : .85) + c.skill * .035 + trail * .05 : 1 + trail * .045); if (c.time !== null) top *= .6; if (a.power !== undefined && !pilot && !helped) top *= clamp(a.power, .15, 1);
   if (c.bot) { const l = Math.max(...G.cars.filter(o => !o.bot).map(o => o.done), -1e9); if (c.done > l + 60) top *= .93; }
-  const rough = wide || mud, heavy = c.boost > 0 ? .5 + MUD[S.off] / 2 : 1; if (rough && c.boost <= 0) top *= MUD[S.off] * (wide && !mud ? .92 : 1); else if (rough) top *= heavy; if (c.boost > 0) { top *= 1.3; c.boost -= dt; }
+  if (flying) top *= .78; const rough = (wide || mud) && !(S.fly && c.air), bog = S.mud ?? MUD[S.off], heavy = c.boost > 0 ? .5 + bog / 2 : 1; if (rough && c.boost <= 0) top *= bog * (wide && !mud ? .92 : 1); else if (rough) top *= heavy; if (c.boost > 0) { top *= 1.3; c.boost -= dt; }
   let force = 0; const pull = 15 + S.speed * 1.5;
-  if (c.boost > 0) force = 34; else if (c.brake && !c.drift) force = c.v > .5 ? -38 : c.gas ? 0 : -13; else if (c.gas) force = pull * (1 - .55 * clamp(c.v / TOP, 0, 1)); else force = -Math.sign(c.v) * Math.min(7, sp / dt);
-  if (c.v > top) force = Math.min(force, 0) - Math.min((c.v - top) * 2.2, rough ? 40 : 14); if (c.air) force *= .15;
+  if (c.boost > 0) force = 34; else if (c.brake && !c.drift) force = c.v > .5 ? (S.fly ? -48 : -38) : c.gas ? 0 : -13; else if (c.gas) force = pull * (1 - .55 * clamp(c.v / TOP, 0, 1)); else force = -Math.sign(c.v) * Math.min(7, sp / dt);
+  if (c.v > top) force = Math.min(force, 0) - Math.min((c.v - top) * 2.2, rough ? 40 : 14); if (loose) force *= .15;
   c.v = clamp(c.v + force * dt, -11, 62); if (c.v > top && force > 0) c.v = Math.max(top, c.v - force * dt);
   // Steering: quick at low speed, steadier when fast, with a light hand on the wheel keeping it pointed along the road.
-  const back = c.v < -.3 ? -1 : 1, grip = clamp(sp / 6, 0, 1), rate = (2.05 - 1.17 * clamp(sp / TOP, 0, 1)) * grip * (c.drift ? 1.18 : c.brake && !c.gas ? 1.12 : 1);
+  const back = c.v < -.3 ? -1 : 1, grip = clamp(sp / 6, 0, 1), rate = (S.fly ? 2.15 - .9 * clamp(sp / TOP, 0, 1) : 2.05 - 1.17 * clamp(sp / TOP, 0, 1)) * grip * (c.drift ? 1.18 : c.brake && !c.gas ? 1.12 : 1);
   let yaw = -c.steer * rate * back; if (c.drift) yaw = -(c.drift * .62 + c.steer * .62) * rate;
   if (human && back > 0 && !c.drift && !c.spin) { const near = P.main ? T.forks.some(f => ((c.at.i - f.a + 14 + T.N) % T.N) < 40) : P.kind !== 'bridge' && c.at.i < (P.tunnel?.[0] ?? 0), q = P.main ? (here.i + Math.round((4 + sp * .28) / P.ds)) % P.N : Math.min(P.N - 1, here.i + Math.round((4 + sp * .28) / P.ds)), aim = turn(Math.atan2(P.tx[q], P.tz[q]) - c.yaw); if (Math.abs(aim) < 1.2) yaw += clamp(aim, -.5, .5) * (near ? .5 : P.kind === 'bridge' ? 2.4 : 1.7) * grip * (1 - .45 * Math.abs(c.steer)); if (P.kind === 'bridge') yaw += clamp(here.d, -1, 1) * .22 * grip; }
-  if (c.air || c.spin > 0) yaw *= .35; c.yaw = turn(c.yaw + yaw * dt);
-  c.side += -yaw * c.v * dt * (c.drift ? -.55 : c.ice > 0 ? -.75 : -.16); c.side *= Math.exp(-dt * (c.air ? .4 : c.ice > 0 ? 1.1 : c.drift ? 2.6 : rough ? 4 : 8));
+  if (loose || c.spin > 0) yaw *= .35; c.yaw = turn(c.yaw + yaw * dt);
+  c.side += -yaw * c.v * dt * (c.drift ? -.55 : c.ice > 0 ? -.75 : -.16); c.side *= Math.exp(-dt * (loose ? .4 : S.fly && !c.ice && !c.drift ? 14 : c.ice > 0 ? 1.1 : c.drift ? 2.6 : rough ? 4 : 8));
   const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw); c.x += (fx * c.v - fz * c.side) * dt; c.z += (fz * c.v + fx * c.side) * dt;
   if (pilot && !c.air) {                          // on rails, or as good as
     const q = ahead(T, c, 1), n = ahead(T, c, 3 + sp * .1), k = Math.min(1, dt * 5), want = q.P.main ? clamp(c.at.d, -q.P.half * .5, q.P.half * .5) : 0; const e = locate(q.P, c.x, c.z, q.i, 6), m = (want - e.d) * k; c.x += -q.P.tz[e.i] * m; c.z += q.P.tx[e.i] * m; c.yaw = turn(c.yaw + clamp(turn(Math.atan2(n.P.tx[n.i], n.P.tz[n.i]) - c.yaw), -.5, .5) * Math.min(1, dt * 6)); c.side *= .9; }
@@ -114,15 +123,18 @@ function drive(G, T, c, i, dt, inp, ev) {
   }
   const lim = P.edge - (P.main ? 1.05 : P.kind === 'bridge' ? 0 : .95);
   if (Math.abs(at.d) > lim) {
-    if (P.kind === 'bridge' && !P.join[at.i]) { c.fall = 1.15; c.vy = 1; c.air = false; c.at = at; c.back = c.done; ev.push({ e: 'fall', i }); return; }
+    if (P.kind === 'bridge' && !P.join[at.i] && !flying) { c.fall = 1.15; c.vy = 1; c.air = false; c.at = at; c.back = c.done; ev.push({ e: 'fall', i }); return; }
     const s = Math.sign(at.d), over = Math.abs(at.d) - lim, nx = -P.tz[at.i] * s, nz = P.tx[at.i] * s; c.x -= nx * over; c.z -= nz * over; const hit = (fx * c.v - fz * c.side) * nx + (fz * c.v + fx * c.side) * nz;
     if (hit > 0) { const lean = turn(Math.atan2(P.tx[at.i], P.tz[at.i]) - c.yaw), fwd = Math.abs(lean) < Math.PI / 2; c.v *= 1 - clamp(hit / 60, .01, .55); if (fwd) c.yaw = turn(c.yaw + lean * clamp(hit * .035, .04, .6)); else if (hit > 4) c.v *= -.3; c.side = -s * Math.min(4, hit * .35); if (c.drift) { c.drift = 0; c.charge = 0; } if (hit > 3) ev.push({ e: 'wall', i, hit, x: c.x + nx, z: c.z + nz, y: c.y }); }
     at = locate(P, c.x, c.z, at.i); at.d = clamp(at.d, -lim, lim);
   }
   let moved = progress(P, at.i, at.f) - before; if (moved > T.len / 2) moved -= T.len; if (moved < -T.len / 2) moved += T.len; c.done += moved; c.at = at;
   const g = height(P, at), climb = c.v * Math.cos(turn(along - c.yaw)) * P.slope[at.i];
-  if (c.air || c.y > g + .4) { c.vy -= 26 * dt; c.y += c.vy * dt; if (c.y <= g) { if (c.air && c.vy < climb - 5) ev.push({ e: 'land', i, hit: climb - c.vy }); c.y = g; c.vy = climb; c.air = false; } else c.air = c.y > g + .12; }
-  else { const next = c.vy - 26 * dt; if (climb < next - .1 && sp > 20 && c.path === old) { c.vy = next; c.y += next * dt; c.air = c.y > g + .12; } else { c.y += (g - c.y) * Math.min(1, dt * 30); if (c.y < g - .15) c.y = g - .15; c.vy = climb; } }
+  if (flying) {                                   // thrusters hold it above the road, and keep it under a tunnel's roof
+    const n = Math.round(16 / P.ds), low = P.under && (P.under[at.i] || P.under[P.main ? (at.i + n) % P.N : Math.min(P.N - 1, at.i + n)]), want = g + (low ? Math.min(HIGH, (P.main ? T.ceil : P.ceil) - 2.3) : HIGH); c.vy = clamp((want - c.y) * 3.4, -12, 9) + climb; c.y = Math.max(g, c.y + c.vy * dt); c.air = true;
+  } else if (c.air || c.y > g + .4) { c.vy -= 26 * dt; if (S.fly) c.vy = Math.max(c.vy, climb - 10); c.y += c.vy * dt; if (c.y <= g) { if (c.air && c.vy < climb - 5) ev.push({ e: 'land', i, hit: climb - c.vy }); c.y = g; c.vy = climb; c.air = false; } else c.air = c.y > g + .12; }
+  else { const next = c.vy - 26 * dt; if (climb < next - .1 && sp > 20 && c.path === old && !S.fly) { c.vy = next; c.y += next * dt; c.air = c.y > g + .12; } else { c.y += (g - c.y) * Math.min(1, dt * 30); if (c.y < g - .15) c.y = g - .15; c.vy = climb; } }
+  if (c.flips && !c.air && !flying) { c.boost = Math.max(c.boost, .4 * Math.min(3, c.flips)); ev.push({ e: 'stunt', i, n: c.flips }); c.flips = 0; }
   if (P.main) for (const [n, p] of T.boosts.entries()) { const a = (at.i - p.i + T.N) % T.N; if (a < 5 && Math.abs(at.d - p.d) < 2.7 && !c.air && c.v > 3) { if (c.pad !== n) { c.pad = n; ev.push({ e: 'pad', i }); } c.boost = Math.max(c.boost, 1.15); } else if (c.pad === n && a > 8) c.pad = null; }
   c.offroad = rough && !c.air; c.mud = mud; c.wrong = human && Math.cos(turn(along - c.yaw)) < -.35 && sp > 3;
   // Parked against something and going nowhere: put it back in the middle of the road.
@@ -130,14 +142,14 @@ function drive(G, T, c, i, dt, inp, ev) {
   if (c.time === null) {
     const lap = Math.floor(c.done / T.len); if (lap > c.lap - 1 && c.done > 0) {
       if (c.lap > 0) { const t = G.clock - c.lapAt; c.laps.push(t); ev.push({ e: 'lap', i, lap: lap + 1, t }); } c.lapAt = G.clock; c.lap = lap + 1; c.picked = '';
-      if (lap >= G.laps) { c.time = G.clock; c.lap = G.laps; c.items = []; c.pilot = 0; ev.push({ e: 'finish', i, place: 1 + G.cars.filter(o => o !== c && o.time !== null).length }); if (!c.bot && G.ends === null) G.ends = G.clock + 30; if (!G.cars.some(o => !o.bot && o.time === null)) G.ends = Math.min(G.ends ?? 1e9, G.clock + 4); }
+      if (lap >= G.laps) { c.time = G.clock; c.lap = G.laps; c.items = []; c.pilot = 0; c.fly = 0; ev.push({ e: 'finish', i, place: 1 + G.cars.filter(o => o !== c && o.time !== null).length }); if (!c.bot && G.ends === null) G.ends = G.clock + 30; if (!G.cars.some(o => !o.bot && o.time === null)) G.ends = Math.min(G.ends ?? 1e9, G.clock + 4); }
     }
   }
 }
 // Back in the middle of the road. After a fall it's the start of the bridge, or the main road for a second try.
 export function reset(T, c, fell) {
   let P = T.paths[c.path], i = c.at.i; if (fell && !P.main) { const s = progress(P, i, 0); i = P.from - 4; P = T; c.path = 0; c.done += progress(T, i) - s; c.plan.bridge = 0; }
-  const d = clamp(c.at.d, -P.half * .5, P.half * .5) * (fell ? 0 : 1); i = (i + P.N) % P.N; Object.assign(c, { x: P.x[i] - P.tz[i] * d, z: P.z[i] + P.tx[i] * d, yaw: Math.atan2(P.tx[i], P.tz[i]), v: 6, side: 0, vy: 0, air: false, stuck: 0, drift: 0, charge: 0, fall: 0, spin: 0, safe: Math.max(c.safe, 1.5), at: { i, f: 0, d } }); c.y = height(P, c.at);
+  const d = clamp(c.at.d, -P.half * .5, P.half * .5) * (fell ? 0 : 1); i = (i + P.N) % P.N; Object.assign(c, { x: P.x[i] - P.tz[i] * d, z: P.z[i] + P.tx[i] * d, yaw: Math.atan2(P.tx[i], P.tz[i]), v: 6, side: 0, vy: 0, air: false, fly: 0, flip: 0, flips: 0, stuck: 0, drift: 0, charge: 0, fall: 0, spin: 0, safe: Math.max(c.safe, 1.5), at: { i, f: 0, d } }); c.y = height(P, c.at);
 }
 
 // ---- Weapons ----
@@ -160,7 +172,7 @@ function arms(G, T, dt, ev) {
     if (P.main) { for (const f of T.forks) if (t && t.path && T.paths[t.path].fork === f && s.s >= f.a && s.s - go / P.ds < f.a + 1) { s.path = t.path; s.s -= f.a; } s.s %= T.N; } else if (s.s >= P.N - 1) { s.s = P.to + s.s - P.N + 1; s.path = 0; }
     const Q = T.paths[s.path], i = Math.floor(s.s) % Q.N, j = Q.main ? (i + 1) % Q.N : Math.min(Q.N - 1, i + 1), f = s.s % 1; if (t && t.path === s.path) s.d += (t.at.d - s.d) * Math.min(1, dt * 7); s.d = clamp(s.d, -Q.half, Q.half);
     s.x = Q.x[i] + (Q.x[j] - Q.x[i]) * f - Q.tz[i] * s.d; s.z = Q.z[i] + (Q.z[j] - Q.z[i]) * f + Q.tx[i] * s.d; s.y = Q.y[i] + (Q.y[j] - Q.y[i]) * f + s.d * Q.bank[i] + .8; s.yaw = Math.atan2(Q.tx[i], Q.tz[i]);
-    for (const [n, c] of G.cars.entries()) if (n !== s.by && c.path === s.path && c.time === null && Math.abs(c.x - s.x) + Math.abs(c.z - s.z) < 3.6 && Math.abs(c.y - s.y) < 4) { spin(G, c, s.by, 'bolt', ev); s.life = 0; ev.push({ e: 'zap', x: s.x, y: s.y, z: s.z }); break; }
+    for (const [n, c] of G.cars.entries()) if (n !== s.by && c.path === s.path && c.time === null && Math.abs(c.x - s.x) + Math.abs(c.z - s.z) < 3.6 && Math.abs(c.y - s.y) < 3) { spin(G, c, s.by, 'bolt', ev); s.life = 0; ev.push({ e: 'zap', x: s.x, y: s.y, z: s.z }); break; }
   } G.shots = G.shots.filter(s => s.life > 0);
   for (const s of G.slicks) { s.life -= dt; s.age += dt; const P = T.paths[s.path], x = P.x[s.i] - P.tz[s.i] * s.d, z = P.z[s.i] + P.tx[s.i] * s.d; for (const [n, c] of G.cars.entries()) if ((n !== s.by || s.age > 1.5) && c.path === s.path && !c.air && c.time === null && Math.hypot(c.x - x, c.z - z) < 2.7 && c.safe <= 0) { spin(G, c, s.by, 'slick', ev); s.life = 0; break; } } G.slicks = G.slicks.filter(s => s.life > 0);
 }

@@ -32,5 +32,6 @@ export const fire = make(k => FIRE[k]?.());
 export const box = make(() => [659, 880, 1175].forEach((f, i) => tone(f, i * .06, .2, .11, 'triangle')));
 export const zapped = make(() => { tone(700, 0, .9, .15, 'sawtooth', 70); hiss(1800, 1, .5, .3, 0, 400); });
 export const pilot = make(() => [523, 784].forEach((f, i) => tone(f, i * .13, .5, .14)));
+export const flip = make(() => { hiss(900, 1.4, .6, .28, 0, 2600); tone(330, 0, .6, .07, 'triangle', 990); });
 export const pilotReady = make(() => tone(784, 0, .4, .08));
 export const fell = make(() => { tone(900, 0, 1.1, .13, 'sine', 110); hiss(500, .5, .9, .3, 1); });
