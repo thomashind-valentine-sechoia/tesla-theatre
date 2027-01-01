@@ -8,6 +8,7 @@ import { makeStage, COLORS, INK } from './stage.js';
 import { connect, random } from '../verba/link.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -180,7 +181,7 @@ function lobby() {
 }
 const start = () => {
   if (st.g) st.people = st.g.players.map(({ pid, name, c, away }) => ({ pid, name, c, away })).filter(p => !p.away || st.g.players.every(q => q.away));
-  st.g = E.newGame(st.people, st.set, bank, read('quiz-used') ?? []); paused = false; seats(); changed();
+  st.g = E.newGame(st.people, st.set, bank, read('quiz-used') ?? []); played('quiz'); paused = false; seats(); changed();
 };
 const toLobby = () => { st.people = st.g.players.map(({ pid, name, c, away }) => ({ pid, name, c, away })); st.g = null; sfx.stopClip(); save(); seats(); draw(); tellAll(); };
 const leave = () => { location.href = '../'; };

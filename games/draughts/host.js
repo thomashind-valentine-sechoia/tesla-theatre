@@ -2,6 +2,7 @@
 import { WHITE, BLACK, newGame, legal, apply, count } from './engine.js';
 import { h, button, pop } from '../verba/rack.js';
 import * as sfx from '../verba/sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -58,7 +59,7 @@ function takeBack() {
 }
 async function settle(moving) { const me = ++run; busy = true; draw(); await moving; if (me !== run) return; busy = false; draw(); show(); if (phase() === 'play' && cars(G.st.turn)) carTurn(); }
 function begin() {
-  G.st = newGame(); G.hist = []; G.last = []; sel = null; save();
+  played('draughts'); G.st = newGame(); G.hist = []; G.last = []; sel = null; save();
   settle(Promise.all([stage.seat(), stage.set(G.st.b, { turned: G.me === BLACK })]));
 }
 const again = () => { if (G.solo) { G.me = -G.me; G.wins = { 1: G.wins[-1], '-1': G.wins[1] }; } begin(); };     // solo players swap colours

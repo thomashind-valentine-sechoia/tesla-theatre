@@ -1,5 +1,6 @@
 import { SCENES } from './scenes.js';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -34,7 +35,7 @@ function title() {
 }
 
 // ---- A round ----
-const begin = i => { st.g = { scene: i, seed: 0, level: st.level, players: st.players, found: {}, ms: 0, hints: 0, points: Array(st.players).fill(0), played: [], total: 0 }; open(i); };
+const begin = i => { played('elon'); st.g = { scene: i, seed: 0, level: st.level, players: st.players, found: {}, ms: 0, hints: 0, points: Array(st.players).fill(0), played: [], total: 0 }; open(i); };
 async function open(i, again) {
   const g = st.g, s = SCENES[i]; if (!again) { Object.assign(g, { scene: i, seed: Math.floor(Math.random() * 1e9), found: {}, ms: 0, hints: 0 }); g.played.push(i); } save(); sfx.whoosh();
   if (again && race()) for (const id in g.found) if (g.found[id] < 0) delete g.found[id];   // found, but nobody had claimed it yet

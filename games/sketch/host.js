@@ -7,6 +7,7 @@ import { makeStage } from './stage.js';
 import { connect, random } from '../verba/link.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -212,7 +213,7 @@ function panel() {
   side.replaceChildren(...out);
 }
 const back = () => { if (st.g) st.people = st.g.players.map(({ pid, name, c }) => ({ pid, name, c })); };
-function start() { back(); if (!st.people.length) return; st.gallery = []; paused = false; show = null; st.g = E.newGame(st.people, { rounds: st.rounds, car: carToo() }, random(6)); fresh(); layout(); }
+function start() { back(); if (!st.people.length) return; st.gallery = []; paused = false; show = null; st.g = E.newGame(st.people, { rounds: st.rounds, car: carToo() }, random(6)); played('sketch'); fresh(); layout(); }
 function lobby() { back(); st.g = null; st.ink = []; st.gallery = []; script = null; show = null; stage.turn(); changed(); layout(); }
 const leave = () => { location.href = '../'; };
 const pop = $('#pop'), open = (title, fill) => { const p = !!g() && g().phase !== 'over'; if (p !== paused) { paused = p; tellAll(); } const c = h('div'); c.setAttribute('role', 'dialog'); c.append(h('h2', '', title)); fill(c); c.append(button('Close', '', close)); pop.replaceChildren(c); pop.hidden = false; }, close = () => { pop.hidden = true; if (paused) { paused = false; tellAll(); } };

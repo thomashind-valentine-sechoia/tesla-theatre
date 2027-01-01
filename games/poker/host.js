@@ -5,6 +5,7 @@ import { decide, toSwap, dropWhich, winning } from './bot.js';
 import { connect, random } from '../verba/link.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -187,7 +188,7 @@ function chooser() {
   show('', c => { c.className = 'wide'; draw(c); }, true);
 }
 async function begin(quick) { busy = false; inbox = []; skip = false; odds = null; sent = []; put(); built = ''; stage.seats(st.g.players.length); panel(); title(); await stage.play(quick); run(); }
-const start = () => { if (st.g) st.people = back(); st.g = E.newGame(st.people, st.opts); save(); begin(); };
+const start = () => { if (st.g) st.people = back(); st.g = E.newGame(st.people, st.opts); played('poker'); save(); begin(); };
 const back = () => st.g.players.map(({ pid, name, bot }) => ({ pid, name, bot }));
 const lobby = () => { loop++; kick?.(); st.people = back(); st.g = null; put(); busy = false; odds = null; sent = []; title(); tags(); stage.lobby(); save(); panel(); tellAll(); };
 const finish = () => { busy = false; put(); odds = null; sent = []; save(); title(); tags(); stage.turn(-1); stage.clear(true); stage.lobby(); panel(); tellAll(); sfx.fanfare(); stage.burst(0, 0, 120); };

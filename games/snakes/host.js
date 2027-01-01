@@ -4,6 +4,7 @@ import { LOOK } from './pieces.js';
 import { connect, random } from '../verba/link.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -150,7 +151,7 @@ const taken = i => { const p = st.people[i]; show(p.name, c => c.append(button('
 const reset = () => { epoch++; thought++; shaking = null; settling = false; finger = null; if (held) { clearInterval(held.t); held = null; act.classList.remove('down'); } stage.shake(null); clearTimeout(sayT); $('#say').replaceChildren(); };
 const stay = () => st.g.players.filter(p => !p.out).map(({ pid, name, piece, by }) => ({ pid, name, piece, by }));
 const setUp = () => { stage.setBoard(g().board); stage.setPieces(g().players); stage.sync(g()); };
-const start = () => { if (st.g) st.people = stay(); if (st.people.length < 2) return lobby(); reset(); const first = st.g?.over?.i ? 1 : 0; if (first) st.people.push(st.people.shift()); st.g = E.newGame(st.people, Math.floor(Math.random() * 1e9)); setUp(); changed(); };
+const start = () => { if (st.g) st.people = stay(); if (st.people.length < 2) return lobby(); reset(); const first = st.g?.over?.i ? 1 : 0; if (first) st.people.push(st.people.shift()); st.g = E.newGame(st.people, Math.floor(Math.random() * 1e9)); played('snakes'); setUp(); changed(); };
 const lobby = () => { if (st.g) st.people = stay(); reset(); st.g = null; seat_(); stage.mark(null); stage.view('lobby'); save(); panel(); tellAll(); };
 const leave = () => { location.href = '../'; };
 const help = () => show('How to play', c => ['Start on the beach and race to square 100 at the summit. The board is different every game.', 'On your turn, shake your phone. The die keeps tumbling until you stop. If your phone can’t sense shaking, hold the die on it and let go.', 'Then drag your piece to the glowing square, on your phone or on this screen, or tap Go.', 'Land at the foot of a ladder and you climb it. Land on a snake’s head or the top of a slide and down you go.', 'A six gives you another roll. Roll too many at the top and you walk back down by the extra.'].forEach(t => c.append(h('p', '', t))));

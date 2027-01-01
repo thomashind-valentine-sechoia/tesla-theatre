@@ -5,6 +5,7 @@ Static pages for the Tesla browser, with no build step.
 - `index.html` is the home screen, with Theatre and Arcade. Its pictures are 3D renders in `home/`.
 - `theatre/` is the streaming launcher.
 - `games/` is the Arcade.
+- `stats/` counts plays of each game on a private dashboard. It runs on Cloudflare, not as part of these pages.
 
 ## Theatre
 

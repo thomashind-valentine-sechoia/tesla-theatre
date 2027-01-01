@@ -1,0 +1,11 @@
+{
+  // The play counter and its private dashboard. See README.md.
+  "name": "arcade-plays",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "plays.sechoia.com", "custom_domain": true }],
+  "rules": [{ "type": "Text", "globs": ["**/*.html"] }],
+  "d1_databases": [{ "binding": "DB", "database_name": "arcade-plays" }]
+}

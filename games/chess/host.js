@@ -3,6 +3,7 @@ import { WHITE, BLACK, newGame, apply, from, to, promo, victim, rookMove } from 
 import { picture } from './shapes.js';
 import { h, button, pop } from '../verba/rack.js';
 import * as sfx from '../verba/sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -63,7 +64,7 @@ function takeBack() {
 }
 const lay = o => stage.set(st.P.b, st.taken, { back: last(), turned: G.me === BLACK, ...o });
 async function settle(moving) { const me = ++run; busy = true; draw(); await moving; if (me !== run) return; busy = false; if (st.check) stage.alarm(king(turn())); draw(); show(); if (phase() === 'play' && cars(turn())) carTurn(); }
-function begin() { G.on = true; G.moves = []; G.agreed = null; st = newGame(); sel = null; save(); settle(Promise.all([stage.seat(), lay()])); }
+function begin() { played('chess'); G.on = true; G.moves = []; G.agreed = null; st = newGame(); sel = null; save(); settle(Promise.all([stage.seat(), lay()])); }
 const again = () => { if (G.solo) { G.me = -G.me; G.wins = { 1: G.wins[-1], '-1': G.wins[1] }; } begin(); };     // solo players swap colours
 const lobby = () => { run++; busy = false; Object.assign(G, { on: false, moves: [], agreed: null, wins: { 1: 0, '-1': 0 } }); if (!G.solo) G.me = WHITE; st = newGame(); sel = null; save(); lay(); stage.lobby(); draw(); };
 function shout(text, p) {

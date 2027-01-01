@@ -4,6 +4,7 @@ import { connect, random } from './link.js';
 import { playerView, h, button, pop, letters } from './rack.js';
 import * as sfx from './sound.js';
 import qrcode from './vendor/qrcode.mjs';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -205,7 +206,7 @@ const addLocal = () => pop(document.body, 'Who’s playing on this screen?', (ca
 });
 const start = () => begin(st.people, 0);
 async function begin(list, first) {
-  st.people = list.map(({ pid, name, local }) => ({ pid, name, local })); st.n = Date.now(); st.g = newGame(st.people, first);
+  st.people = list.map(({ pid, name, local }) => ({ pid, name, local })); st.n = Date.now(); st.g = newGame(st.people, first); played('verba');
   views.clear(); save(); draw(); tellAll();
   busy = true; await stage.show(EMPTY); busy = false; draw(); turnToSeat();
 }

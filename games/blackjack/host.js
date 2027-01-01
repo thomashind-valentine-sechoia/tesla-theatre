@@ -4,6 +4,7 @@ import { BACK, chipCanvas } from './cards.js';
 import { connect, random } from '../verba/link.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -109,7 +110,7 @@ async function act(i, what) {
   if (what === 'double') { speak('Doubling down', 1500); await stage.pile(i, e.h, p.hands[e.h].bet, p.hands.length); } if (what === 'split') { speak('Splitting', 1500); await stage.split(i, e.h, g()); } if (what === 'stand') sfx.tap(); if (me !== run) return; running = false; go();
 }
 function begin() {
-  const list = (st.g ? st.g.players : st.people).map(({ pid, name, local }) => ({ pid, name, local })); if (!list.length) return; run++; running = false; clearTimeout(timer); st.g = E.newGame(list, st.rounds); called = ''; save(); stage.sync(g()); draw(); stage.wide(1500); open(); tellAll();
+  const list = (st.g ? st.g.players : st.people).map(({ pid, name, local }) => ({ pid, name, local })); if (!list.length) return; run++; running = false; clearTimeout(timer); st.g = E.newGame(list, st.rounds); played('blackjack'); called = ''; save(); stage.sync(g()); draw(); stage.wide(1500); open(); tellAll();
 }
 function lobby() { run++; running = false; clearTimeout(timer); if (st.g) st.people = everyone().map(({ pid, name, local }) => ({ pid, name, local })); st.g = null; say.hidden = true; stage.sync(E.newGame(st.people, 0)); stage.unfocus(); stage.lobby(); save(); draw(); tellAll(); }
 async function finish() { draw(); tellAll(); stage.unfocus(); stage.lobby(); stage.face('happy', 6000); sfx.fanfare(); const r = E.ranking(g()); speak(r.length > 1 && r[0].n === r[1].n ? 'It’s a tie!' : `Congratulations, ${name(r[0].i)}!`, 9000); stage.burst(null, 200); await wait(700); stage.burst(null, 140); }

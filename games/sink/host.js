@@ -4,6 +4,7 @@ import { COLORS } from './stage.js';
 import { connect, random } from '../verba/link.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -166,7 +167,7 @@ function panel() {
   side.replaceChildren(...out);
 }
 const crew = () => st.g.players.filter(p => !p.gone).map(({ pid, name, bot }) => ({ pid, name, bot }));
-const start = () => { if (st.g) { st.people = crew(); if (st.people.length < 2) return lobby(); } st.g = E.newGame(st.people, st.mode); st.g.id = random(6); bots = []; said = tagged = ''; shown = ''; paused = false; stage.islands(st.people.length); changed(); };
+const start = () => { if (st.g) { st.people = crew(); if (st.people.length < 2) return lobby(); } st.g = E.newGame(st.people, st.mode); played('sink'); st.g.id = random(6); bots = []; said = tagged = ''; shown = ''; paused = false; stage.islands(st.people.length); changed(); };
 const lobby = () => { st.people = crew(); st.g = null; shown = ''; put(''); cut(); stage.islands(st.people.length); stage.view('lobby', -1, .33); save(); panel(); tellAll(); };
 const leave = () => { location.href = '../'; };
 const pop = $('#pop'), show = (title, fill) => { paused = !!g(); const c = h('div'); c.setAttribute('role', 'dialog'); c.append(h('h2', '', title)); fill(c); c.append(button('Close', '', close)); pop.replaceChildren(c); pop.hidden = false; }, close = () => { pop.hidden = true; paused = false; };

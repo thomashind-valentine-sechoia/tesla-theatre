@@ -4,6 +4,7 @@ import { connect, random } from '../verba/link.js';
 import { listener } from '../race/direct.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -127,8 +128,8 @@ addEventListener('pointermove', e => { const a = swipes.get(e.pointerId); if (!a
 addEventListener('pointerup', e => { const a = swipes.get(e.pointerId); swipes.delete(e.pointerId); if (a && !a.done) flick('u'); }); addEventListener('pointercancel', e => swipes.delete(e.pointerId));
 document.addEventListener('contextmenu', e => e.preventDefault());
 function start(local) {
-  if (!stage || (G && G.phase !== 'over')) return; if (typeof local === 'string') { G = E.newGame({ people: [{ pid: 'here', name: 'You', seat: 0, animal: local }], seed: Math.random() * 2 ** 32 }); G.local = local; fresh(); say('Swipe to hop', 3.5); save(); panel(); return tellAll(); }
-  if (!st.people.length) return; for (const p of st.people.filter(p => !on(p))) if (st.people.length > 1) { st.people.splice(st.people.indexOf(p), 1); lines.drop(p.pid); } G = E.newGame({ people: st.people, seed: dev && +new URLSearchParams(location.search).get('seed') || Math.random() * 2 ** 32 }); fresh(); save(); panel(); tellAll();
+  if (!stage || (G && G.phase !== 'over')) return; if (typeof local === 'string') { G = E.newGame({ people: [{ pid: 'here', name: 'You', seat: 0, animal: local }], seed: Math.random() * 2 ** 32 }); G.local = local; played('dodge'); fresh(); say('Swipe to hop', 3.5); save(); panel(); return tellAll(); }
+  if (!st.people.length) return; for (const p of st.people.filter(p => !on(p))) if (st.people.length > 1) { st.people.splice(st.people.indexOf(p), 1); lines.drop(p.pid); } G = E.newGame({ people: st.people, seed: dev && +new URLSearchParams(location.search).get('seed') || Math.random() * 2 ** 32 }); played('dodge'); fresh(); save(); panel(); tellAll();
 }
 const lobby = () => { G = null; fresh(); panel(); tellAll(); }, leave = () => { location.href = '../'; };
 const pop = $('#pop'), show = (title, fill) => { paused = !!G; sfx.engine(0); const c = h('div'); c.setAttribute('role', 'dialog'); c.append(h('h2', '', title)); fill(c); c.append(button('Close', '', close)); pop.replaceChildren(c); pop.hidden = false; tellAll(); }, close = () => { pop.hidden = true; paused = false; last = 0; tellAll(); };

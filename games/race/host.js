@@ -6,6 +6,7 @@ import { listener } from './direct.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
 import { icon } from './icons.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -143,7 +144,7 @@ function panel() {
 }
 async function start() {
   if (loading || !st.people.length || !stage) return; for (const p of st.people.filter(p => !on(p))) if (st.people.length > 1) st.people.splice(st.people.indexOf(p), 1);
-  G = null; panel(); await build(); notes.clear(); G = E.newRace({ people: st.people, id: st.id, laps: st.laps, rivals: st.rivals }); paused = false; stage.cut(); stage.lights(0); shout(''); told = ''; save(); panel(); tellAll();
+  G = null; panel(); await build(); notes.clear(); G = E.newRace({ people: st.people, id: st.id, laps: st.laps, rivals: st.rivals }); played('race'); paused = false; stage.cut(); stage.lights(0); shout(''); told = ''; save(); panel(); tellAll();
 }
 const lobby = () => { G = null; paused = false; shout(''); stage.cut(); panel(); tellAll(); }, leave = () => { location.href = '../'; };
 const pop = $('#pop'), show = (title, fill) => { paused = !!G; const c = h('div'); c.setAttribute('role', 'dialog'); c.append(h('h2', '', title)); fill(c); c.append(button('Close', '', close)); pop.replaceChildren(c); pop.hidden = false; tellAll(); }, close = () => { pop.hidden = true; paused = false; last = 0; tellAll(); };

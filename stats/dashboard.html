@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Arcade plays</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Figtree;src:url(https://teslatainment.sechoia.com/games/verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--bg:#e3e5e8;--card:#fff;--ink:#17191c;--dim:#50555c;--line:#dfe2e6;--bar:#2f5fe0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1012;--card:#1a1c1f;--ink:#f2f3f5;--dim:#a9aeb6;--line:#30343a;--bar:#5b82ee}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.35 Figtree,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:clamp(16px,3vw,40px);display:grid;gap:16px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,40px);font-weight:500;letter-spacing:-.02em}
+h2{font-size:18px;font-weight:600}
+header,.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+button{font:inherit;color:inherit;border:0;background:none;min-height:44px;padding:0 16px;border-radius:11px;cursor:pointer}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border-radius:18px;padding:clamp(16px,2vw,24px)}
+.card p,.dim{color:var(--dim)}
+.tiles b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:600;margin-top:4px}
+#plot{position:relative;height:230px;margin:22px 0 26px 40px;border-bottom:1px solid var(--line)}
+#plot .grid{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+#plot .grid span{position:absolute;right:100%;top:-.7em;margin-right:10px;color:var(--dim);font-size:13px}
+#cols{position:absolute;inset:0;display:flex}
+.col{flex:1;position:relative;outline-offset:-3px}
+.col i{position:absolute;bottom:0;left:50%;width:min(24px,calc(100% - 2px));transform:translateX(-50%);background:var(--bar);border-radius:4px 4px 0 0}
+.col:hover i,.col:focus i{filter:brightness(1.18)}
+.col span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:7px;color:var(--dim);font-size:13px;white-space:nowrap}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);border-radius:9px;padding:6px 11px;font-size:14px;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th{text-align:left;color:var(--dim);font-weight:500;font-size:14px;padding:6px 0}
+td{padding:9px 0;border-top:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){width:46%;padding-right:24px}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+td:last-child{color:var(--dim)}
+.bar{display:flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums}
+.bar i{height:18px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}
+@media(max-width:640px){.tiles{grid-template-columns:1fr 1fr;gap:12px}.seg{width:100%}.seg button{flex:1 0 auto;padding:0 6px;font-size:15px}th,td{padding-right:10px}th:nth-child(2),td:nth-child(2){width:32%}td:last-child{font-size:14px;white-space:normal}th:last-child,td:last-child{padding-right:0}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Arcade plays</h1><button id="again">Refresh</button></header>
+  <p id="note" role="status">Loading your counts</p>
+  <section class="tiles" id="tiles" hidden></section>
+  <div class="seg" id="seg" hidden></div>
+  <section class="card" id="when" hidden><h2></h2><div id="plot"><div id="grid"></div><div id="cols"></div><div id="tip" hidden></div></div></section>
+  <section class="card" id="which" hidden><h2>Plays by game</h2><table><thead><tr><th>Game</th><th>Plays</th><th>Last played</th></tr></thead><tbody></tbody></table></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), h = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const num = n => n.toLocaleString('en-GB'), many = n => `${num(n)} ${n === 1 ? 'play' : 'plays'}`, date = (d, o) => d.toLocaleDateString('en-GB', o);
+const RANGES = { '7 days': 7, '30 days': 30, '12 months': 0, 'All time': 0 };
+let data, range = '30 days';
+
+const day = (back = 0) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back); };
+const month = (back = 0) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() - back); };
+const since = from => data.hours.filter(r => r[1] * 36e5 >= from);
+const sum = rows => rows.reduce((a, r) => a + r[2], 0);
+
+function buckets() {                             // oldest first: [start, axis label, full label]
+  const n = RANGES[range];
+  if (n) return Array.from({ length: n }, (_, i) => { const d = day(n - 1 - i); return [d, date(d, n === 7 ? { weekday: 'short' } : { day: 'numeric', month: 'short' }), date(d, { weekday: 'long', day: 'numeric', month: 'long' })]; });
+  const first = new Date(Math.min(Date.now(), ...data.hours.map(r => r[1] * 36e5))), now = new Date();
+  const count = range === '12 months' ? 12 : Math.max(6, (now.getFullYear() - first.getFullYear()) * 12 + now.getMonth() - first.getMonth() + 1);
+  return Array.from({ length: count }, (_, i) => { const d = month(count - 1 - i); return [d, date(d, count > 12 ? { month: 'short', year: '2-digit' } : { month: 'short' }), date(d, { month: 'long', year: 'numeric' })]; });
+}
+function ago(at) {
+  if (!at) return 'Not yet';
+  const d = new Date(at), time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return d >= day() ? `Today, ${time}` : d >= day(1) ? `Yesterday, ${time}` : date(d, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function draw() {
+  $('#tiles').replaceChildren(...[['Today', day()], ['Last 7 days', day(6)], ['Last 30 days', day(29)], ['All time', 0]].map(([l, from]) => { const c = h('div', undefined, 'card'); c.append(h('p', l), h('b', num(sum(since(from))))); return c; }));
+  $('#seg').replaceChildren(...Object.keys(RANGES).map(k => { const b = h('button', k); b.setAttribute('aria-pressed', k === range); b.onclick = () => { range = k; draw(); }; return b; }));
+
+  const B = buckets(), rows = since(+B[0][0]), n = B.map(() => 0);
+  for (const r of rows) { let i = B.length - 1; while (i > 0 && B[i][0] > r[1] * 36e5) i--; n[i] += r[2]; }
+  const most = Math.max(...n, 1), raw = most / 4, p = 10 ** Math.floor(Math.log10(raw)), step = Math.max(1, [1, 2, 5, 10].map(x => x * p).find(x => x >= raw)), top = Math.ceil(most / step) * step;
+  $('#when h2').textContent = RANGES[range] ? 'Plays each day' : 'Plays each month';
+  $('#grid').replaceChildren(...Array.from({ length: top / step + 1 }, (_, i) => { const g = h('div', undefined, 'grid'); g.style.bottom = `${i * step / top * 100}%`; g.append(h('span', num(i * step))); return g; }));
+  const every = Math.ceil(B.length / Math.max(2, Math.floor($('#plot').clientWidth / 64))), tip = $('#tip'); tip.hidden = true;
+  $('#cols').replaceChildren(...B.map(([, short, full], i) => {
+    const c = h('div', undefined, 'col'), bar = h('i'); bar.style.height = `${n[i] / top * 100}%`; c.append(bar); c.tabIndex = 0; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${full}: ${many(n[i])}`);
+    if ((B.length - 1 - i) % every === 0) c.append(h('span', short));
+    c.onpointerenter = c.onfocus = () => { tip.textContent = `${full}: ${many(n[i])}`; tip.hidden = false; const w = tip.offsetWidth / 2, W = $('#plot').clientWidth; tip.style.left = `${Math.max(w - 40, Math.min(W - w, c.offsetLeft + c.offsetWidth / 2))}px`; tip.style.top = `${(1 - n[i] / top) * 230 - 8}px`; };
+    c.onpointerleave = c.onblur = () => { tip.hidden = true; };
+    return c;
+  }));
+
+  const by = Object.fromEntries(Object.keys({ ...data.names, ...data.last }).map(k => [k, 0])); for (const r of rows) by[r[0]] += r[2];
+  const big = Math.max(...Object.values(by), 1), title = k => data.names[k] ?? k[0].toUpperCase() + k.slice(1);
+  $('#which tbody').replaceChildren(...Object.entries(by).sort((a, b) => b[1] - a[1] || title(a[0]).localeCompare(title(b[0]))).map(([k, v]) => {
+    const tr = h('tr'), td = h('td'), b = h('div', undefined, 'bar'), i = h('i'); i.style.width = `calc((100% - 52px) * ${v / big})`; if (v) b.append(i); b.append(h('span', num(v))); td.append(b); tr.append(h('td', title(k)), td, h('td', ago(data.last[k]))); return tr;
+  }));
+}
+async function load() {
+  const note = $('#note');
+  try {
+    const r = await fetch('/dashboard/data', { redirect: 'error' }); if (!r.ok) throw 0;
+    data = await r.json(); for (const id of ['tiles', 'seg', 'when', 'which']) $('#' + id).hidden = false;
+    note.hidden = data.hours.length > 0; note.textContent = 'No plays yet. The first one appears here when someone starts a game.'; draw();
+  } catch { note.hidden = false; note.textContent = 'The counts didn’t load. Reload the page to sign in again.'; }
+}
+$('#again').onclick = load; addEventListener('resize', () => data && draw()); load();
+</script>
+</body>
+</html>

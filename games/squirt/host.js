@@ -5,6 +5,7 @@ import { COLORS } from './stage.js';
 import { connect, random } from '../verba/link.js';
 import qrcode from '../verba/vendor/qrcode.mjs';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -187,7 +188,7 @@ function panel() {
 const start = () => {
   if (st.g) st.people = st.g.players.map(({ pid, name, bot }) => ({ pid, name, bot }));
   const w = pick(st.level, st.recent ??= []); st.recent.push(w); st.recent = st.recent.slice(-60);
-  st.g = E.newGame(st.people, st.level, w); bots = []; drawn = said = phase = ''; flashed = 0; flashing = null; paused = false; changed();
+  st.g = E.newGame(st.people, st.level, w); played('squirt'); bots = []; drawn = said = phase = ''; flashed = 0; flashing = null; paused = false; changed();
 };
 const lobby = () => { st.people = st.g.players.map(({ pid, name, bot }) => ({ pid, name, bot })); st.g = null; put('', ''); stage.view('lobby', -1, .33); save(); panel(); tellAll(); };
 const leave = () => { location.href = '../'; };

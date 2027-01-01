@@ -1,5 +1,6 @@
 import { W, H, read, think } from './engine.js';
 import * as sfx from './sound.js';
+import { played } from '../plays.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 if (location.protocol === 'http:' && !dev) location.protocol = 'https:';
@@ -60,6 +61,7 @@ async function undo() {
   busy = false; draw(); next();
 }
 async function begin(g) {
+  played('four');
   const mine = ++epoch, was = st.g; busy = true; st.g = g; col = 3; save(); draw();
   if (was) await stage.empty(); else { await stage.show(read(g).cells); }
   if (mine !== epoch) return;
