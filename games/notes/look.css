@@ -1,0 +1,15 @@
+@font-face{font-family:Shrikhand;src:url(art/shrikhand.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(../verba/fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--plum:#3a1526;--deep:#280d1a;--cream:#fff4dc;--dim:#e0bfae;--gold:#ffc928;--coral:#ffb394;--ink:#2a0e1b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;color:var(--cream);background:var(--coral);font:500 19px/1.35 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+h1,h2,p{margin:0}
+h1,h2{font-family:Shrikhand,Figtree,serif;font-weight:400}
+button,.b{font:700 19px/1.1 Figtree,sans-serif;color:var(--cream);border:0;cursor:pointer;touch-action:manipulation;min-height:56px;padding:0 16px;border-radius:12px;background:#ffffff1f;display:inline-grid;place-items:center;text-decoration:none;text-align:center}
+button:active,.b:active{background:#ffffff38}
+.go{background:var(--gold);color:var(--ink)}.go:active{background:#ffdb70}
+button:disabled{opacity:.5;cursor:default}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#ffffff14;border-radius:14px;padding:4px}.pick button{min-height:50px;background:none;padding:0 6px;font-size:18px;border-radius:10px}.pick [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

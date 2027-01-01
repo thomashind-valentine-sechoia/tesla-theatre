@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Hole Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffb394">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="look.css">
+<style>
+html,body{overscroll-behavior:none}
+#c{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:block}
+#title{position:fixed;left:clamp(20px,2.6vw,48px);top:clamp(12px,2.4vh,32px);font-size:clamp(46px,6.6vw,124px);line-height:1;white-space:nowrap;color:var(--plum);pointer-events:none}
+#panel{position:fixed;inset:0 0 0 auto;width:clamp(350px,35vw,590px);background:var(--plum);padding:clamp(14px,2.2vh,30px) clamp(18px,1.9vw,34px);display:flex;flex-direction:column;gap:clamp(9px,1.4vh,16px);overflow:auto;scrollbar-width:none}
+#panel>*{flex:none}#panel .grow{flex:1 0 0}
+#panel h2{font-size:clamp(32px,3.3vw,60px);line-height:1;overflow-wrap:anywhere}
+#panel p{color:var(--dim);text-wrap:pretty}
+.join{display:grid;grid-template-columns:clamp(140px,22vh,260px) minmax(0,1fr);gap:18px;align-items:center}.join p{overflow-wrap:anywhere}
+#qr{background:#fff;border-radius:12px;padding:8px}#qr svg{display:block;width:100%;height:auto}
+.code{font-weight:800;color:var(--cream);letter-spacing:.05em;white-space:nowrap}
+#seats{display:grid;gap:8px;margin:0;padding:0;list-style:none}#seats.four{grid-template-columns:1fr 1fr}
+.seat{background:#ffffff14;border-radius:12px;min-height:54px;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding-left:12px}
+.seat i{width:30px;height:30px;border-radius:50%;background:var(--c)}
+.seat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}.seat small{display:block;font:500 15px/1.2 Figtree;color:var(--dim)}
+.seat strong{font:400 clamp(22px,2vw,34px)/1 Shrikhand;padding-right:16px}
+.seat button{min-height:50px;min-width:46px;padding:0;background:none}
+.seat.free{color:var(--dim);grid-template-columns:1fr;background:none;border:2px dashed #ffffff2e}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;justify-items:start;text-align:left;width:100%}.song span{color:var(--dim);font-weight:500}.song b{justify-self:end}
+#panel .go{min-height:68px;font-size:24px}
+#menu{position:fixed;right:14px;top:14px;background:var(--plum);z-index:2}
+#line{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100vw - 260px);background:var(--plum);border-radius:16px;padding:7px 24px 9px;font:400 clamp(24px,2.7vw,46px)/1.15 Shrikhand;color:#fff4dc73;text-align:center;pointer-events:none;white-space:pre-wrap}
+#line small{display:block;font:700 17px/1.3 Figtree;color:var(--c)}#line .past{color:#fff4dcb8}#line .now{color:var(--gold)}
+.chip{position:fixed;left:0;top:0;display:grid;justify-items:center;pointer-events:none;background:var(--plum);border-radius:14px;padding:6px 18px 8px;border-top:6px solid var(--c);min-width:120px;will-change:transform}
+.chip span{font-weight:700;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}.chip b{font:400 clamp(24px,2.3vw,38px)/1 Shrikhand}.chip b em{font-style:normal;color:var(--gold);margin-left:.35em}
+.chip .lives{display:flex;gap:5px;margin-top:5px}.lives i{width:13px;height:13px;border-radius:50%;background:var(--c)}.lives i.gone{background:#ffffff26}
+.chip.out{opacity:.55}.chip.name{padding:4px 16px 6px;min-width:0}
+.pop{position:fixed;left:0;top:0;pointer-events:none;z-index:1}.pop span{display:block;transform:translate(-50%,-50%);font:400 clamp(28px,3vw,52px)/1 Shrikhand;white-space:nowrap;color:var(--ink);background:var(--cream);border-radius:999px;padding:.16em .55em .24em;animation:up .95s cubic-bezier(.2,1.3,.4,1) forwards}.pop.bad span{background:#c2203c;color:#fff}.pop.top span{background:var(--gold)}
+@keyframes up{0%{transform:translate(-50%,0) scale(.4)}25%{transform:translate(-50%,-50%) scale(1)}80%{transform:translate(-50%,-60%) scale(1);opacity:1}100%{transform:translate(-50%,-130%) scale(.95);opacity:0}}
+#team{position:fixed;left:14px;top:14px;background:var(--plum);border-radius:14px;padding:8px 20px 10px;pointer-events:none}#team b{display:block;font:400 clamp(28px,2.8vw,46px)/1.05 Shrikhand}#team span{font-weight:700}#team .lives{display:flex;gap:6px;--c:var(--gold)}
+#cnt{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:400 min(26vw,42vh)/1 Shrikhand;color:var(--plum)}#cnt span{animation:in .3s cubic-bezier(.2,1.5,.4,1)}@keyframes in{from{transform:scale(1.6);opacity:0}}
+.stars{display:flex;gap:10px}.stars svg{width:clamp(52px,5vw,84px);fill:#ffffff24}.stars svg.on{fill:var(--gold)}
+#pop{position:fixed;inset:0;background:#280d1acc;display:grid;place-items:center;padding:20px;z-index:9}
+#pop>div{background:var(--plum);border-radius:20px;padding:clamp(20px,2.6vw,40px);width:min(720px,100%);max-height:94vh;overflow:auto;display:grid;gap:14px}
+#pop h2{font-size:42px;line-height:1.05}#pop p{color:var(--dim)}
+.songs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.songs [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+@media(max-height:760px){#panel{gap:8px}#panel .go{min-height:56px}#panel .seat{min-height:46px}.pick button{min-height:44px}#panel button,#panel .b{min-height:48px}}@media(max-height:640px){#title{font-size:52px}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="The game"></canvas>
+<div id="chips"></div><div id="pops"></div><div id="line" hidden></div><div id="team" hidden></div><div id="cnt" role="status"></div>
+<button id="menu" hidden>Menu</button>
+<h1 id="title">Hole Notes</h1><aside id="panel"></aside>
+<div id="pop" hidden></div>
+<script src="../run.js" data-main="host.js"></script>
+</body>
+</html>
