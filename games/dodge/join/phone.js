@@ -45,19 +45,21 @@ const NAMES = { model3: 'a Model 3', modely: 'a Model Y', models: 'a Model S', m
 const ended = r => r.out === 'car' ? `Flattened by ${NAMES[r.car] ?? 'a Tesla'}` : { train: 'Hit by the train', water: 'You fell in', slow: 'A drone took you away' }[r.out], hops = n => `${n} ${n === 1 ? 'hop' : 'hops'}`;
 function render() {
   if (!S || !joining) return; const r = S.run, going = S.phase === 'ready' || S.phase === 'run'; if (going && !r.out) return pad(r);
-  const key = JSON.stringify([S.phase, S.you, r, pending?.a]); if (key === view) return; view = key; screen_ = S.phase; play.hidden = true; app.hidden = false; const h1 = t => el('h1', { textContent: t }), p = t => el('p', { textContent: t }), mine = el('div', { className: 'mine' }, pic(S.you.animal));
+  const key = JSON.stringify([S.phase, S.you, r, pending?.a, swipe]); if (key === view) return; view = key; screen_ = S.phase; play.hidden = true; app.hidden = false; const h1 = t => el('h1', { textContent: t }), p = t => el('p', { textContent: t }), mine = el('div', { className: 'mine' }, pic(S.you.animal));
   const goBtn = t => btn(pending?.a === 'go' ? 'Starting' : t, 'go', () => { if (pending?.a !== 'go') { send({ a: 'go' }); render(); } });
   if (S.phase === 'wait') return app.replaceChildren(h1('You’re in the next game'), p(`You’ve got a seat, ${S.you.name}. Watch the car screen until this one ends.`));
   const picks = () => el('div', { className: 'pick' }, ...Object.entries(ANIMALS).map(([a, label]) => { const b = btn('', '', () => { if (S.you.animal !== a) { S.you.animal = a; send({ a: 'animal', animal: a }); render(); } }); b.append(pic(a), label); b.setAttribute('aria-pressed', S.you.animal === a); return b; }));
-  if (S.phase === 'lobby') return app.replaceChildren(h1(`Who are you, ${S.you.name}?`), mine, picks(), goBtn('Start the game'), p('Wait until everyone’s in.'));
-  if (S.phase === 'over') return app.replaceChildren(h1(r.starship ? `${r.winner} is Terafabulous` : r.solo ? hops(r.rows) : r.tie ? 'It’s a draw!' : r.won ? 'You win!' : `${r.winner} wins`), ...(r.starship ? [] : [p(r.solo ? `${ended(r)}.` : `${ended(r)} after ${hops(r.rows)}.`)]), goBtn('Play again'), p('Change your player:'), picks());
+  const modes = () => el('div', { className: 'modes', role: 'group', ariaLabel: 'How to move' }, ...[[false, 'Tap arrows'], [true, 'Swipe']].map(([v, t]) => { const b = btn(t, '', () => { setSwipe(v); render(); }); b.setAttribute('aria-pressed', swipe === v); return b; }));
+  if (S.phase === 'lobby') return app.replaceChildren(h1(`Who are you, ${S.you.name}?`), mine, picks(), p('How do you want to move?'), modes(), goBtn('Start the game'), p('Wait until everyone’s in.'));
+  if (S.phase === 'over') return app.replaceChildren(h1(r.starship ? `${r.winner} is Terafabulous` : r.solo ? hops(r.rows) : r.tie ? 'It’s a draw!' : r.won ? 'You win!' : `${r.winner} wins`), ...(r.starship ? [] : [p(r.solo ? `${ended(r)}.` : `${ended(r)} after ${hops(r.rows)}.`)]), goBtn('Play again'), p('Change your player:'), picks(), p('How do you want to move?'), modes());
   if (S.phase === 'walk' || S.phase === 'launch') return app.replaceChildren(mine, h1(r.fame ? `${r.winner} is Terafabulous` : r.won ? 'You made it!' : `${r.winner} made it`), p(r.fame ? '' : r.won ? 'Put your phone down and watch the car screen. You’re going to space.' : 'Watch the car screen for the launch.'));
   app.replaceChildren(mine, h1(ended(r)), p(`You got ${hops(r.rows)}. ${r.alive > 1 ? `${r.alive} players are still going.` : `${r.left ?? 30} seconds until Starship for the last one.`}`));
 }
+const setSwipe = v => { swipe = v; store(kept, 'dodge-swipe', v ? '1' : '0'); };
 const ARROW = { u: 0, r: 90, d: 180, l: 270 }, SAY = { u: 'Hop forwards', d: 'Hop back', l: 'Hop left', r: 'Hop right' }; let bits = null;
 function pad(r) {
   if (screen_ !== 'pad') {
-    screen_ = 'pad'; view = ''; app.hidden = true; play.hidden = false; const big = el('b'), small = el('span'), swap = btn('', '', () => { swipe = !swipe; store(kept, 'dodge-swipe', swipe ? '1' : '0'); dress(); }), dress = () => { swap.textContent = swipe ? 'Use arrows' : 'Use swipes'; play.classList.toggle('swipe', swipe); }; bits = { big, small };
+    screen_ = 'pad'; view = ''; app.hidden = true; play.hidden = false; const big = el('b'), small = el('span'), swap = btn('', '', () => { setSwipe(!swipe); dress(); }), dress = () => { swap.textContent = swipe ? 'Use arrows' : 'Use swipes'; play.classList.toggle('swipe', swipe); }; bits = { big, small };
     play.replaceChildren(el('div', { id: 'top' }, pic(S.you.animal), el('div', {}, big, small), swap), ...Object.keys(ARROW).map(key), swiper()); dress();
   }
   bits.big.textContent = r.left !== null ? `${r.left} seconds` : hops(r.rows); bits.small.textContent = S.paused ? 'Paused' : S.phase === 'ready' ? 'Get ready' : r.left !== null ? 'until Starship. Keep going!' : S.you.name;
@@ -67,7 +69,7 @@ function key(d) {
   const off = () => b.classList.remove('on'); b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('on'); hop(d); }); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, off); b.addEventListener('click', e => { if (e.detail === 0) hop(d); }); return b;
 }
 function swiper() {                               // a swipe counts as soon as it has gone far enough; a tap hops forwards
-  const s = el('div', { id: 'swipe' }, 'Tap to hop forwards', el('small', { textContent: 'Swipe to go left, right or back' })); let from = null;
+  const s = el('div', { id: 'swipe' }, 'Swipe to hop', el('small', { textContent: 'Up, down, left or right. A tap hops forwards.' })); let from = null;
   s.addEventListener('pointerdown', e => { e.preventDefault(); from = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { s.setPointerCapture(e.pointerId); } catch {} s.classList.add('on'); });
   s.addEventListener('pointermove', e => { if (from?.id !== e.pointerId || from.done) return; const x = e.clientX - from.x, y = e.clientY - from.y; if (Math.hypot(x, y) < 26) return; from.done = true; hop(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'r' : 'l') : y > 0 ? 'd' : 'u'); });
   for (const t of ['pointerup', 'pointercancel']) s.addEventListener(t, e => { if (from?.id !== e.pointerId) return; if (!from.done && t === 'pointerup') hop('u'); from = null; s.classList.remove('on'); }); return s;
