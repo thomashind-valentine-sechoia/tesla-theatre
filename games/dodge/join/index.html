@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Join Traffic Dodgers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2b303a">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../look.css">
+<style>
+html,body{overscroll-behavior:none;position:fixed;inset:0;font-size:18px}
+body{--c:#ffc825}
+#app,#play{position:absolute;inset:0;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#app{overflow:auto;display:grid;gap:15px;align-content:center;justify-content:center;grid-template-columns:min(100%,420px)}
+h1{font-size:34px;line-height:1;text-wrap:balance;overflow-wrap:anywhere}
+#app p{color:var(--dim);text-wrap:pretty}
+form{display:grid;gap:14px}label{display:grid;gap:7px;font-weight:600}
+input{font:700 24px/1 Figtree,sans-serif;height:62px;border:2px solid #ffffff40;border-radius:8px;background:#ffffff14;color:var(--cream);padding:0 16px;width:100%;user-select:text;-webkit-user-select:text}
+#code{text-transform:uppercase;letter-spacing:.12em}
+.go{min-height:66px;font-size:23px;margin-bottom:6px}
+.mine{background:var(--grass);border-radius:12px;border-bottom:10px solid var(--c);display:grid;justify-items:center;padding:8px}
+.mine img{height:min(30vh,220px);width:auto}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pick button{padding:6px 2px 8px;border:3px solid transparent;display:grid;justify-items:center;gap:3px;font-size:min(13px,3.1vw);background:#ffffff14}
+.pick img{width:100%;height:auto}.pick [aria-pressed=true]{border-color:var(--c);background:#ffffff2b}
+#play{touch-action:none;display:grid;gap:10px;grid-template:auto minmax(0,1.35fr) minmax(0,1fr)/repeat(3,minmax(0,1fr));grid-template-areas:"top top top" "u u u" "l d r"}
+#top{grid-area:top;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;line-height:1.15}#top img{width:52px;height:52px;object-fit:contain}#top button{font-size:16px;min-height:50px;padding:0 14px}
+#top b{display:block;font:400 25px/1 Bungee}
+.key{touch-action:none;border-radius:16px;background:#ffffff1c;box-shadow:inset 0 0 0 3px #ffffff2e;min-height:0;padding:0}.key svg{width:min(44%,110px);fill:var(--cream);pointer-events:none}
+.key.on{background:var(--c)}.key.on svg{fill:var(--ink)}
+.key[data-d=u]{grid-area:u;box-shadow:inset 0 0 0 4px var(--c)}.key[data-d=u] svg{width:min(34%,150px)}.key[data-d=l]{grid-area:l}.key[data-d=d]{grid-area:d}.key[data-d=r]{grid-area:r}
+#swipe{grid-area:2/1/4/4;border-radius:16px;box-shadow:inset 0 0 0 4px var(--c);background:#ffffff12;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;font-weight:700;font-size:22px}#swipe small{font:500 18px/1.3 Figtree;color:var(--dim)}#swipe.on{background:#ffffff26}
+#play.swipe .key{display:none}#play:not(.swipe) #swipe{display:none}
+#lost{position:fixed;z-index:9;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:#c4161f;color:#fff;padding:10px 18px;border-radius:8px;font-size:16px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:560px){#play{grid-template:auto minmax(0,1.2fr) minmax(0,1fr)/repeat(4,minmax(0,1fr));grid-template-areas:"top top top top" "l r u u" "l r d d"}#swipe{grid-area:2/1/4/5}#app{align-content:start;grid-template-columns:min(100%,640px)}.mine img{height:24vh}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="play" hidden></div>
+<div id="lost" role="status" hidden>Reconnecting to the car</div>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

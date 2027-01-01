@@ -1,0 +1,10 @@
+// Takes a picture of each player. Serve the site on port 8123, then: NODE_PATH=<playwright's folder> CHROME=<browser> node pics.mjs
+import { createRequire } from 'module'; import { writeFileSync } from 'fs';
+const { chromium } = createRequire((process.env.NODE_PATH || '.') + '/')('playwright'), b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log(e.message));
+await p.goto('http://127.0.0.1:8123/games/dodge/engine.js');
+const out = await p.evaluate(async () => {
+  const at = f => import('http://127.0.0.1:8123/games/' + f), T = await at('squirt/vendor/three.js'), { animalGeos } = await at('dodge/models.js'), res = {}, S = 300, gl = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); gl.setSize(S * 2, S * 2); const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .85 });
+  for (const [k, a] of Object.entries(animalGeos())) { const sc = new T.Scene(), g = new T.Group(); g.add(new T.Mesh(a.body, mat)); for (const q of a.parts) { const e = new T.Mesh(q.geo, mat); e.position.set(...q.at); e.rotation.x = q.tilt || 0; if (q.kind === 'arm' && q.at[0] > 0) e.rotation.set(2.7, 0, .3); g.add(e); } g.rotation.y = Math.PI - .55; sc.add(g, new T.HemisphereLight('#ffffff', '#a9b98c', 1.75)); const l = new T.DirectionalLight('#fff3dc', 2.3); l.position.set(-4, 9, 7); sc.add(l);
+    const c = new T.PerspectiveCamera(20, 1, .1, 60), tall = k === 'optimus'; c.position.set(0, tall ? 2.1 : 1.9, tall ? 4.5 : 3.9); c.lookAt(k === 'pheasant' ? .08 : 0, tall ? .68 : .47, 0); gl.render(sc, c); const q = document.createElement('canvas'); q.width = q.height = S; q.getContext('2d').drawImage(gl.domElement, 0, 0, S, S); res[k] = q.toDataURL('image/webp', .9); }
+  return res; });
+for (const [k, v] of Object.entries(out)) writeFileSync(new URL(`../art/${k}.webp`, import.meta.url), Buffer.from(v.split(',')[1], 'base64')); await b.close();
