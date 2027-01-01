@@ -1,4 +1,7 @@
-// The crowd, and the five things to find in it. Everyone is a vinyl toy about 1.6 units tall.
+// The crowd, and the five things to find in it. Everyone is a toy about 1.6 units tall.
+// Parts marked fine are only drawn when the player zooms in.
+import { M } from './kit.js';
+const FINE = { fine: true }, blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 export const SKIN = ['#f6d3b8', '#eebf9b', '#dca076', '#c4875a', '#9c6440', '#74452a', '#563220'];
 export const HAIR = ['#1d1614', '#33211a', '#5a3622', '#8a5a30', '#c8964c', '#e6c476', '#a8431f', '#8f8f94', '#dfe0e2'];
 const BRIGHT = ['#e23b32', '#f08a24', '#f4c430', '#3f9e4d', '#1f8a86', '#2f6fd0', '#7a4bb8', '#e0619a', '#f4f4f0', '#8cc7ea', '#24406e', '#a7d36a', '#ff7d5c'];
@@ -23,14 +26,15 @@ const between = (a, b, bend) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 
 function face(p, y, o) {
   const s = o.skin, dark = '#1b1512', dot = o.isElon ? 'sph' : 'dot';
   for (const k of [-1, 1]) {
-    if (o.specs === 'shades') p.box(k * .095, y - .03, .235, .15, .09, .04, '#15161a'); else p[dot](k * .092, y + .015, .238, .058, dark, { h: .082, d: .04 });
+    if (o.specs === 'shades') { p.box(k * .095, y - .03, .235, .15, .09, .04, '#15161a', { mat: M.gloss }); p.bar([k * .16, y + .03, .22], [k * .27, y + .02, .02], .012, '#15161a', { ...FINE, mat: M.gloss }); } else { p[dot](k * .092, y + .012, .236, .066, dark, { h: .09, d: .04, mat: M.gloss }); p.dot(k * .092 + .012, y + .032, .256, .022, '#ffffff', { ...FINE, glow: .9, d: .012 }); if (!o.brow) p.box(k * .095, y + .08, .232, .085, .018, .025, o.style === 'bald' ? blend(s, '#3a2418', .6) : blend(o.hair, '#1d1614', .25), { ...FINE, rz: k * -.1, mat: M.hair }); }
+    p.dot(k * .165, y - .055, .195, .1, blend(s, '#e8604f', .3), { ...FINE, mat: M.skin, h: .07, d: .03, ry: k * .6 }); p.dot(k * .283, y - .01, .012, .055, blend(s, '#8a3a28', .3), { ...FINE, mat: M.skin, h: .075 });
     if (o.specs === 'round') p.tor(k * .1, y + .012, .26, .16, '#22242a');
     if (o.brow) p.box(k * .095, y + .075, .235, .11, .03, .04, o.brow, { rz: k * -.12 });
     p.dot(k * .27, y - .01, 0, .1, s, { h: .13 });
   }
   p[dot](0, y - .035, .272, .07, s);
   if (o.beard) p.sph(0, y - .13, .06, .4, o.hair, { h: .26, d: .4 });
-  if (o.mouth === 'oh') p.dot(0, y - .115, .245, .08, '#6b1f1c', { h: .1, d: .05 }); else p.put('smile', 0, y - .085, .252 + (o.beard ? .03 : 0), .13, .1, .12, o.beard ? '#f4e3d8' : '#7a2a22', { rz: Math.PI });
+  if (o.mouth === 'oh') p.dot(0, y - .115, .245, .08, '#6b1f1c', { h: .1, d: .05 }); else p.put('smile', 0, y - .085, .252 + (o.beard ? .03 : 0), .13, .1, .12, o.beard ? '#f4e3d8' : '#7a2a22', { rz: Math.PI, mat: M.toy });
 }
 function hair(p, y, o) {
   const c = o.hair, st = o.hat && !['long', 'bob', 'pony', 'plaits'].includes(o.style) ? 'crop' : o.style;
@@ -47,7 +51,7 @@ function hair(p, y, o) {
   if (st === 'curly') for (const [x, yy, z] of [[-.2, .16, .08], [0, .25, .1], [.2, .16, .08], [-.26, 0, -.08], [.26, 0, -.08], [0, .22, -.14]]) p.sph(x, y + yy, z, .26, c);
 }
 function hat(p, y, o) {
-  const c = o.hatCol, t = o.hat;
+  const c = o.hatCol, t = o.hat; if (['hard', 'helmet', 'goggles', 'swimcap', 'crown', 'phones', 'viking'].includes(t)) { p = p.on(0, 0, 0); p.look = null; p.mat = M.gloss; }
   if (t === 'cap') { p.hemi(0, y + .08, -.01, .6, .28, c); p.box(0, y + .08, .32, .4, .04, .26, c); }
   if (t === 'beanie' || t === 'bobble') { p.hemi(0, y + .08, -.02, .62, .34, c); p.cyl(0, y + .05, -.02, .63, .1, o.under || '#fff'); if (t === 'bobble') p.sph(0, y + .44, -.02, .17, '#ffffff'); }
   if (t === 'sun') { p.cyl(0, y + .11, 0, .98, .035, c); p.hemi(0, y + .13, 0, .56, .24, c); p.cyl(0, y + .14, 0, .575, .06, '#ffffff'); }
@@ -64,7 +68,7 @@ function hat(p, y, o) {
 }
 // Things to carry. hand is where the right hand ended up.
 function carry(p, item, [x, y, z], r, o) {
-  const c = o.itemCol || '#e23b32';
+  const c = o.itemCol || '#e23b32'; p = p.on(0, 0, 0); p.look = null; p.mat = item.startsWith('balloon') ? M.gloss : null; if (item.startsWith('balloon')) p.owner = null;   // a balloon counts as a thing, so nobody is hidden behind one
   if (item === 'phone') p.box(x, y - .02, z + .04, .11, .2, .03, '#15161a');
   if (item === 'cone') { p.cone(x, y - .06, z + .05, .13, .22, '#d79a55', { rx: Math.PI }); p.sph(x, y + .19, z + .05, .2, c); }
   if (item === 'cup') { p.tub(x, y - .06, z + .07, .14, .2, c); p.cyl(x, y + .12, z + .07, .15, .03, '#ffffff'); }
@@ -91,6 +95,7 @@ function carry(p, item, [x, y, z], r, o) {
 }
 const lead = (p, x, y, z, r, c) => { p.bar([x, y, z], [x + .42, .3, z + .22], .012, c); dog(p.on(x + .5, 0, z + .3, r.in(-1, 1)), { coat: r.pick(['#c98d4e', '#4a332a', '#f0ece2', '#8f8f94', '#22201f']) }); };
 export function dog(p, { coat = '#c98d4e', belly = '#f4e6cf', s = 1 } = {}) {
+  p = p.on(0, 0, 0); p.mat = M.cloth;
   p.bar([0, .28 * s, -.2 * s], [0, .3 * s, .16 * s], .13 * s, coat); for (const [a, b] of [[-.07, -.2], [.07, -.2], [-.07, .16], [.07, .16]]) p.bar([a * s, .22 * s, b * s], [a * s, .04, b * s], .04 * s, coat);
   p.sph(0, .5 * s, .28 * s, .3 * s, coat); p.sph(0, .45 * s, .42 * s, .16 * s, belly); p.dot(0, .48 * s, .5 * s, .06 * s, '#15161a'); for (const k of [-1, 1]) { p.cone(k * .1 * s, .58 * s, .26 * s, .12 * s, .17 * s, coat); p.dot(k * .07 * s, .54 * s, .41 * s, .045 * s, '#15161a'); }
   p.bar([0, .34 * s, -.26 * s], [0, .52 * s, -.36 * s], .04 * s, coat, { turn: { at: [0, .34 * s, -.26 * s], axis: [0, 0, 1], amp: .7 }, speed: 12 });
@@ -98,7 +103,7 @@ export function dog(p, { coat = '#c98d4e', belly = '#f4e6cf', s = 1 } = {}) {
 
 // Draws one person at a pen. o is from someone(), with pose, item, sit, lie, swim and moves on top.
 export function person(p, o, r) {
-  const s = o.size || 1; p = p.on(0, 0, 0, 0, 0, 0, s); p.owner = o; p.phase = r() * 6.28; p.speed = o.speed || r.in(2, 3.4); p.hop = o.hop || 0; p.sway = o.sway ?? r.in(.008, .022); o.at = p.base; 
+  const s = o.size || 1; p = p.on(0, 0, 0, 0, 0, 0, s); p.owner = o; p.phase = r() * 6.28; p.speed = o.speed || r.in(2, 3.4); p.hop = o.hop || 0; p.look = o; if (o.isElon) p.mat = M.toy; p.sway = o.sway ?? r.in(.008, .022); o.at = p.base; 
   let q = p, y = 0;
   if (o.lie) q = p.on(0, .17, .8, 0, -Math.PI / 2); else if (o.swim) q = p.on(0, -.86, 0); else if (o.sit) y = -.3; else if (o.lean) q = p.on(0, 0, 0, 0, o.lean);
   const bare = o.pattern === 'swim', suit = o.pattern === 'astro', topC = bare ? (SUIT.has(o.style) ? o.under : o.skin) : o.top, pants = suit ? o.top : bare ? o.under : o.legs, sh = suit ? '#5a5f68' : o.shoes;
@@ -130,12 +135,20 @@ export function person(p, o, r) {
   if (o.cape) q.box(0, .3 + y, -.24, .52, .68, .05, o.cape, { rx: .16 });
   if (o.pack) { q.box(0, b - .2, -.26, .34, .42, .2, o.pack); }
   if (o.ring) q.tor(0, .52 + y + (o.swim ? .42 : 0), 0, .92, o.ring, { rx: Math.PI / 2 });
+  // the small things you only notice close up
+  { const dark = blend(/^#.{6}$/.test(topC) ? topC : '#888888', '#101218', .28), alt = o.size * 100 % 3 < 1.5;
+    if (!bare && !suit) { if (!o.isElon) q.put('tor', 0, b + .262, .005, .3, .3, .35, dark, { ...FINE, rx: Math.PI / 2 }); if (o.pattern !== 'dress' && !o.isElon) { q.cyl(0, .43 + y, 0, w * 1.02, .055, '#33261d', { ...FINE, d: w * .81, mat: M.toy }); q.box(0, .43 + y, w * .402, .075, .056, .02, '#d8b45a', { ...FINE, mat: M.metal }); } }
+    if (o.pattern === 'plain' && alt) for (const k of [-.1, 0, .1]) q.dot(0, b + k, .182 - Math.abs(k) * .12, .03, blend(dark, '#ffffff', .7), { ...FINE, mat: M.toy, d: .015 });
+    if (o.pattern === 'plain' && !alt) q.box(.1, b - .01, .155, .1, .1, .02, dark, { ...FINE, ry: .35 });
+    if (o.pattern === 'dress' && !o.sit) for (let i = 0; i < 9; i++) { const a = i * .698; q.bar([Math.sin(a) * .2, .62 + y, Math.cos(a) * .17], [Math.sin(a) * .37, .17 + y, Math.cos(a) * .31], .012, dark, FINE); }
+    if (o.pattern === 'bib') for (const k of [-1, 1]) q.dot(k * .1, b + .09, .195, .04, '#d8b45a', { ...FINE, mat: M.metal, d: .02 });
+    if (!bare && !o.swim && !o.lie && !o.sit && !o.wide && o.pose !== 'run') for (const k of [-1, 1]) { q.put('sph', k * .115, .025, .05, .185, .05, .29, blend(sh, '#ffffff', sh === '#22242a' ? .75 : .55), { ...FINE, mat: M.toy }); for (const z of [.1, .14]) q.box(k * .115, .135 - (z - .1) * .7, z, .07, .012, .016, '#ffffff', { ...FINE, rx: .5 }); } }
   // arms
   const hands = o.hands || POSES[o.pose] || POSES.stand, bare2 = bare || (o.sleeve && !suit && o.pattern !== 'jacket' && o.pattern !== 'tie'), moves = { wave: .45, cheer: .28, dance: .4, up: .12 }[o.pose];
   let right;
   hands.forEach((hh, i) => {
     const k = i ? -1 : 1, S = [k * .2, .9 + y, 0], H = [hh[0], hh[1] + y, hh[2]], E = between(S, H, 1), th = suit ? .085 : .062, turn = moves && (o.pose !== 'wave' || !i) ? { turn: { at: E, amp: moves, axis: [0, 0, 1] }, speed: o.speed || 6 } : {};
-    q.bar(S, E, th + .01, bare ? o.skin : topC); q.bar(E, H, th * (bare2 ? .85 : 1), bare2 ? o.skin : topC, turn); q[o.isElon ? 'sph' : 'dot'](H[0], H[1], H[2], .135, suit ? '#5a5f68' : o.glove || o.skin, turn); if (!i) right = H;
+    q.bar(S, E, th + .01, bare ? o.skin : topC); q.bar(E, H, th * (bare2 ? .85 : 1), bare2 ? o.skin : topC, turn); q[o.isElon ? 'sph' : 'dot'](H[0], H[1], H[2], .135, suit ? '#5a5f68' : o.glove || o.skin, turn); if (!i) right = H; if (!bare2 && !suit) q.bar([H[0] * .9 + E[0] * .1, H[1] * .9 + E[1] * .1, H[2] * .9 + E[2] * .1], [H[0] * .78 + E[0] * .22, H[1] * .78 + E[1] * .22, H[2] * .78 + E[2] * .22], th * 1.17, blend(/^#.{6}$/.test(topC) ? topC : '#888888', '#101218', .2), { ...turn, ...FINE }); q.bar([H[0] - k * .045, H[1] - .005, H[2] + .01], [H[0] - k * .075, H[1] + .05, H[2] + .045], .024, suit ? '#5a5f68' : o.glove || o.skin, { ...turn, ...FINE });
   });
   // head
   const hy = 1.23 + y; q.cyl(0, 1.0 + y, 0, .15, .08, o.skin);
@@ -152,8 +165,8 @@ export function person(p, o, r) {
 export const elonLook = () => ({
   skin: '#f1c6a4', hair: '#3b2317', style: 'none', brow: '#2c1a11', top: '#24262c', under: '#ffffff', legs: '#34507f', shoes: '#17181c', pattern: 'jacket', size: 1.06, hat: '', specs: '', isElon: true,
   elon(b_, q, b) {
-    const y = .1, c = '#3b2317'; q.hemi(0, y + .04, -.03, .6, .3, c, { rx: -.42 }); q.sph(0, y + .02, -.09, .56, c, { h: .5, d: .46 });
-    q.sph(-.07, y + .27, .1, .46, c, { h: .22, d: .34, rz: .22 }); q.sph(.1, y + .3, .12, .38, c, { h: .22, d: .3, rz: -.35 }); q.sph(.02, y + .36, .02, .4, '#4a2d1e', { h: .17, d: .36 }); for (const k of [-1, 1]) q.sph(k * .265, y + .06, .03, .1, c, { h: .22, d: .2 });
+    const y = .1, c = '#3b2317'; q.hemi(0, y + .05, -.05, .59, .3, c, { rx: -.68 }); q.sph(0, y + .02, -.09, .56, c, { h: .5, d: .46 });
+    q.sph(-.13, y + .2, .1, .3, c, { h: .2, d: .32, rz: .7 }); q.sph(.05, y + .27, .1, .42, '#4a2d1e', { h: .22, d: .32, rz: -.28, mat: M.hair }); q.sph(.13, y + .22, .12, .3, c, { h: .18, d: .26, rz: -.75 }); q.sph(0, y + .25, -.04, .5, c, { h: .22, d: .46 }); for (const k of [-1, 1]) q.sph(k * .265, y + .06, .03, .1, c, { h: .22, d: .2 });
     q = b_; q.bar([-.07, b + .27, .1], [-.13, b - .2, .19], .035, '#3a3d45'); q.bar([.07, b + .27, .1], [.13, b - .2, .19], .035, '#3a3d45');
     q.bar([0, b - .1, .2], [0, b + .07, .215], .048, '#ef3124'); q.cone(0, b + .07, .212, .09, .1, '#ef3124', { d: .05 }); for (const k of [-1, 1]) q.box(k * .055, b - .13, .2, .05, .08, .03, '#ef3124'); q.dot(0, b + .01, .25, .045, '#8cc7ea');
   },
@@ -162,18 +175,18 @@ export const elonLook = () => ({
 // The other four. Each says which points must be in view for a fair find.
 export const EXTRAS = {
   robot: { name: 'the robot', size: 1, draw(p) {
-    const W = '#eef0f2', K = '#1b1d22'; p.sway = .03;
+    const W = '#eef0f2', K = '#1b1d22'; p.sway = .03; p.mat = M.gloss;
     for (const k of [-1, 1]) { p.bar([k * .11, .5, 0], [k * .12, .1, 0], .085, W); p.dot(k * .11, .3, .03, .15, K); p.box(k * .12, 0, .05, .17, .1, .3, K); const u = k > 0; p.bar([k * .27, .92, 0], [k * .37, .72, .04], .065, W); p.bar([k * .37, .72, .04], u ? [.5, 1.12, .12] : [-.32, .5, .1], .058, K, u ? { turn: { at: [.37, .72, .04], amp: .4 }, speed: 5 } : {}); p.dot(u ? .5 : -.32, u ? 1.14 : .47, u ? .12 : .1, .13, W, u ? { turn: { at: [.37, .72, .04], amp: .4 }, speed: 5 } : {}); }
     p.box(0, .56, 0, .42, .44, .28, W); p.box(0, .46, 0, .3, .12, .22, K); p.box(0, .74, .13, .2, .12, .05, K); p.dot(0, .8, .16, .06, '#46d6ff', { glow: 1 }); p.cyl(0, .98, 0, .14, .1, K);
     p.sph(0, 1.24, 0, .42, W, { h: .48, d: .44 }); p.sph(0, 1.23, .06, .37, '#0c0d10', { h: .4, d: .38 }); for (const k of [-1, 1]) p.dot(k * .07, 1.25, .245, .05, '#46d6ff', { glow: 1, h: .07, d: .03 });
     return [[0, 1.24, .25], [0, .8, .17], [-.12, .7, .15], [.12, .7, .15], [0, 1.4, .1], [0, .35, .1]]; } },
   hedgehog: { name: 'the hedgehog', size: 1, draw(p) {
-    const S = '#5b3b28'; p.sph(0, .34, -.08, .66, S, { h: .6, d: .72 }); for (let i = 0; i < 26; i++) { const a = i * 2.4, v = .12 + (i % 13) / 13 * .82, rr = Math.sqrt(1 - v * v); const n = [Math.cos(a) * rr, v, Math.sin(a) * rr - .12]; p.bar([n[0] * .27, .34 + n[1] * .24, -.08 + n[2] * .3], [n[0] * .46, .34 + n[1] * .44, -.1 + n[2] * .48], .05, i % 3 ? '#3a241a' : '#d9b98c', {}, 'cone'); }
+    const S = '#5b3b28'; p.mat = M.skin; p.sph(0, .34, -.08, .66, S, { h: .6, d: .72 }); for (let i = 0; i < 26; i++) { const a = i * 2.4, v = .12 + (i % 13) / 13 * .82, rr = Math.sqrt(1 - v * v); const n = [Math.cos(a) * rr, v, Math.sin(a) * rr - .12]; p.bar([n[0] * .27, .34 + n[1] * .24, -.08 + n[2] * .3], [n[0] * .46, .34 + n[1] * .44, -.1 + n[2] * .48], .05, i % 3 ? '#3a241a' : '#d9b98c', {}, 'cone'); }
     p.sph(0, .28, .26, .4, '#eccba2', { h: .36, d: .36 }); p.cone(0, .24, .42, .16, .2, '#eccba2', { rx: Math.PI / 2 }); p.dot(0, .25, .6, .1, '#15161a'); for (const k of [-1, 1]) { p.dot(k * .1, .36, .41, .07, '#15161a'); p.dot(k * .19, .45, .2, .14, '#d9a77c'); p.sph(k * .16, .05, .16, .14, '#d9a77c', { h: .1 }); }
     p.tor(0, .22, .1, .46, '#ef3124', { rx: .3, d: .6 });
     return [[0, .34, .45], [-.12, .32, .4], [.12, .32, .4], [0, .6, 0], [-.25, .4, 0], [.25, .4, 0]]; } },
   sink: { name: 'the kitchen sink', size: 1, draw(p) {
-    const W = '#fbfcfd', G = '#aeb6be'; p.tub(0, 0, 0, .34, .42, W); p.box(0, .4, 0, .82, .2, .56, W); p.box(0, .56, .04, .66, .06, .38, '#9fc9dd'); for (const [a, b, c, d] of [[-.38, .02, .08, .56], [.38, .02, .08, .56], [0, .27, .84, .08], [0, -.25, .84, .14]]) p.box(a, .56, b, c, .11, d, W);
+    const W = '#fbfcfd', G = '#aeb6be'; p.mat = M.gloss; p.tub(0, 0, 0, .34, .42, W); p.box(0, .4, 0, .82, .2, .56, W); p.box(0, .56, .04, .66, .06, .38, '#9fc9dd'); for (const [a, b, c, d] of [[-.38, .02, .08, .56], [.38, .02, .08, .56], [0, .27, .84, .08], [0, -.25, .84, .14]]) p.box(a, .56, b, c, .11, d, W);
     p.bar([0, .64, -.24], [0, .98, -.24], .045, G); p.bar([0, .98, -.24], [0, .96, .02], .045, G); p.bar([0, .96, .02], [0, .86, .03], .04, G); for (const [k, c] of [[-1, '#ef3124'], [1, '#2f6fd0']]) { p.cyl(k * .22, .66, -.25, .07, .1, G); p.sph(k * .22, .79, -.25, .13, c); }
     return [[0, .5, .3], [-.3, .5, .3], [.3, .5, .3], [0, .64, .05], [0, .95, -.1], [-.22, .8, -.2], [.22, .8, -.2]]; } },
   dog: { name: 'the space dog', size: 1, draw(p) {

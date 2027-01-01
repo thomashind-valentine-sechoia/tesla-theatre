@@ -1,8 +1,9 @@
 import * as P from '../props.js';
 export default {
   id: 'festival', name: 'Festival at dusk', line: 'Loud music, small tents, long queues',
+  night: true,
   light: { sun: '#ffc79a', power: 2.3, sky: '#b0b2ee', bounce: '#6b7a68', fill: 1.9, from: [-.8, .75, .35] },
-  ground: { base: '#5f8a52', paint(x) {
+  ground: { base: '#5f8a52', kind: 'grass', paint(x) {
     x.fillStyle = '#c4a271'; x.beginPath(); x.ellipse(0, -5, 18, 9, 0, 0, 7); x.fill(); x.lineWidth = 3.4; x.strokeStyle = '#c4a271'; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, -4); x.bezierCurveTo(2, 8, -14, 8, -50, 12); x.moveTo(2, 2); x.bezierCurveTo(4, 14, 22, 8, 50, 10); x.moveTo(-2, 8); x.lineTo(1, 50); x.stroke();
     for (let i = 0; i < 60; i++) { x.fillStyle = i % 2 ? '#547d49' : '#6b975b'; x.globalAlpha = .4; x.beginPath(); x.arc(Math.sin(i * 9.1) * 46, 8 + Math.abs(Math.cos(i * 5.7)) * 34, 1 + i % 4, 0, 7); x.fill(); } x.globalAlpha = 1;
   } },

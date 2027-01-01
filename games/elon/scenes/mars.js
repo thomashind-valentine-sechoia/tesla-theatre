@@ -2,7 +2,7 @@ import * as P from '../props.js';
 export default {
   id: 'mars', name: 'Moving day on Mars', line: 'The first thousand people have arrived',
   light: { sun: '#ffeedd', power: 3.1, sky: '#ffe9dc', bounce: '#b0694c', fill: 1.55, from: [-.6, .95, .42] },
-  ground: { base: '#bd7350', grain: .16, paint(x) {
+  ground: { base: '#bd7350', kind: 'mars', paint(x) {
     const blob = (a, b, w, c, al) => { x.globalAlpha = al; const g = x.createRadialGradient(a, b, 0, a, b, w); g.addColorStop(0, c); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(a - w, b - w, w * 2, w * 2); x.globalAlpha = 1; };
     for (let i = 0; i < 70; i++) blob(Math.sin(i * 12.9) * 45, Math.cos(i * 7.3) * 40, 4 + (i % 7), i % 2 ? '#a05a40' : '#dba27c', .5);
     x.strokeStyle = '#a35d42'; x.lineWidth = .28; for (const o of [0, 1.5]) { x.beginPath(); x.moveTo(-50, 9.5 + o); x.bezierCurveTo(-20, 4 + o, 0, 17 + o, 50, 8 + o); x.stroke(); x.beginPath(); x.moveTo(8 + o, 50); x.bezierCurveTo(4 + o, 20, 14 + o, 0, -4 + o, -50); x.stroke(); }

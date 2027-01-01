@@ -3,7 +3,7 @@ const CARS = ['#e23b32', '#f4f5f6', '#2f6fd0', '#f4c430', '#58a9a5', '#3a3d46', 
 export default {
   id: 'factory', name: 'The car factory', line: 'Open day, and nobody is following the arrows',
   light: { sun: '#fff8ee', power: 2.7, sky: '#eaf1f8', bounce: '#a7adb5', fill: 1.9, from: [-.4, 1.1, .5] },
-  ground: { base: '#c3c9cf', grain: .05, paint(x) {
+  ground: { base: '#c3c9cf', kind: 'floor', paint(x) {
     x.fillStyle = '#cdd3d8'; for (let i = -10; i < 10; i++) for (let j = -10; j < 10; j++) if ((i + j) % 2) x.fillRect(i * 5, j * 5, 5, 5);
     x.fillStyle = '#8fb39b'; x.fillRect(-50, 15.6, 100, 3); x.fillStyle = '#f4c430'; for (const z of [15.4, 18.6, -10.6, 3.6]) x.fillRect(-50, z, 100, .22);
     x.save(); x.translate(27, -4); x.fillStyle = '#ffffff'; x.restore(); for (let i = -9; i < 10; i++) { x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(i * 5.4, 16.4); x.lineTo(i * 5.4 + 1.2, 17.1); x.lineTo(i * 5.4, 17.8); x.fill(); }
