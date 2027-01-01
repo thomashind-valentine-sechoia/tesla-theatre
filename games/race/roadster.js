@@ -41,7 +41,7 @@ export function roadster(fine = 1) {
   const n = stops.length - 1, flank = (z, y) => { const e = EDGE(z), t = clamp((e[1] - y) / .5, 0, 1); return [e[0] + .012 * Math.sin(t * Math.PI) - .02 * t * t, y, z]; };
   const keep = fine; fine = 1; face(p, WHITE, n, keep < 1 ? 2 : 5, (u, v) => { const z = stops[Math.round(u * n)]; return flank(z, mix(EDGE(z)[1], foot(z), v)); }); fine = keep;
   const skirt = (a, b, lo) => face(g, DARK, 14, 1, (u, v) => { const z = mix(a, b, u), q = flank(z, foot(z)); return v ? [q[0] + .012, lo, z] : [q[0] + .004, q[1], z]; }); skirt(F - RF, -F + RR, .11); skirt(-F - RR, -2.06, .24); skirt(2.1, F + RF, .13);
-  for (const [z, c, r, R] of [[F, F, WF, RF], [-F, -F, WR, RR]]) face(g, '#060707', 20, 1, (u, v) => { const a = u * Math.PI, k = z + Math.cos(a) * R, y = r + Math.sin(a) * R; return [v ? .6 : flank(k, y)[0], y, k]; });
+  for (const [z, c, r, R] of [[F, F, WF, RF], [-F, -F, WR, RR]]) face(g, '#060707', 20, 1, (u, v) => { const a = u * Math.PI, k = z + Math.cos(a) * R, y = r + Math.sin(a) * R; return [v ? .6 : flank(k, y)[0], y - v * .07, k]; });
   g.quad('#020202', [-.6, .12, -2], [.6, .12, -2], [.6, .12, 2], [-.6, .12, 2]); for (const z of [F, -F]) g.add(tube(.24, .24, 1.2, 24), '#020202', 0, .36, z, { rz: Math.PI / 2 });
   // nose: a dark mouth under a thin line of light, and a splitter
   const mouth = (c, to, y0, y1, o, w = .69) => face(to, c, 1, 8, (u, v) => [w * v, mix(y0, y1, u), nose(w * v) + o]); mouth('#08090a', g, .2, .445, -.07); mouth(DARK, g, .2, .25, -.01); mouth(WHITE, l, .418, .43, .004); mouth(DARK, g, .405, .44, -.002); mouth(DARK, g, .13, .19, .03, .78); face(g, DARK, 1, 8, (u, v) => [.78 * v, .19, nose(.78 * v) + mix(-.1, .03, u)]);
